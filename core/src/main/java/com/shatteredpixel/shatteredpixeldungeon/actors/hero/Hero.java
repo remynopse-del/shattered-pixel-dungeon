@@ -80,6 +80,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Monk;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Snake;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Imp;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.SystemFamiliarRecord;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
@@ -303,6 +304,9 @@ public class Hero extends Char {
 	private static final String LEVEL		= "lvl";
 	private static final String EXPERIENCE	= "exp";
 	private static final String HTBOOST     = "htboost";
+	private static final String SYSTEM_FAMILIAR = "system_familiar";
+
+	private SystemFamiliarRecord systemFamiliarRecord = new SystemFamiliarRecord();
 	
 	@Override
 	public void storeInBundle( Bundle bundle ) {
@@ -325,6 +329,7 @@ public class Hero extends Char {
 		bundle.put( EXPERIENCE, exp );
 		
 		bundle.put( HTBOOST, HTBoost );
+		bundle.put( SYSTEM_FAMILIAR, systemFamiliarRecord );
 
 		belongings.storeInBundle( bundle );
 	}
@@ -336,6 +341,8 @@ public class Hero extends Char {
 		exp = bundle.getInt( EXPERIENCE );
 
 		HTBoost = bundle.getInt(HTBOOST);
+		SystemFamiliarRecord savedFamiliar = (SystemFamiliarRecord) bundle.get( SYSTEM_FAMILIAR );
+		systemFamiliarRecord = savedFamiliar == null ? new SystemFamiliarRecord() : savedFamiliar;
 
 		super.restoreFromBundle( bundle );
 
@@ -352,6 +359,16 @@ public class Hero extends Char {
 		belongings.restoreFromBundle( bundle );
 	}
 	
+	/** Durable campaign ownership; acquisition code must call this explicitly. */
+	public SystemFamiliarRecord systemFamiliarRecord() {
+		return systemFamiliarRecord;
+	}
+
+	/** Grants the prototype slime familiar. Not called automatically at game start. */
+	public void grantSystemSlimeFamiliar() {
+		systemFamiliarRecord.grantSlime();
+	}
+
 	public static void preview( GamesInProgress.Info info, Bundle bundle ) {
 		info.level = bundle.getInt( LEVEL );
 		info.str = bundle.getInt( STRENGTH );
