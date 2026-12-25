@@ -35,6 +35,29 @@ public class SystemCharacterCreationTest {
     }
 
     @Test
+    public void firstEssenceOddsAreExplicitAndTotalOneHundredPercent() {
+        String odds = SystemCharacterCreation.rarityOddsText();
+        assertTrue(odds.contains("Common: 75.0%"));
+        assertTrue(odds.contains("Uncommon: 18.0%"));
+        assertTrue(odds.contains("Rare: 5.0%"));
+        assertTrue(odds.contains("Epic: 1.5%"));
+        assertTrue(odds.contains("Legendary: 0.5%"));
+    }
+
+    @Test
+    public void pendingFirstEssenceIsStableUntilCancelledOrApplied() {
+        SystemCharacterCreation.Creation first =
+                SystemCharacterCreation.setPending("human", "guard", 20261225L);
+        assertTrue(SystemCharacterCreation.hasPendingFor("human", "guard"));
+        assertSame(first, SystemCharacterCreation.pendingCreation());
+        assertSame(first, SystemCharacterCreation.pendingCreation());
+
+        SystemCharacterCreation.cancelPending();
+        assertNull(SystemCharacterCreation.pendingCreation());
+        assertFalse(SystemCharacterCreation.hasPendingFor("human", "guard"));
+    }
+
+    @Test
     public void applyingNewCharacterDataFillsOnlyTheFirstEssenceSlot() {
         Hero hero = new Hero();
         SystemCharacterCreation.setPending("human", "scout", 20261225L);
