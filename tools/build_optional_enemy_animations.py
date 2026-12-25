@@ -19,6 +19,7 @@ from PIL import Image
 SOURCE_DIR = Path("enemy_animations_source")
 OUTPUT_DIR = Path("generated/enemy_animations")
 FRAME_SIZE = (32, 32)
+SOURCE_FPS = 10
 NAME_RE = re.compile(r"^enemies-(skeleton1|skeleton2|vampire)_(attack|death2?|idle|movement|movemen|take_damage)\.png$")
 
 
@@ -78,7 +79,7 @@ def build_enemy_animations(project_root: Path) -> Path:
             "frame_width": FRAME_SIZE[0],
             "frame_height": FRAME_SIZE[1],
             "frame_count": strip.width // FRAME_SIZE[0],
-            "fps": None,
+            "fps": SOURCE_FPS,
             "loop": animation in ("idle", "movement"),
             "source_sha256": sha256(source),
         })
@@ -96,7 +97,8 @@ def build_enemy_animations(project_root: Path) -> Path:
         manifest = {
             "schema": "optional-enemy-animations/1",
             "frame_size": list(FRAME_SIZE),
-            "timing_policy": "fps intentionally unspecified pending source timeline review and in-game scale validation",
+            "fps": SOURCE_FPS,
+            "timing_source": "enemies.aseprite timeline: all 162 frames use 100 ms duration",
             "animations": entries,
         }
         (temporary_root / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
