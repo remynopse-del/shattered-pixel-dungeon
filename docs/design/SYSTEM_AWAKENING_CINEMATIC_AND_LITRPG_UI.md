@@ -390,3 +390,13 @@ Limitations still open:
 - Applied a shared cyan/slate/gold tint to the existing Chrome nine-patch styles used by windows, toasts, tabs, tags, scroll panels and grey buttons. Red warning buttons remain red. This is the first broad visual migration step; individual HUD icons, layouts, inventory grids, typography and detailed screen hierarchy still need dedicated redesign passes.
 - The artwork is original generated game art, processed to a small indexed-colour pixel-style atlas for mobile memory/performance. It is not an HWFWM or Scofox canon asset.
 - Android CI for the shared Chrome commit `5e5acd3` passed. CI for the later illustrated-scene integration is running/pending; APK availability and device testing are not yet confirmed.
+
+
+### Follow-up visual hierarchy pass
+
+- Replaced the generic yellow window-title accent with System cyan and shifted the shared resource accent to warm gold; shared Chrome already carries the slate/cyan/gold palette.
+- Reworked the in-run Player > System profile tab into clear PLAYER PROFILE, ATTRIBUTES and ESSENCE CONFIGURATION sections, with separate muted labels and brighter values. Nature, background/path, four existing attributes and four Essence slots are displayed without changing their underlying values or progression logic.
+- Added a seven-segment progress indicator to the awakening transmission.
+- Refined the story text so it does not imply every entrant changes race, and clarifies that the first Essence draw follows character configuration rather than happening in the cinematic.
+- No formulas, attribute values, Essence chances, rarity labels, or ability effects were changed.
+- The latest branch head now includes these UI changes. CI workflows have been repeatedly queued/cancelled while newer commits superseded earlier runs; no successful build for this latest head is confirmed yet.
