@@ -156,10 +156,17 @@ public class SystemSlimeFamiliar extends DirectableAlly {
         // This is intentionally not restored as true from any saved actor state.
         attacksAutomatically = false;
 
-        if (command == Command.HOLD || command == Command.GUARD) {
-            holdPosition();
-        } else {
+        if (command == Command.FOLLOW) {
             followHero();
+        } else {
+            // DirectableAlly restored the guard destination and movement flag.
+            // Preserve an in-progress walk to a saved guard post.
+            enemy = null;
+            if (command == Command.HOLD || defendingPos < 0) {
+                defendingPos = pos;
+                movingToDefendPos = false;
+            }
+            state = WANDERING;
         }
     }
 
