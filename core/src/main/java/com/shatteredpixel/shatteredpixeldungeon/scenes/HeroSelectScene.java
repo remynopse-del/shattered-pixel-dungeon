@@ -54,6 +54,7 @@ import com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndTitledMessage;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndVictoryCongrats;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndSystemCharacterCreation;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndSystemEssenceDraw;
 import com.watabou.gltextures.TextureCache;
 import com.watabou.input.PointerEvent;
 import com.watabou.noosa.Camera;
@@ -417,8 +418,19 @@ public class HeroSelectScene extends PixelScene {
 		if (GamesInProgress.selectedClass == null) return;
 		Dungeon.hero = null;
 		Dungeon.daily = Dungeon.dailyReplay = false;
-		Dungeon.initSeed();
-		SystemCharacterCreation.setPending(natureId, backgroundId, Dungeon.seed);
+
+		SystemCharacterCreation.Creation creation;
+		if (SystemCharacterCreation.hasPendingFor(natureId, backgroundId)) {
+			creation = SystemCharacterCreation.pendingCreation();
+		} else {
+			Dungeon.initSeed();
+			creation = SystemCharacterCreation.setPending(natureId, backgroundId, Dungeon.seed);
+		}
+		WndSystemEssenceDraw.show(creation);
+	}
+
+	/** Called only after the player reveals and accepts the one-time first Essence. */
+	public static void beginSystemCharacterExpedition() {
 		ActionIndicator.clearAction();
 		InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
 		Game.switchScene(InterlevelScene.class);
