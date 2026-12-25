@@ -320,7 +320,7 @@ public final class SystemCharacterCreation {
     public static String rarityOddsText() {
         StringBuilder text = new StringBuilder();
         for (int i = 0; i < RARITIES.length; i++) {
-            if (i > 0) text.append("\\n");
+            if (i > 0) text.append("\n");
             text.append(RARITIES[i]).append(": ")
                     .append(String.format(java.util.Locale.ROOT, "%.1f", RARITY_WEIGHTS[i] / 100.0))
                     .append("%");
