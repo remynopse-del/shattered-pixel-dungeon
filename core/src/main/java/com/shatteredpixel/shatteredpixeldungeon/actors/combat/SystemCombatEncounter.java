@@ -17,7 +17,6 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -84,6 +83,9 @@ public final class SystemCombatEncounter {
         }
 
         private void consume(ActionSlot slot, int movementCost) {
+            if (slot != ActionSlot.MOVEMENT && movementCost != 0) {
+                throw new IllegalArgumentException("Only movement actions may consume movement points");
+            }
             switch (slot) {
                 case MOVEMENT:
                     if (movementCost <= 0 || movementCost > movementPoints) {
@@ -208,6 +210,7 @@ public final class SystemCombatEncounter {
                 || new HashSet<>(hostiles).size() != hostiles.size()) {
             throw new IllegalArgumentException("Combatant IDs must be unique and hostiles cannot include the player");
         }
+        for (String hostileId : hostiles) requireId(hostileId, "hostileId");
         Collections.sort(hostiles);
 
         List<String> actors = new ArrayList<>();
@@ -313,7 +316,8 @@ public final class SystemCombatEncounter {
             throw new IllegalArgumentException("Reaction actor is not active in this encounter");
         }
         validateTarget(targetId);
-        if (kind == ActionKind.MOVE || kind == ActionKind.WAIT || kind == ActionKind.FLEE) {
+        if (kind == null || kind == ActionKind.MOVE
+                || kind == ActionKind.WAIT || kind == ActionKind.FLEE) {
             throw new IllegalArgumentException("Unsupported reaction kind");
         }
         currentBudgets.get(actorId).consume(ActionSlot.REACTION, 0);
