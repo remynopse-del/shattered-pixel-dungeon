@@ -67,6 +67,18 @@ Implementation must therefore be staged:
 - Shattered Pixel Dungeon's `Mob.act()` already calculates enemy field-of-view and AI state, while `Actor.process()` owns the turn scheduler. Those are integration points, not proof that real-time exploration is already implemented.
 - LAW M25–M27 supplies the evidence-gated ability/rule architecture. It does not provide numeric combat costs or a complete imported codex.
 
+
+
+## Implemented domain-model foundation
+
+The current implementation branch adds:
+
+- `SystemPerception`: deterministic visual, auditory and creature-specific sense checks. Proximity by itself never detects the player.
+- `SystemCombatEncounter`: the two requested encounter triggers, stable initiative, preserved opening attacks, unique action IDs, turn ownership, configurable movement/main/bonus/reaction/free action budgets, and explicit encounter end reasons.
+- JUnit tests for perception, stable initiative, opening attacks, movement plus abilities, off-turn reactions and victory.
+
+These classes are deliberately engine-neutral. They do not yet call `Mob.act()`, change `Actor.process()`, or alter the current playable turn loop. The next integration stage must connect Mob detection and Hero attacks to the encounter controller, then implement a separate real-time exploration clock. Do not describe this branch as having playable real-time exploration yet.
+
 ## Explicit non-goals
 
 - No familiars, pets, followers or party companions are introduced by this change.
