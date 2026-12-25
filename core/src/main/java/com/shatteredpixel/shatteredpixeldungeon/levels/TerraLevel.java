@@ -147,6 +147,13 @@ public class TerraLevel extends Level {
     }
 
     @Override
+    public String waterTex() {
+        // GameScene creates a repeating water SkinnedBlock for every level.
+        // Reuse the shipped sewers water texture until Terra has a dedicated one.
+        return Assets.Environment.WATER_SEWERS;
+    }
+
+    @Override
     public String tilesTex() {
         return Assets.SystemWorld.TERRA_GROUND;
     }
