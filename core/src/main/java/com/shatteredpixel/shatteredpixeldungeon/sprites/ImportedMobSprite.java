@@ -19,6 +19,7 @@ import com.watabou.noosa.TextureFilm;
 
 import java.util.IdentityHashMap;
 import java.util.Map;
+import com.watabou.utils.Callback;
 
 /**
  * MobSprite adapter for imported characters whose animations are stored as
@@ -28,6 +29,11 @@ public abstract class ImportedMobSprite extends MobSprite {
 
     private final Map<Animation, String> animationTextures = new IdentityHashMap<>();
     private String currentTexturePath;
+
+    protected Animation alternateAttack;
+    protected Animation block;
+    protected Animation hurt;
+    protected Animation jumpFall;
 
     protected ImportedMobSprite() {
         super();
@@ -56,6 +62,29 @@ public abstract class ImportedMobSprite extends MobSprite {
         animation.frames(film, frameIds);
         animationTextures.put(animation, texturePath);
         return animation;
+    }
+
+    /** Plays a second authored attack animation without changing combat resolution. */
+    public void playAlternateAttack(Callback callback) {
+        if (alternateAttack == null) return;
+        animCallback = callback;
+        play(alternateAttack);
+    }
+
+    /** Presentation hook for a future rules-driven block/parry response. */
+    public void playBlock() {
+        if (block != null) play(block);
+    }
+
+    /** Presentation hook for a damage event already resolved by gameplay. */
+    public void playHurt() {
+        if (hurt != null) play(hurt);
+    }
+
+    @Override
+    public void jump(int from, int to, float height, float duration, Callback callback) {
+        super.jump(from, to, height, duration, callback);
+        if (jumpFall != null) play(jumpFall);
     }
 
     @Override
