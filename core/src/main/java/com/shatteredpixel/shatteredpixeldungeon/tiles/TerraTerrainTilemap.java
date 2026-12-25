@@ -29,6 +29,7 @@ public class TerraTerrainTilemap extends DungeonTerrainTilemap {
                 return WATER;
             case Terrain.ENTRANCE:
             case Terrain.EXIT:
+            case Terrain.EMPTY_DECO:
                 return WOOD;
             case Terrain.EMPTY_SP:
                 return ROCK;
