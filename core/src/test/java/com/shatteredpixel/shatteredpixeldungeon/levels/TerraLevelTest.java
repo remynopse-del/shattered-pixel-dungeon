@@ -36,6 +36,8 @@ public class TerraLevelTest {
             assertEquals(Terrain.EMPTY_DECO, level.map[level.pointToCell(new Point(26, 17))]);
             assertTrue(level.mapped[portal.cell()]);
             assertFalse(level.mapped[level.pointToCell(new Point(40, 30))]);
+            assertNull(level.addRespawner());
+            assertFalse(level.spawnMob(0));
         } finally {
             Dungeon.depth = previousDepth;
             Dungeon.terraEnabled = previousTerraEnabled;
