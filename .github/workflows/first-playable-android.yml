@@ -5,10 +5,12 @@ on:
     branches:
       - feature/first-playable-android-build
       - feature/shattered-system-app-identity
+      - feature/character-creation-engine-integration
   pull_request:
     branches:
       - master
       - feature/first-playable-android-build
+      - feature/shattered-system-app-identity
   workflow_dispatch:
 
 permissions:

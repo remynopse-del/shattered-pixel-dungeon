@@ -233,6 +233,17 @@ public class Hero extends Char {
 	public Belongings belongings;
 	
 	public int STR;
+
+	// Scofox character profile data. These values do not yet affect SPD combat formulas.
+	public int systemCreationVersion = 0;
+	public String systemNatureId = "";
+	public String systemBackgroundId = "";
+	public int systemPower, systemSpeed, systemSpirit, systemRecovery;
+	public long systemCreationSeed;
+	public String systemEssenceSlot1 = "", systemEssenceSlot2 = "", systemEssenceSlot3 = "", systemEssenceSlot4 = "";
+	public String systemEssenceName = "", systemEssenceRarity = "", systemEssenceCatalogueId = "";
+	public int systemEssenceRarityWeight, systemEssenceTotalWeight;
+	public int systemEssenceCatalogueVersion, systemEssenceRuleVersion;
 	
 	public float awareness;
 	
@@ -303,6 +314,25 @@ public class Hero extends Char {
 	private static final String LEVEL		= "lvl";
 	private static final String EXPERIENCE	= "exp";
 	private static final String HTBOOST     = "htboost";
+	private static final String SYSTEM_CREATION_VERSION = "system_creation_version";
+	private static final String SYSTEM_NATURE = "system_nature";
+	private static final String SYSTEM_BACKGROUND = "system_background";
+	private static final String SYSTEM_POWER = "system_power";
+	private static final String SYSTEM_SPEED = "system_speed";
+	private static final String SYSTEM_SPIRIT = "system_spirit";
+	private static final String SYSTEM_RECOVERY = "system_recovery";
+	private static final String SYSTEM_CREATION_SEED = "system_creation_seed";
+	private static final String SYSTEM_ESSENCE_1 = "system_essence_1";
+	private static final String SYSTEM_ESSENCE_2 = "system_essence_2";
+	private static final String SYSTEM_ESSENCE_3 = "system_essence_3";
+	private static final String SYSTEM_ESSENCE_4 = "system_essence_4";
+	private static final String SYSTEM_ESSENCE_NAME = "system_essence_name";
+	private static final String SYSTEM_ESSENCE_RARITY = "system_essence_rarity";
+	private static final String SYSTEM_ESSENCE_RARITY_WEIGHT = "system_essence_rarity_weight";
+	private static final String SYSTEM_ESSENCE_TOTAL_WEIGHT = "system_essence_total_weight";
+	private static final String SYSTEM_ESSENCE_CATALOGUE_ID = "system_essence_catalogue_id";
+	private static final String SYSTEM_ESSENCE_CATALOGUE_VERSION = "system_essence_catalogue_version";
+	private static final String SYSTEM_ESSENCE_RULE_VERSION = "system_essence_rule_version";
 	
 	@Override
 	public void storeInBundle( Bundle bundle ) {
@@ -325,6 +355,26 @@ public class Hero extends Char {
 		bundle.put( EXPERIENCE, exp );
 		
 		bundle.put( HTBOOST, HTBoost );
+
+		bundle.put(SYSTEM_CREATION_VERSION, systemCreationVersion);
+		bundle.put(SYSTEM_NATURE, systemNatureId);
+		bundle.put(SYSTEM_BACKGROUND, systemBackgroundId);
+		bundle.put(SYSTEM_POWER, systemPower);
+		bundle.put(SYSTEM_SPEED, systemSpeed);
+		bundle.put(SYSTEM_SPIRIT, systemSpirit);
+		bundle.put(SYSTEM_RECOVERY, systemRecovery);
+		bundle.put(SYSTEM_CREATION_SEED, systemCreationSeed);
+		bundle.put(SYSTEM_ESSENCE_1, systemEssenceSlot1);
+		bundle.put(SYSTEM_ESSENCE_2, systemEssenceSlot2);
+		bundle.put(SYSTEM_ESSENCE_3, systemEssenceSlot3);
+		bundle.put(SYSTEM_ESSENCE_4, systemEssenceSlot4);
+		bundle.put(SYSTEM_ESSENCE_NAME, systemEssenceName);
+		bundle.put(SYSTEM_ESSENCE_RARITY, systemEssenceRarity);
+		bundle.put(SYSTEM_ESSENCE_RARITY_WEIGHT, systemEssenceRarityWeight);
+		bundle.put(SYSTEM_ESSENCE_TOTAL_WEIGHT, systemEssenceTotalWeight);
+		bundle.put(SYSTEM_ESSENCE_CATALOGUE_ID, systemEssenceCatalogueId);
+		bundle.put(SYSTEM_ESSENCE_CATALOGUE_VERSION, systemEssenceCatalogueVersion);
+		bundle.put(SYSTEM_ESSENCE_RULE_VERSION, systemEssenceRuleVersion);
 
 		belongings.storeInBundle( bundle );
 	}
@@ -349,9 +399,34 @@ public class Hero extends Char {
 		
 		STR = bundle.getInt( STRENGTH );
 
+		systemCreationVersion = bundle.getInt(SYSTEM_CREATION_VERSION);
+		systemNatureId = safeBundleString(bundle, SYSTEM_NATURE);
+		systemBackgroundId = safeBundleString(bundle, SYSTEM_BACKGROUND);
+		systemPower = bundle.getInt(SYSTEM_POWER);
+		systemSpeed = bundle.getInt(SYSTEM_SPEED);
+		systemSpirit = bundle.getInt(SYSTEM_SPIRIT);
+		systemRecovery = bundle.getInt(SYSTEM_RECOVERY);
+		systemCreationSeed = bundle.getLong(SYSTEM_CREATION_SEED);
+		systemEssenceSlot1 = safeBundleString(bundle, SYSTEM_ESSENCE_1);
+		systemEssenceSlot2 = safeBundleString(bundle, SYSTEM_ESSENCE_2);
+		systemEssenceSlot3 = safeBundleString(bundle, SYSTEM_ESSENCE_3);
+		systemEssenceSlot4 = safeBundleString(bundle, SYSTEM_ESSENCE_4);
+		systemEssenceName = safeBundleString(bundle, SYSTEM_ESSENCE_NAME);
+		systemEssenceRarity = safeBundleString(bundle, SYSTEM_ESSENCE_RARITY);
+		systemEssenceRarityWeight = bundle.getInt(SYSTEM_ESSENCE_RARITY_WEIGHT);
+		systemEssenceTotalWeight = bundle.getInt(SYSTEM_ESSENCE_TOTAL_WEIGHT);
+		systemEssenceCatalogueId = safeBundleString(bundle, SYSTEM_ESSENCE_CATALOGUE_ID);
+		systemEssenceCatalogueVersion = bundle.getInt(SYSTEM_ESSENCE_CATALOGUE_VERSION);
+		systemEssenceRuleVersion = bundle.getInt(SYSTEM_ESSENCE_RULE_VERSION);
+
 		belongings.restoreFromBundle( bundle );
 	}
 	
+	private static String safeBundleString(Bundle bundle, String key) {
+		String value = bundle.getString(key);
+		return value == null ? "" : value;
+	}
+
 	public static void preview( GamesInProgress.Info info, Bundle bundle ) {
 		info.level = bundle.getInt( LEVEL );
 		info.str = bundle.getInt( STRENGTH );
