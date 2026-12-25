@@ -62,6 +62,7 @@ public class WndHero extends WndTabbed {
 	private StatsTab stats;
 	private TalentsTab talents;
 	private BuffsTab buffs;
+	private SystemTab system;
 
 	public static int lastIdx = 0;
 
@@ -82,6 +83,11 @@ public class WndHero extends WndTabbed {
 		add( buffs );
 		buffs.setRect(0, 0, WIDTH, HEIGHT);
 		buffs.setupList();
+
+		system = new SystemTab();
+		add(system);
+		system.setRect(0, 0, WIDTH, HEIGHT);
+		system.setupList();
 		
 		add( new IconTab( Icons.get(Icons.RANKINGS) ) {
 			protected void select( boolean value ) {
@@ -110,6 +116,13 @@ public class WndHero extends WndTabbed {
 				buffs.visible = buffs.active = selected;
 			}
 		} );
+		add( new IconTab( Icons.get(Icons.INFO) ) {
+			protected void select( boolean value ) {
+				super.select( value );
+				if (selected) lastIdx = 3;
+				system.visible = system.active = selected;
+			}
+		} );
 
 		layoutTabs();
 
@@ -135,6 +148,7 @@ public class WndHero extends WndTabbed {
 		super.offset(xOffset, yOffset);
 		talents.layout();
 		buffs.layout();
+		system.layout();
 	}
 
 	private class StatsTab extends Group {
@@ -245,6 +259,89 @@ public class WndHero extends WndTabbed {
 		
 		public float height() {
 			return pos;
+		}
+	}
+
+
+	/**
+	 * Read-only Scofox profile. This displays saved character data without
+	 * changing turn state or applying unimplemented attribute combat effects.
+	 */
+	private class SystemTab extends Component {
+
+		private static final int GAP = 3;
+		private float pos;
+		private ScrollPane profileList;
+
+		@Override
+		protected void createChildren() {
+			super.createChildren();
+			profileList = new ScrollPane(new Component());
+			add(profileList);
+		}
+
+		@Override
+		protected void layout() {
+			super.layout();
+			profileList.setRect(0, 0, width, height);
+		}
+
+		private void setupList() {
+			Component content = profileList.content();
+			Hero hero = Dungeon.hero;
+
+			addLine(content, "SCOFOX CHARACTER");
+			addLine(content, "Nature: " + displayNature(hero));
+			addLine(content, "Background: " + displayBackground(hero));
+			addLine(content, "ATTRIBUTES");
+			addLine(content, "Power: " + hero.systemPower);
+			addLine(content, "Speed: " + hero.systemSpeed);
+			addLine(content, "Spirit: " + hero.systemSpirit);
+			addLine(content, "Recovery: " + hero.systemRecovery);
+			addLine(content, "ESSENCE SLOTS");
+			addLine(content, "1. " + essenceSlotOne(hero));
+			addLine(content, "2. Empty");
+			addLine(content, "3. Empty");
+			addLine(content, "4. Empty");
+
+			content.setSize(profileList.width(), pos);
+			profileList.setSize(profileList.width(), profileList.height());
+		}
+
+		private String displayNature(Hero hero) {
+			if (hero.systemNatureId == null || hero.systemNatureId.isEmpty()) return "Not set";
+			try {
+				return com.shatteredpixel.shatteredpixeldungeon.actors.hero.SystemCharacterCreation
+						.natureName(hero.systemNatureId);
+			} catch (IllegalArgumentException e) {
+				return hero.systemNatureId;
+			}
+		}
+
+		private String displayBackground(Hero hero) {
+			if (hero.systemBackgroundId == null || hero.systemBackgroundId.isEmpty()) return "Not set";
+			try {
+				return com.shatteredpixel.shatteredpixeldungeon.actors.hero.SystemCharacterCreation
+						.backgroundName(hero.systemBackgroundId);
+			} catch (IllegalArgumentException e) {
+				return hero.systemBackgroundId;
+			}
+		}
+
+		private String essenceSlotOne(Hero hero) {
+			if (hero.systemEssenceSlot1 == null || hero.systemEssenceSlot1.isEmpty()) return "Empty";
+			String rarity = hero.systemEssenceRarity == null || hero.systemEssenceRarity.isEmpty()
+					? "" : " (" + hero.systemEssenceRarity + ")";
+			return hero.systemEssenceName + rarity;
+		}
+
+		private void addLine(Component content, String value) {
+			RenderedTextBlock line = PixelScene.renderTextBlock(value, 8);
+			line.maxWidth(WIDTH - 8);
+			line.setPos(4, pos);
+			PixelScene.align(line);
+			content.add(line);
+			pos += line.height() + GAP;
 		}
 	}
 
