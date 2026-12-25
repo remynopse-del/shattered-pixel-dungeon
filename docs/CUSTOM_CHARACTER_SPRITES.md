@@ -39,3 +39,8 @@ No existing Mob class has been assigned these sprites. This is intentional: the 
 4. Connect one test mob and verify idle, move, attack, and death.
 5. Add the remaining mobs only after the first visual test succeeds.
 6. Build and install the Android APK after desktop validation.
+
+
+## Continuous integration
+
+The parent integration branch now includes a GitHub Actions workflow that runs `./gradlew :core:test` on pull requests. This sprite branch is stacked on that integration branch so the same core test job can validate the combined rules and sprite code. A passing CI result is still required before either pull request is marked ready for review.
