@@ -27,6 +27,20 @@ The current reviewed book evidence supports separate progression tracks:
 
 **Primary reviewed locators:** Book 1 Chs. 8, 15, 19 and 99; Book 2 Chs. 5, 7, 8 and 22; Book 3 Chs. 14, 21 and 45; Book 4 Ch. 10; Book 5 Chs. 4, 7, 15, 18, 25, 27 and 50; Book 6 Ch. 41; Book 7 Chs. 15 and 29; Book 8 Ch. 68; Book 9 Ch. 45.
 
+## Additional book findings that affect migration
+
+The expanded Books 4–9 review adds several important constraints:
+
+- **Two different Silver bottlenecks:** Book 6, Chapter 41 shows individual abilities stalling at Silver 4 while attributes remain Silver 3. Book 7, Chapter 15 separately identifies all four attributes reaching Silver 4 as the recognised Silver wall. Track these separately until the exact relationship is reconciled.
+- **Rank-up is not just a level increment:** Books 5 and 9 show a purge/reconstruction transition and a period of physical strain/recovery. Species-specific rank-up effects are not fully established.
+- **Silver-rank encounter dynamics change:** Book 9, Chapter 85 identifies swarms of weaker monsters, balanced packs and powerful solo/pair monsters. At Silver, even weak monsters become highly resilient and one-hit kills decline; the most dangerous groups are too numerous to focus down but too tough to clear quickly.
+- **Rank disparity is not the only difficulty factor:** durability, mobility, attack variety, numbers, team composition, area effects, terrain, objectives and tactical skill all matter. Specific abilities/titles can bypass particular rank protections.
+- **World-state magic affects difficulty:** magical density and magical saturation are separate. Density influences manifestation strength/rank and whether rituals/equipment function; saturation influences manifestation frequency. Desolation can also penalise recovery and increase spirit-coin costs.
+- **Training/mastery is independent:** core use, Essence ability rank, physical/magical conditioning, combat technique and practical mastery are separate. A character with a strong ability set can still be undertrained.
+- **Challenge opportunity changes by rank:** lower-rank characters may benefit from dangerous higher-rank encounters; Silver-to-Gold progression traditionally uses challenging Silver-rank monsters because Gold-rank monsters are too dangerous to fight casually.
+
+Primary locators and chapter notes are in [PROJECT-SYSTEM research PR #143](https://github.com/remynopse-del/PROJECT-SYSTEM/pull/143).
+
 ## Existing engine dependencies found
 
 The following were verified directly in the current branch source. This is a targeted audit, not yet a repository-wide exhaustive search.
