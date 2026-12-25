@@ -7,16 +7,17 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.scenes;
 
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton;
-import com.shatteredpixel.shatteredpixeldungeon.ui.TitleBackground;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.ColorBlock;
+import com.watabou.noosa.Image;
 import com.watabou.noosa.Game;
 import com.watabou.utils.RectF;
 
@@ -58,6 +59,7 @@ public class SystemAwakeningScene extends PixelScene {
 
     private RectF insets;
     private ColorBlock scanLine;
+    private Image cinematicArt;
     private ColorBlock panel;
     private ColorBlock panelAccent;
     private RenderedTextBlock systemLabel;
@@ -89,8 +91,10 @@ public class SystemAwakeningScene extends PixelScene {
         float usableW = screenW - insets.left - insets.right;
         float usableH = screenH - insets.top - insets.bottom;
 
-        add(new TitleBackground(screenW, screenH));
-        add(new ColorBlock(screenW, screenH, 0xCC030914));
+        cinematicArt = new Image(Assets.Sprites.SYSTEM_AWAKENING, 0, 0, 40, 60);
+        cinematicArt.scale.set(screenW / 40f, screenH / 60f);
+        add(cinematicArt);
+        add(new ColorBlock(screenW, screenH, 0x66030914));
 
         // Fine System grid, kept deliberately subtle behind the text.
         for (int i = 1; i < 8; i++) {
@@ -116,7 +120,7 @@ public class SystemAwakeningScene extends PixelScene {
         float panelX = insets.left + (usableW - panelW) / 2f;
         float panelY = insets.top + (usableH - panelH) / 2f - 3;
 
-        panel = new ColorBlock(panelW, panelH, 0xE6101E2A);
+        panel = new ColorBlock(panelW, panelH, 0xD0101E2A);
         panel.x = panelX;
         panel.y = panelY;
         add(panel);
@@ -191,6 +195,14 @@ public class SystemAwakeningScene extends PixelScene {
     }
 
     private void showBeat() {
+        int frame = beat <= 1 ? 0 : (beat <= 3 ? 1 : (beat <= 5 ? 2 : 3));
+        int frameX = (frame % 2) * 40;
+        int frameY = (frame / 2) * 60;
+        cinematicArt.copy(new Image(Assets.Sprites.SYSTEM_AWAKENING, frameX, frameY, 40, 60));
+        cinematicArt.scale.set(Camera.main.width / 40f, Camera.main.height / 60f);
+        cinematicArt.x = 0;
+        cinematicArt.y = 0;
+
         headline.text(HEADERS[beat]);
         headline.maxWidth((int) Math.min(Camera.main.width - insets.left - insets.right - 28, 260));
         headline.setPos(
