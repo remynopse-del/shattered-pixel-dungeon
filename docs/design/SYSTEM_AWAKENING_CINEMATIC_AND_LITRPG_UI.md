@@ -312,3 +312,71 @@ These are visual/UX references only. Do not copy proprietary artwork, layouts wh
 ## Known source/file gap
 
 Some files previously uploaded in other conversations have expired and are not currently available for direct inspection. The Notion research record notes that Books 10–13 were not found in the prior Gmail source search, and some older uploads expired. Re-upload any specific missing HWFWM books, Scofox/LAW rule files, or visual references you want used directly. Until then, do not invent their contents.
+
+
+## Research synthesis and visual decisions (expanded)
+
+### LitRPG/System interface conventions
+
+The sources reviewed support a consistent interface grammar rather than one-off fantasy windows:
+
+- **System as a narrative interface:** the interface should feel like an entity in the fiction. Short notices, registration states, objective updates and status windows are the System speaking through its own UI. The player should be able to understand what the System knows versus what the player has discovered.
+- **Four interface placements:** non-diegetic HUD, diegetic in-world interface, spatial/world-anchored indicators and meta feedback can coexist. For this game, the main HUD remains non-diegetic and compact; System transmissions and character/Essence windows are diegetic-feeling overlays; portals and discovered hazards use spatial markers; brief scan/glitch transitions are meta feedback.
+- **Information on demand:** important information is easy to find, but not permanently displayed if it is not currently useful. Keep the centre of the playfield clear; put detailed stats, ability descriptions, inventory and bestiary behind deliberate taps.
+- **Reusable components before screen polish:** settle information hierarchy, behaviour and edge states first; then style shared panels, tabs, buttons, cards and status rows. This avoids different windows inventing different patterns for the same action.
+- **Mobile-specific interaction:** the interface must be designed for touch rather than shrinking a desktop HUD. Use larger targets, concise labels, portrait-first reflow, safe insets, clear pressed/selected states and minimal overlapping overlays.
+- **Pixel art + System contrast:** preserve the world sprite scale and pixel language; use a cleaner System layer with dark translucent panels, high-contrast type, restrained cyan scan accents, and gold/red only for meaningful statuses. Rarity uses label + icon + colour/pattern, never colour alone.
+- **Motion restraint:** use brief, purposeful scan sweeps, panel transitions and reward reveals. Avoid constant shimmer, blinking, background noise or notifications.
+
+### Cutscene direction and pacing findings
+
+The cinematic should be an in-engine sequence rather than a pre-rendered video, so it loads quickly, inherits the game's pixel-art presentation, can be skipped at any time, and hands control directly to character creation. Research on game cutscenes emphasizes shot composition, staging, pacing, storyboards/animatics and continuity at the transition back to gameplay.
+
+Apply those findings as follows:
+
+1. Establish Earth with a wide establishing view before showing detail.
+2. Use a slow push-in or scan sweep for initialization; do not start with rapid cuts.
+3. Reveal portals in a wide shot, then use short location inserts to establish global scale.
+4. Show human reactions and silhouettes to make the summons emotionally legible without a long dialogue scene.
+5. Use registration geometry as a transition motif for Player status and racial transformation.
+6. Keep the Essence foreshadow brief; do not show a mass draw or imply a gacha result for every person on screen.
+7. Hold on the Labyrinth reveal long enough to communicate the stakes.
+8. End by moving through a portal into the game's normal camera framing, then hand off to character creation.
+
+Use an animatic/storyboard pass to check the 45–60 second rhythm before producing final illustration and animation assets. Audio is optional; every story-critical beat must be communicated in text and visible action. Skip and reduced-motion settings must not block progress.
+
+### Research sources reviewed
+
+- Unity, *Video game UX and UI basics: How games talk to players* (23 Oct 2026): UI vs UX, HUD, diegetic and non-diegetic placements, information hierarchy and accessibility. https://unity.com/blog/video-game-ui-ux-basics
+- Sketch, *What is game UI?* — mobile touch interaction, interface cues, HUD and game UI categories. https://www.sketch.com/blog/game-ui-design/
+- Game UI Database — categories for title/system menus, game setup, stats, resource management, equipping, HUD messages and notifications; filters for RPG, pixel and transitions. https://www.gameuidatabase.com/
+- Interface In Game — searchable screenshots across RPG, fantasy, pixel art and sci-fi interfaces. https://interfaceingame.com/
+- Game Developer, *How to Build a Better Cutscene* — shot composition, staging, pacing, storyboard and animatic workflow, in-engine cutscene constraints and transition continuity. https://www.gamedeveloper.com/art/how-to-build-a-better-cutscene
+- VFS, *What Is Narrative Design in Video Games?* (8 Dec 2026): environmental storytelling, consistency between story and mechanics, and narrative handoff/edge cases. https://vfs.edu/news/what-is-narrative-design-in-video-games-a-practical-guide
+- MoCap Online, *Cutscene Direction for Games* — in-engine timelines, camera/event tracks, transitions and accessibility. https://mocaponline.com/blogs/mocap-news/cutscene-direction-game-cinematics
+- Wayfarer Pixel UI (visual asset example; no assets copied): https://c2games.itch.io/wayfarer-pixel-ui
+- Slate & Brass UI kit (visual asset example; no assets copied): https://lukaraii.itch.io/slate-brass-ui
+
+These are UX and visual-design references, not LitRPG canon. The actual look of Scofox and any source-specific HWFWM System presentation must be checked against the relevant book files and Scofox materials before claiming a match. Some previously uploaded files have expired; request re-upload for direct inspection when needed.
+
+## Runtime implementation status — first cinematic pass
+
+Implemented on branch `feature/system-awakening-cinematic-litrpg-ui`:
+
+- Added `SystemAwakeningScene`, a timed seven-beat in-engine sequence using a dark System overlay, geometric grid and moving scan line.
+- Beats cover Earth identification, Scofox initialization, global portals, summons, Player registration/racial assignment, pending first Essence, and the Dungeon Labyrinth threat.
+- Added persistent `SPDSettings.systemIntroSeen` profile flag.
+- Main title-screen new-game path routes through the cinematic on first run.
+- Empty save-slot new-game path also routes through the cinematic, even when other save slots exist.
+- Continue/load of existing saves bypasses the cinematic.
+- Continue button advances beats; Skip and Back end the sequence; the final beat hands off to existing nature selection.
+- The cinematic does not roll or modify the first Essence; existing character-creation gacha remains the only draw.
+- Added the new branch to the Android CI workflow's push filter and its base branch to the pull-request filter.
+
+Limitations still open:
+- This is a functional text-and-System-overlay prototype, not the final illustrated cinematic. Earth, portal, crowd, race transformation and Labyrinth artwork/animation still need original pixel-art assets and a visual review.
+- No voiceover or audio cues are added.
+- Replay entry in Settings/Codex is not implemented yet.
+- Cinematic strings are currently English literals; localisation is pending.
+- CI run and Android APK validation are pending; do not claim a successful build or device test until verified.
+- The full LitRPG UI redesign remains a staged migration. Only the cinematic System panel has the new presentation at this point.
