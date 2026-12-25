@@ -11,8 +11,9 @@ buildscript {
 allprojects {
 
     ext {
-        appName = 'Shattered Pixel Dungeon'
-        appPackageName = 'com.shatteredpixel.shatteredpixeldungeon'
+        appName = 'Shattered System Dungeon'
+        appPackageName = 'com.scofox.shatteredsystemdungeon'
+        // TODO: Replace the upstream developer contact with a project-owned support address before public distribution.
         appDevEmail = 'Evan@ShatteredPixel.com'
 
         //Full releases gets +2 on version code, needed for an F-Droid quirk

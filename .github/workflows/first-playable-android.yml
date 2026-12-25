@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - feature/first-playable-android-build
+      - feature/shattered-system-app-identity
   pull_request:
     branches:
       - master
+      - feature/first-playable-android-build
   workflow_dispatch:
 
 permissions:
