@@ -77,6 +77,19 @@ Bosses should be thematic and source-inspired, but boss abilities and rewards mu
 ## Art direction references
 Use the available Elarion and Verdant Foothills concepts for dense natural detail, village-scale landmarks, rivers/waterfalls, timber-and-stone structures, paths and readable POIs. Use the Four Realms pixel-art reference for top-down settlement density and palette consistency. Use the Mystical Ruins reference for overgrown Earth remnants, abandoned roads, shrines and underground/cavern motifs. These are visual guidance, not canon maps or direct assets.
 
+
+## Email asset selection — simple first pass
+The user's 25 December 2026 asset email has now been inspected. Keep the initial implementation deliberately small:
+- Terra's first camp should use the game's existing compatible tile language for its ground, paths, portal clearing and basic props. Keep most of the island undeveloped.
+- For later settlement buildings and interior prototypes, use the **FL Houses Demo v1.0** pack first; its included license permits personal/commercial use and modification, with credit optional.
+- Use **Medieval Village Exterior v1.0** sparingly for later village structures and props; its included license permits personal/commercial use and modification, with credit appreciated.
+- For dungeon variety, preserve the existing Shattered Pixel Dungeon generator and art as the baseline. Add only a few data-driven POI room templates first. The **Basic Caves & Dungeons 32x32 Standard v1.0** pack is a candidate for cave-themed tiles if its tile size can be integrated cleanly; its included license permits commercial/non-commercial use and editing, prohibits redistribution/resale of the pack, and requests creator credit.
+- **RF Catacombs v1.0** is a later decorative prop option; its included license states public-domain use, including commercial use, with credit appreciated.
+
+Keep the other email packs reserved for later review: the PP interiors/furniture packs, Pixel 16 interiors, Small Forest Asset Pack, 2D Pixel Dungeon Asset Pack, Enemy Animations Set, DungeonTale, PixelPack Tiles and dungeon-pack-free. Their inspected attachments did not include sufficient license text to clear them for shipping. The two PNG previews are references, not source packs.
+
+Do not combine 16px, 32px and 48px art in a single live tileset. Do not replace the current dungeon renderer just to use a new pack. First prototype with current tiles, then introduce one new pack at a time after scale, palette, licensing and Android memory checks. See `docs/design/EMAIL_ASSET_INTEGRATION_PLAN.md` for the full asset triage and implementation order.
+
 ## Implementation phases
 A. Lock the canonical map style after the original starting-town map is re-uploaded or found.
 B. Produce a tile/POI atlas and a static Terra geography prototype.
