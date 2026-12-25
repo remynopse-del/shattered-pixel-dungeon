@@ -9,32 +9,34 @@
  */
 package com.shatteredpixel.shatteredpixeldungeon.actors.system;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
  * Offline, fail-closed adapter for the LAW M27 runtime-eligibility contract.
  *
- * This class validates provenance and approval only. It does not interpret rule
- * effects, calculate attributes, resolve combat, or promote book observations
- * into LAW rules. No rules are bundled or approved by this foundation.
+ * The wire-field names and enum values mirror the LAW M27 RuleRecord model.
+ * This class validates metadata only; it does not interpret effects or mutate
+ * gameplay state.
  */
 public final class SystemRuleRegistry {
 
     public enum EvidenceClass {
         LAW_VERIFIED,
         BOOK_CANON,
-        COMMUNITY,
         INFERENCE,
-        ORIGINAL_GAME_DESIGN,
-        UNKNOWN
+        GAME_DESIGN,
+        UNVERIFIED
     }
 
     public enum Status {
+        REFERENCE_ONLY,
+        PENDING_REVIEW,
         VERIFIED,
-        PROPOSED,
-        UNVERIFIED,
         REJECTED
     }
 
@@ -48,35 +50,104 @@ public final class SystemRuleRegistry {
         MISSING_SOURCE
     }
 
-    /** Immutable metadata only; effect payloads belong to a later validated rules layer. */
+    /** Immutable metadata corresponding to LAW's rule_id/title/source_id record. */
     public static final class RuleRecord {
-        public final String id;
-        public final int version;
+        public final String ruleId;
+        public final String title;
         public final EvidenceClass evidenceClass;
         public final Status status;
         public final boolean executable;
         public final boolean approvedForRuntime;
-        public final String sourceRef;
+        public final String sourceId;
+        public final List<String> constraints;
 
-        public RuleRecord(String id, int version, EvidenceClass evidenceClass,
+        public RuleRecord(String ruleId, String title, EvidenceClass evidenceClass,
                           Status status, boolean executable,
-                          boolean approvedForRuntime, String sourceRef) {
-            if (id == null || id.trim().isEmpty()) {
+                          boolean approvedForRuntime, String sourceId,
+                          List<String> constraints) {
+            if (ruleId == null || ruleId.trim().isEmpty()) {
                 throw new IllegalArgumentException("Rule ID must be non-empty");
-            }
-            if (version < 1) {
-                throw new IllegalArgumentException("Rule version must be positive");
             }
             if (evidenceClass == null || status == null) {
                 throw new IllegalArgumentException("Evidence class and status are required");
             }
-            this.id = id.trim();
-            this.version = version;
+            this.ruleId = ruleId.trim();
+            this.title = title == null ? "" : title.trim();
             this.evidenceClass = evidenceClass;
             this.status = status;
             this.executable = executable;
             this.approvedForRuntime = approvedForRuntime;
-            this.sourceRef = sourceRef == null ? "" : sourceRef.trim();
+            this.sourceId = sourceId == null ? "" : sourceId.trim();
+            this.constraints = constraints == null
+                    ? Collections.<String>emptyList()
+                    : Collections.unmodifiableList(new ArrayList<>(constraints));
+        }
+
+        /**
+         * Maps a decoded LAW JSON object to the Java adapter's typed record.
+         * Unknown enum values and malformed field types are rejected, never guessed.
+         */
+        public static RuleRecord fromLawRecord(Map<String, ?> data) {
+            if (data == null) {
+                throw new IllegalArgumentException("LAW rule record is required");
+            }
+            String ruleId = requiredString(data, "rule_id");
+            String evidence = requiredString(data, "evidence_class");
+            String status = requiredString(data, "status");
+            String sourceId = optionalString(data, "source_id");
+            String title = optionalString(data, "title");
+            boolean executable = requiredBoolean(data, "executable");
+            boolean approved = requiredBoolean(data, "approved_for_runtime");
+
+            List<String> constraints = new ArrayList<>();
+            Object rawConstraints = data.get("constraints");
+            if (rawConstraints != null) {
+                if (!(rawConstraints instanceof List<?>)) {
+                    throw new IllegalArgumentException("constraints must be an array");
+                }
+                for (Object item : (List<?>) rawConstraints) {
+                    if (!(item instanceof String)) {
+                        throw new IllegalArgumentException("constraints entries must be strings");
+                    }
+                    constraints.add((String) item);
+                }
+            }
+
+            try {
+                EvidenceClass evidenceClass = EvidenceClass.valueOf(
+                        evidence.toUpperCase(Locale.ROOT));
+                Status recordStatus = Status.valueOf(status.toUpperCase(Locale.ROOT));
+                return new RuleRecord(ruleId, title, evidenceClass, recordStatus,
+                        executable, approved, sourceId, constraints);
+            } catch (IllegalArgumentException exception) {
+                throw new IllegalArgumentException(
+                        "Unsupported LAW evidence_class or status value", exception);
+            }
+        }
+
+        private static String requiredString(Map<String, ?> data, String key) {
+            Object value = data.get(key);
+            if (!(value instanceof String) || ((String) value).trim().isEmpty()) {
+                throw new IllegalArgumentException(key + " must be a non-empty string");
+            }
+            return ((String) value).trim();
+        }
+
+        private static String optionalString(Map<String, ?> data, String key) {
+            Object value = data.get(key);
+            if (value == null) return "";
+            if (!(value instanceof String)) {
+                throw new IllegalArgumentException(key + " must be a string");
+            }
+            return ((String) value).trim();
+        }
+
+        private static boolean requiredBoolean(Map<String, ?> data, String key) {
+            Object value = data.get(key);
+            if (!(value instanceof Boolean)) {
+                throw new IllegalArgumentException(key + " must be a boolean");
+            }
+            return (Boolean) value;
         }
     }
 
@@ -99,10 +170,10 @@ public final class SystemRuleRegistry {
         if (record == null) {
             throw new IllegalArgumentException("Rule record is required");
         }
-        if (records.containsKey(record.id)) {
-            throw new IllegalArgumentException("Duplicate rule ID: " + record.id);
+        if (records.containsKey(record.ruleId)) {
+            throw new IllegalArgumentException("Duplicate rule ID: " + record.ruleId);
         }
-        records.put(record.id, record);
+        records.put(record.ruleId, record);
     }
 
     /** Unknown or incomplete records always fail closed. */
@@ -112,7 +183,7 @@ public final class SystemRuleRegistry {
         if (record == null) {
             return new Decision(id, false, BlockReason.UNKNOWN_RULE);
         }
-        if (record.sourceRef.isEmpty()) {
+        if (record.sourceId.isEmpty()) {
             return new Decision(id, false, BlockReason.MISSING_SOURCE);
         }
         if (record.evidenceClass != EvidenceClass.LAW_VERIFIED) {
