@@ -14,7 +14,7 @@ Use the assets from the user's 25 December 2026 email to make Terra and procedur
 
 ### Procedural dungeon — first playable pass
 - Keep the existing Shattered Pixel Dungeon room/corridor generation and existing in-game visual language as the baseline. First improve variety through room/POI templates, not by replacing the whole renderer.
-- Use the **Basic Caves & Dungeons 32x32 Standard v1.0** tiles only where its 32x32 scale can be supported cleanly. Its included license allows commercial/non-commercial use and editing, prohibits redistribution/resale of the pack, and requests credit to sch warn hild / the creator at schwarnhild.itch.io.
+- Use the **Basic Caves & Dungeons 32x32 Standard v1.0** tiles only where its 32x32 scale can be supported cleanly. Its included license allows commercial/non-commercial use and editing, prohibits redistribution/resale of the pack, and requests credit to Schwarnhild / the creator at schwarnhild.itch.io.
 - The **RF Catacombs v1.0** props can be considered for later underground rooms; its included public-domain license allows personal/commercial use and editing, with credit appreciated.
 - Add a few simple POI templates first: abandoned camp, resource cache, shrine/altar, monster den, sealed room and optional side chamber. Keep the main route readable and all POIs reachable.
 
