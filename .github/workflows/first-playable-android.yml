@@ -38,9 +38,9 @@ jobs:
         with:
           packages: platform-tools
 
-      - name: Install Android 37 build tools
+      - name: Install Android 37.0 SDK platform and build tools
         run: |
-          sdkmanager --install "platforms;android-37" "build-tools;37.0.0"
+          sdkmanager --install "platforms;android-37.0" "build-tools;37.0.0"
           yes | sdkmanager --licenses
 
       - name: Run core tests and assemble Android debug APK
