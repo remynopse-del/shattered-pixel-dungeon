@@ -27,6 +27,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.SystemCharacterCreation;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Journal;
@@ -218,17 +219,24 @@ public class StartScene extends PixelScene {
 			} else {
 				
 				boolean systemCharacter = info.natureId != null && !info.natureId.isEmpty();
+				boolean hasHeroClass = info.heroClass != null;
 				int natureRow = systemCharacter ? SystemCharacterCreation.spriteRow(info.natureId) : 0;
-				String heroSheet = systemCharacter ? Assets.Sprites.SYSTEM_NATURES : info.heroClass.spritesheet();
+				// Older or partially migrated saves may not contain a legacy HeroClass.
+				// Keep the save slot renderable instead of passing a null texture to Image.
+				String heroSheet = systemCharacter
+						? Assets.Sprites.SYSTEM_NATURES
+						: (hasHeroClass ? info.heroClass.spritesheet() : HeroClass.WARRIOR.spritesheet());
 				int heroY = systemCharacter ? 16*natureRow : 15*info.armorTier;
 				int heroHeight = systemCharacter ? 16 : 15;
 				
 				if (systemCharacter){
 					name.text(Messages.titleCase(SystemCharacterCreation.natureName(info.natureId)));
-				} else if (info.subClass != HeroSubClass.NONE){
+				} else if (info.subClass != null && info.subClass != HeroSubClass.NONE){
 					name.text(Messages.titleCase(info.subClass.title()));
-				} else {
+				} else if (hasHeroClass){
 					name.text(Messages.titleCase(info.heroClass.title()));
+				} else {
+					name.text(Messages.get(StartScene.class, "new"));
 				}
 				
 				if (hero == null){
@@ -240,9 +248,12 @@ public class StartScene extends PixelScene {
 					depth = new BitmapText(PixelScene.pixelFont);
 					add(depth);
 					
-					classIcon = systemCharacter
+					Image savedClassIcon = systemCharacter
 							? new Image(Assets.Sprites.SYSTEM_NATURES, 0, 16*natureRow, 12, 16)
-							: new Image(Icons.get(info.heroClass));
+							: (hasHeroClass ? Icons.get(info.heroClass) : null);
+					classIcon = savedClassIcon != null
+							? savedClassIcon
+							: new Image(Assets.Sprites.SYSTEM_NATURES, 0, 0, 12, 16);
 					add(classIcon);
 					level = new BitmapText(PixelScene.pixelFont);
 					add(level);
@@ -252,7 +263,10 @@ public class StartScene extends PixelScene {
 					if (systemCharacter){
 						classIcon.copy(new Image(Assets.Sprites.SYSTEM_NATURES, 0, 16*natureRow, 12, 16));
 					} else {
-						classIcon.copy(Icons.get(info.heroClass));
+						Image savedClassIcon = hasHeroClass ? Icons.get(info.heroClass) : null;
+						classIcon.copy(savedClassIcon != null
+								? savedClassIcon
+								: new Image(Assets.Sprites.SYSTEM_NATURES, 0, 0, 12, 16));
 					}
 				}
 
