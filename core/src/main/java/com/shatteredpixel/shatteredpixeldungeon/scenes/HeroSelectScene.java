@@ -171,7 +171,7 @@ public class HeroSelectScene extends PixelScene {
 			protected void onClick() {
 				super.onClick();
 				HeroClass cls = GamesInProgress.selectedClass;
-				if (cls != null) {
+				if (cls != null && cls != HeroClass.NONE) {
 					Window info = new WndHeroInfo(GamesInProgress.selectedClass);
 					if (landscape()) {
 						info.offset((int)(w / 6), 0);
@@ -189,11 +189,11 @@ public class HeroSelectScene extends PixelScene {
 		infoButton.setSize(20, 21);
 		add(infoButton);
 
-		for (HeroClass cl : HeroClass.values()){
-			HeroBtn button = new HeroBtn(cl);
-			add(button);
-			heroBtns.add(button);
-		}
+		// Legacy classes remain internal compatibility data only.
+		GamesInProgress.selectedClass = HeroClass.NONE;
+		HeroBtn systemButton = new HeroBtn(HeroClass.NONE);
+		add(systemButton);
+		heroBtns.add(systemButton);
 
 		optionsPane = new GameOptions();
 		optionsPane.visible = optionsPane.active = false;
@@ -458,7 +458,7 @@ public class HeroSelectScene extends PixelScene {
 
 			startBtn.visible = startBtn.active = true;
 
-			infoButton.visible = infoButton.active = true;
+			infoButton.visible = infoButton.active = false;
 			infoButton.setPos(heroName.right(), heroName.top() + (heroName.height() - infoButton.height())/2f);
 			align(infoButton);
 
@@ -583,7 +583,7 @@ public class HeroSelectScene extends PixelScene {
 			this.cl = cl;
 
 			// Nature atlas is packaged under core/src/main/assets/sprites.
-			icon(new Image(Assets.Sprites.SYSTEM_NATURES, 0, cl.ordinal() * 16, 12, 16));
+			icon(new Image(Assets.Sprites.SYSTEM_NATURES, 0, 0, 12, 16));
 
 		}
 
@@ -605,7 +605,9 @@ public class HeroSelectScene extends PixelScene {
 		protected void onClick() {
 			super.onClick();
 
-			if( !cl.isUnlocked() ){
+			if (cl == HeroClass.NONE) {
+				WndSystemCharacterCreation.show();
+			} else if( !cl.isUnlocked() ){
 				ShatteredPixelDungeon.scene().addToFront( new WndMessage(cl.unlockMsg()));
 			} else if (GamesInProgress.selectedClass == cl) {
 				Window w = new WndHeroInfo(cl);
