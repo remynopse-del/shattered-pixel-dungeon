@@ -18,4 +18,5 @@ The current dungeon generator remains the baseline. The POI catalogue adds aband
 FL Houses Demo, PP Interiors, PP Furniture and Pixel 16 Interiors are reserved for Terra upgrades. RF Catacombs, Dungeon Gathering, 2D Pixel Dungeon, DungeonTale, Enemy Animations Set, PixelPack Tiles and the larger dungeon pack remain candidates for deeper dungeon themes.
 
 ## Runtime status
+- `TerraMapDefinition.java` now parses and validates the authored Terra map dimensions, start cell and POI IDs/coordinates/states. It is a data-validation layer only; it does not yet create a playable level or connect the portal transition.
 This is the first art/data import, not yet a live renderer hookup. The existing generator remains unchanged until the runtime loader and Android tests are added.
