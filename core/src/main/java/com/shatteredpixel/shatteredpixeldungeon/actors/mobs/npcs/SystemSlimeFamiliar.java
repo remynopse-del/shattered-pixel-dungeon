@@ -110,6 +110,18 @@ public class SystemSlimeFamiliar extends DirectableAlly {
         return true;
     }
 
+    /**
+     * Shattered calls this when holding DirectableAlly instances for a floor
+     * transition. Guard posts are floor-local, so the familiar resumes Follow
+     * on the next floor instead of retaining a stale cell index.
+     */
+    @Override
+    public void clearDefensingPos() {
+        super.clearDefensingPos();
+        command = Command.FOLLOW;
+        attacksAutomatically = false;
+    }
+
     private void holdPosition() {
         defendingPos = pos;
         movingToDefendPos = false;
