@@ -15,6 +15,7 @@ on:
       - feature/system-awakening-cinematic-litrpg-ui
       - fix/start-scene-null-save-icon-terra-design
       - feature/law-rule-gate-foundation
+      - feature/law-m27-record-schema-parity
   pull_request:
     branches:
       - master
@@ -27,6 +28,7 @@ on:
       - feature/system-dungeon-title-screen
       - feature/hybrid-encounters-first-essence
       - feature/hybrid-combat-domain-model-v2
+      - feature/law-rule-gate-foundation
   workflow_dispatch:
 
 permissions:
