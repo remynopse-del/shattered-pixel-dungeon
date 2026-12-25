@@ -2,6 +2,7 @@ package com.shatteredpixel.shatteredpixeldungeon.levels;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
+import com.watabou.utils.Point;
 
 import org.junit.Test;
 
@@ -33,7 +34,7 @@ public class TerraLevelTest {
             assertEquals(LevelTransition.Type.REGULAR_ENTRANCE, portal.destType);
             assertEquals(Terrain.ENTRANCE, level.map[portal.cell()]);
             assertTrue(level.mapped[portal.cell()]);
-            assertFalse(level.mapped[level.pointToCell(40, 30)]);
+            assertFalse(level.mapped[level.pointToCell(new Point(40, 30))]);
         } finally {
             Dungeon.depth = previousDepth;
             Dungeon.terraEnabled = previousTerraEnabled;
