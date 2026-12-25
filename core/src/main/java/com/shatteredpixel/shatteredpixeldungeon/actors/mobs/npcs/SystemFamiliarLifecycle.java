@@ -12,6 +12,8 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 
+import java.util.ArrayList;
+
 /** Reconciles durable ownership with the transient floor actor. */
 public final class SystemFamiliarLifecycle {
 
@@ -26,18 +28,19 @@ public final class SystemFamiliarLifecycle {
         }
 
         SystemSlimeFamiliar existing = null;
+        ArrayList<Mob> duplicates = new ArrayList<>();
         for (Mob mob : level.mobs) {
             if (mob instanceof SystemSlimeFamiliar) {
                 if (existing == null) {
                     existing = (SystemSlimeFamiliar) mob;
                 } else {
-                    level.mobs.remove(mob);
-                    break;
+                    duplicates.add(mob);
                 }
             }
         }
+        level.mobs.removeAll(duplicates);
 
-        if (existing != null && isSafeCell(level, existing.pos, heroPos)) {
+        if (existing != null && isSafeCell(level, existing.pos, heroPos, existing)) {
             return;
         }
 
@@ -60,14 +63,14 @@ public final class SystemFamiliarLifecycle {
     private static int findSafeAdjacentCell(Level level, int heroPos) {
         for (int offset : com.watabou.utils.PathFinder.NEIGHBOURS8) {
             int cell = heroPos + offset;
-            if (isSafeCell(level, cell, heroPos)) {
+            if (isSafeCell(level, cell, heroPos, null)) {
                 return cell;
             }
         }
         return -1;
     }
 
-    private static boolean isSafeCell(Level level, int cell, int heroPos) {
+    private static boolean isSafeCell(Level level, int cell, int heroPos, Mob ignored) {
         if (cell < 0 || cell >= level.length() || cell == heroPos) {
             return false;
         }
@@ -75,7 +78,7 @@ public final class SystemFamiliarLifecycle {
             return false;
         }
         for (Mob mob : level.mobs) {
-            if (mob.pos == cell) {
+            if (mob != ignored && mob.pos == cell) {
                 return false;
             }
         }
