@@ -582,6 +582,7 @@ public class HeroSelectScene extends PixelScene {
 
 			this.cl = cl;
 
+			// Nature atlas is packaged under core/src/main/assets/sprites.
 			icon(new Image(Assets.Sprites.SYSTEM_NATURES, 0, cl.ordinal() * 16, 12, 16));
 
 		}
