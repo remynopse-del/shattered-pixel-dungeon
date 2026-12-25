@@ -14,17 +14,6 @@ import static org.junit.Assert.*;
 
 public class SystemRuleRegistryTest {
 
-    private SystemRuleRegistry.RuleRecord record(
-            SystemRuleRegistry.EvidenceClass evidence,
-            SystemRuleRegistry.Status status,
-            boolean executable,
-            boolean approved,
-            String source) {
-        return new SystemRuleRegistry.RuleRecord(
-                "test.rule", "Test rule", evidence, status,
-                executable, approved, source, Arrays.asList("fixture constraint"));
-    }
-
     private Map<String, Object> lawRecord(
             String evidence, String status, boolean executable,
             boolean approved, String sourceId) {
@@ -33,162 +22,121 @@ public class SystemRuleRegistryTest {
         data.put("title", "Test rule");
         data.put("evidence_class", evidence);
         data.put("status", status);
+        data.put("source_id", sourceId);
         data.put("executable", executable);
         data.put("approved_for_runtime", approved);
-        data.put("source_id", sourceId);
         data.put("constraints", Arrays.asList("fixture constraint"));
         return data;
     }
 
-    @Test
-    public void unknownRuleIsBlocked() {
-        SystemRuleRegistry registry = new SystemRuleRegistry();
-        SystemRuleRegistry.Decision decision = registry.evaluate("missing");
-        assertFalse(decision.allowed);
-        assertEquals(SystemRuleRegistry.BlockReason.UNKNOWN_RULE, decision.reason);
+    private SystemRuleRegistry.RuleRecord decoded(
+            String evidence, String status, boolean executable,
+            boolean approved) {
+        return SystemRuleRegistry.RuleRecord.fromLawRecord(
+                lawRecord(evidence, status, executable, approved, "LAW:M27:fixture"));
     }
 
-    @Test
-    public void bookCanonCannotBecomeExecutableByItself() {
-        SystemRuleRegistry registry = new SystemRuleRegistry();
-        registry.register(record(SystemRuleRegistry.EvidenceClass.BOOK_CANON,
-                SystemRuleRegistry.Status.VERIFIED, true, true, "HWFWM:Book1:Ch8"));
-        SystemRuleRegistry.Decision decision = registry.evaluate("test.rule");
-        assertFalse(decision.allowed);
-        assertEquals(SystemRuleRegistry.BlockReason.NOT_LAW_VERIFIED, decision.reason);
+    @Test public void unknownRuleIsBlocked() {
+        assertEquals(SystemRuleRegistry.BlockReason.UNKNOWN_RULE,
+                new SystemRuleRegistry().evaluate("missing").reason);
     }
 
-    @Test
-    public void inferenceCannotBecomeExecutableByItself() {
+    @Test public void allSchemaGatesAllowOnlyFullyApprovedLawRule() {
         SystemRuleRegistry registry = new SystemRuleRegistry();
-        registry.register(record(SystemRuleRegistry.EvidenceClass.INFERENCE,
-                SystemRuleRegistry.Status.VERIFIED, true, true, "research:inference-1"));
-        assertEquals(SystemRuleRegistry.BlockReason.NOT_LAW_VERIFIED,
-                registry.evaluate("test.rule").reason);
+        registry.register(decoded("law_verified", "verified", true, true));
+        assertTrue(registry.evaluate("test.rule").allowed);
+        assertEquals(SystemRuleRegistry.BlockReason.NONE, registry.evaluate("test.rule").reason);
     }
 
-    @Test
-    public void unverifiedAndReferenceOnlyRecordsAreBlocked() {
-        SystemRuleRegistry registry = new SystemRuleRegistry();
-        registry.register(record(SystemRuleRegistry.EvidenceClass.LAW_VERIFIED,
-                SystemRuleRegistry.Status.REFERENCE_ONLY, true, true, "LAW:M27:fixture"));
-        assertEquals(SystemRuleRegistry.BlockReason.NOT_VERIFIED,
-                registry.evaluate("test.rule").reason);
+    @Test public void bookCanonInferenceGameDesignAndUnverifiedAreReferenceOnly() {
+        for (String evidence : Arrays.asList("book_canon", "inference", "game_design", "unverified")) {
+            SystemRuleRegistry.RuleRecord record = decoded(evidence, "verified", false, false);
+            SystemRuleRegistry registry = new SystemRuleRegistry();
+            registry.register(record);
+            assertFalse(registry.evaluate("test.rule").allowed);
+            assertEquals(SystemRuleRegistry.BlockReason.NOT_LAW_VERIFIED,
+                    registry.evaluate("test.rule").reason);
+        }
     }
 
-    @Test
-    public void pendingReviewRecordsAreBlocked() {
-        SystemRuleRegistry registry = new SystemRuleRegistry();
-        registry.register(record(SystemRuleRegistry.EvidenceClass.LAW_VERIFIED,
-                SystemRuleRegistry.Status.PENDING_REVIEW, true, true, "LAW:M27:fixture"));
-        assertEquals(SystemRuleRegistry.BlockReason.NOT_VERIFIED,
-                registry.evaluate("test.rule").reason);
+    @Test public void referencePendingAndRejectedStatusesAreNotExecutable() {
+        for (String status : Arrays.asList("reference_only", "pending_review", "rejected")) {
+            SystemRuleRegistry.RuleRecord record = decoded("law_verified", status, false, false);
+            SystemRuleRegistry registry = new SystemRuleRegistry();
+            registry.register(record);
+            assertFalse(registry.evaluate("test.rule").allowed);
+        }
     }
 
-    @Test
-    public void gameDesignCannotBecomeExecutable() {
-        SystemRuleRegistry registry = new SystemRuleRegistry();
-        registry.register(record(SystemRuleRegistry.EvidenceClass.GAME_DESIGN,
-                SystemRuleRegistry.Status.VERIFIED, true, true, "design:fixture"));
-        assertEquals(SystemRuleRegistry.BlockReason.NOT_LAW_VERIFIED,
-                registry.evaluate("test.rule").reason);
-    }
-
-    @Test
-    public void unverifiedEvidenceCannotBecomeExecutable() {
-        SystemRuleRegistry registry = new SystemRuleRegistry();
-        registry.register(record(SystemRuleRegistry.EvidenceClass.UNVERIFIED,
-                SystemRuleRegistry.Status.VERIFIED, true, true, "source:unverified"));
-        assertEquals(SystemRuleRegistry.BlockReason.NOT_LAW_VERIFIED,
-                registry.evaluate("test.rule").reason);
-    }
-
-    @Test
-    public void nonExecutableLawRecordIsBlocked() {
-        SystemRuleRegistry registry = new SystemRuleRegistry();
-        registry.register(record(SystemRuleRegistry.EvidenceClass.LAW_VERIFIED,
-                SystemRuleRegistry.Status.VERIFIED, false, true, "LAW:M27:fixture"));
-        assertEquals(SystemRuleRegistry.BlockReason.NOT_EXECUTABLE,
-                registry.evaluate("test.rule").reason);
-    }
-
-    @Test
-    public void unapprovedLawRecordIsBlocked() {
-        SystemRuleRegistry registry = new SystemRuleRegistry();
-        registry.register(record(SystemRuleRegistry.EvidenceClass.LAW_VERIFIED,
-                SystemRuleRegistry.Status.VERIFIED, true, false, "LAW:M27:fixture"));
-        assertEquals(SystemRuleRegistry.BlockReason.NOT_APPROVED_FOR_RUNTIME,
-                registry.evaluate("test.rule").reason);
-    }
-
-    @Test
-    public void missingSourceIsBlockedEvenWhenOtherGatesPass() {
-        SystemRuleRegistry registry = new SystemRuleRegistry();
-        registry.register(record(SystemRuleRegistry.EvidenceClass.LAW_VERIFIED,
-                SystemRuleRegistry.Status.VERIFIED, true, true, " "));
-        assertEquals(SystemRuleRegistry.BlockReason.MISSING_SOURCE,
-                registry.evaluate("test.rule").reason);
-    }
-
-    @Test
-    public void allM27GatesAndSourceAreRequiredForEligibility() {
-        SystemRuleRegistry registry = new SystemRuleRegistry();
-        registry.register(record(SystemRuleRegistry.EvidenceClass.LAW_VERIFIED,
-                SystemRuleRegistry.Status.VERIFIED, true, true, "LAW:M27:verified-fixture"));
-        SystemRuleRegistry.Decision decision = registry.evaluate("test.rule");
-        assertTrue(decision.allowed);
-        assertEquals(SystemRuleRegistry.BlockReason.NONE, decision.reason);
-    }
-
-    @Test
-    public void lawWireRecordMapsToTypedRecordWithoutLosingFields() {
-        SystemRuleRegistry.RuleRecord record = SystemRuleRegistry.RuleRecord.fromLawRecord(
-                lawRecord("law_verified", "verified", true, true, "LAW:M27:fixture"));
+    @Test public void decodedRecordPreservesAllFieldsAndOptionalConstraints() {
+        SystemRuleRegistry.RuleRecord record = decoded("law_verified", "verified", true, true);
         assertEquals("test.rule", record.ruleId);
         assertEquals("Test rule", record.title);
         assertEquals("LAW:M27:fixture", record.sourceId);
         assertEquals(Arrays.asList("fixture constraint"), record.constraints);
         assertEquals(SystemRuleRegistry.EvidenceClass.LAW_VERIFIED, record.evidenceClass);
         assertEquals(SystemRuleRegistry.Status.VERIFIED, record.status);
+
+        Map<String, Object> noConstraints = lawRecord(
+                "book_canon", "reference_only", false, false, "HWFWM:Book1:Ch1");
+        noConstraints.remove("constraints");
+        assertTrue(SystemRuleRegistry.RuleRecord.fromLawRecord(noConstraints).constraints.isEmpty());
     }
 
-    @Test
-    public void decodedLawBookObservationRemainsReferenceOnly() {
-        SystemRuleRegistry registry = new SystemRuleRegistry();
-        registry.register(SystemRuleRegistry.RuleRecord.fromLawRecord(
-                lawRecord("book_canon", "reference_only", false, false, "HWFWM:Book1:Ch1")));
-        assertEquals(SystemRuleRegistry.BlockReason.NOT_LAW_VERIFIED,
-                registry.evaluate("test.rule").reason);
+    @Test(expected = IllegalArgumentException.class) public void missingTitleIsRejected() {
+        Map<String, Object> data = lawRecord("law_verified", "verified", true, true, "LAW:M27:fixture");
+        data.remove("title");
+        SystemRuleRegistry.RuleRecord.fromLawRecord(data);
     }
 
-    @Test(expected = IllegalArgumentException.class)
-    public void unknownEvidenceValueIsRejectedRatherThanGuessed() {
-        SystemRuleRegistry.RuleRecord.fromLawRecord(
-                lawRecord("community", "verified", true, true, "community:thread"));
+    @Test(expected = IllegalArgumentException.class) public void missingSourceIdIsRejected() {
+        Map<String, Object> data = lawRecord("law_verified", "verified", true, true, "LAW:M27:fixture");
+        data.remove("source_id");
+        SystemRuleRegistry.RuleRecord.fromLawRecord(data);
     }
 
-    @Test(expected = IllegalArgumentException.class)
-    public void malformedBooleanIsRejected() {
-        Map<String, Object> data = lawRecord(
-                "law_verified", "verified", true, true, "LAW:M27:fixture");
+    @Test(expected = IllegalArgumentException.class) public void unexpectedFieldIsRejected() {
+        Map<String, Object> data = lawRecord("law_verified", "verified", true, true, "LAW:M27:fixture");
+        data.put("runtime_effect", "damage");
+        SystemRuleRegistry.RuleRecord.fromLawRecord(data);
+    }
+
+    @Test(expected = IllegalArgumentException.class) public void explicitNullConstraintsAreRejected() {
+        Map<String, Object> data = lawRecord("book_canon", "reference_only", false, false, "HWFWM:Book1:Ch1");
+        data.put("constraints", null);
+        SystemRuleRegistry.RuleRecord.fromLawRecord(data);
+    }
+
+    @Test(expected = IllegalArgumentException.class) public void malformedBooleanIsRejected() {
+        Map<String, Object> data = lawRecord("law_verified", "verified", true, true, "LAW:M27:fixture");
         data.put("approved_for_runtime", "true");
         SystemRuleRegistry.RuleRecord.fromLawRecord(data);
     }
 
-    @Test(expected = IllegalArgumentException.class)
-    public void malformedConstraintsAreRejected() {
-        Map<String, Object> data = lawRecord(
-                "law_verified", "verified", true, true, "LAW:M27:fixture");
+    @Test(expected = IllegalArgumentException.class) public void malformedConstraintsAreRejected() {
+        Map<String, Object> data = lawRecord("book_canon", "reference_only", false, false, "HWFWM:Book1:Ch1");
         data.put("constraints", Arrays.asList("valid", 7));
         SystemRuleRegistry.RuleRecord.fromLawRecord(data);
     }
 
-    @Test(expected = IllegalArgumentException.class)
-    public void duplicateRuleIdsAreRejected() {
+    @Test(expected = IllegalArgumentException.class) public void unsupportedEvidenceIsRejected() {
+        SystemRuleRegistry.RuleRecord.fromLawRecord(
+                lawRecord("community", "verified", true, true, "community:thread"));
+    }
+
+    @Test(expected = IllegalArgumentException.class) public void nonEligibleRuleCannotSetEitherApprovalFlag() {
+        SystemRuleRegistry.RuleRecord.fromLawRecord(
+                lawRecord("book_canon", "reference_only", false, true, "HWFWM:Book1:Ch1"));
+    }
+
+    @Test(expected = IllegalArgumentException.class) public void incompleteLawApprovalPairIsRejected() {
+        SystemRuleRegistry.RuleRecord.fromLawRecord(
+                lawRecord("law_verified", "verified", true, false, "LAW:M27:fixture"));
+    }
+
+    @Test(expected = IllegalArgumentException.class) public void duplicateRuleIdsAreRejected() {
         SystemRuleRegistry registry = new SystemRuleRegistry();
-        SystemRuleRegistry.RuleRecord first = record(
-                SystemRuleRegistry.EvidenceClass.LAW_VERIFIED,
-                SystemRuleRegistry.Status.VERIFIED, true, true, "LAW:M27:first");
+        SystemRuleRegistry.RuleRecord first = decoded("law_verified", "verified", true, true);
         SystemRuleRegistry.RuleRecord second = new SystemRuleRegistry.RuleRecord(
                 "test.rule", "Second", SystemRuleRegistry.EvidenceClass.LAW_VERIFIED,
                 SystemRuleRegistry.Status.VERIFIED, true, true, "LAW:M27:second", null);
@@ -196,8 +144,7 @@ public class SystemRuleRegistryTest {
         registry.register(second);
     }
 
-    @Test(expected = IllegalArgumentException.class)
-    public void blankRuleIdsAreRejected() {
+    @Test(expected = IllegalArgumentException.class) public void blankRuleIdsAreRejected() {
         new SystemRuleRegistry.RuleRecord(" ", "Blank",
                 SystemRuleRegistry.EvidenceClass.LAW_VERIFIED,
                 SystemRuleRegistry.Status.VERIFIED, true, true, "LAW:M27:source", null);
