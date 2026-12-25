@@ -5,8 +5,8 @@
 package com.shatteredpixel.shatteredpixeldungeon.levels;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
-import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
+import com.watabou.utils.Point;
 
 import java.util.ArrayList;
 
@@ -31,7 +31,7 @@ public class TerraLevel extends Level {
         // standard Level edge rules in buildFlagMaps().
         for (int y = 0; y < height(); y++) {
             for (int x = 0; x < width(); x++) {
-                int cell = pointToCell(x, y);
+                int cell = cellAt(x, y);
                 map[cell] = (x == 0 || y == 0 || x == width() - 1 || y == height() - 1)
                         ? Terrain.WATER : Terrain.GRASS;
             }
@@ -52,7 +52,11 @@ public class TerraLevel extends Level {
         paintLine(4, 17, 8, 28, Terrain.EMPTY);
         paintLine(START_X, START_Y, 39, 17, Terrain.EMPTY);
         paintLine(START_X, START_Y, 25, 31, Terrain.EMPTY);
-        paintLine(25, 31, 34, 26, Terrain.EMPTY);
+        paintLine(25, 31, 30, 28, Terrain.EMPTY);
+
+        // Timber footbridge across the stream on the eastern route.
+        map[cellAt(26, 17)] = Terrain.EXIT;
+        map[cellAt(27, 17)] = Terrain.EXIT;
 
         // Rocky high ground and old stonework are walkable placeholders until
         // the cliff, cave, and ruin prop layers are wired into the map renderer.
@@ -61,7 +65,7 @@ public class TerraLevel extends Level {
         paintCircle(25, 31, 2, Terrain.EMPTY_SP);
         paintCircle(4, 17, 2, Terrain.EMPTY_SP);
 
-        int portalCell = pointToCell(START_X, START_Y);
+        int portalCell = cellAt(START_X, START_Y);
         map[portalCell] = Terrain.ENTRANCE;
         transitions = transitions == null ? new ArrayList<>() : transitions;
         transitions.add(new LevelTransition(this, portalCell,
@@ -80,6 +84,10 @@ public class TerraLevel extends Level {
         }
 
         return true;
+    }
+
+    private int cellAt(int x, int y) {
+        return pointToCell(new Point(x, y));
     }
 
     private void paintLine(int x0, int y0, int x1, int y1, int terrain) {
