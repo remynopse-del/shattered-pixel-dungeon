@@ -19,13 +19,13 @@ core/src/main/assets/sprites/system/
   human_soldier/{idle,walk,attack1,death}.png
 ```
 
-Each PNG is one complete horizontal strip from the matching source animation. The private importer writes these strips as `<asset_id>/<animation>/sheet.png`; copy them to the runtime names above. Do not commit the third-party binary art to the public source repository.
+Each PNG is one complete horizontal strip from the matching source animation, normalized to a compact frame size and aligned to a fixed baseline. The private importer writes these strips as `<asset_id>/<animation>/sheet.png`; copy them to the runtime names above. Do not commit the third-party binary art to the public source repository.
 
 ## Engine behaviour
 
 The adapter builds a `TextureFilm` for each animation and records which texture belongs to each `MovieClip.Animation`. Before playback it switches to the matching texture, then delegates to `CharSprite.play`. Existing movement, attack-completion callbacks, death fade, shadows, status effects and health indicators remain in the original superclass.
 
-The initial FPS values are provisional visual tuning, not combat timing. The four source strips are single-direction sequences; no directional support is claimed.
+The normalized engine frame sizes are Human Soldier 49×34, Slime 46×26, Demon_A 52×29, and Blood Monster_A 46×30. The common imported shadow width is reduced to 0.5 of the frame width to keep the ground shadow proportional to the visible artwork. The initial FPS values are provisional visual tuning, not combat timing. The four source strips are single-direction sequences; no directional support is claimed.
 
 ## Not connected yet
 
