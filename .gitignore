@@ -18,3 +18,7 @@ local.properties
 #intellij project files
 *.iml
 *.idea
+
+
+# User-provided asset packs are staged locally; do not publish source art.
+core/src/main/assets/optional_user_assets/
