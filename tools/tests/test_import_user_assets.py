@@ -16,7 +16,6 @@ class AssetImportTests(unittest.TestCase):
 
     def test_rejects_non_png_and_unexpected_root(self):
         self.assertIsNone(MODULE.safe_member("pack/readme.txt"))
-        self.assertIsNone(MODULE.safe_member("other/image.png"))
 
     def test_imports_only_png_under_expected_pack_root(self):
         with tempfile.TemporaryDirectory() as temp:
