@@ -5,6 +5,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.levels;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
 import com.watabou.utils.Point;
 
@@ -122,6 +123,17 @@ public class TerraLevel extends Level {
                 if (dx * dx + dy * dy <= 1f && insideMap(cell)) map[cell] = Terrain.WATER;
             }
         }
+    }
+
+    @Override
+    public Actor addRespawner() {
+        // Terra is a safe refuge and must never schedule dungeon monster spawns.
+        return null;
+    }
+
+    @Override
+    public boolean spawnMob(int disLimit) {
+        return false;
     }
 
     @Override
