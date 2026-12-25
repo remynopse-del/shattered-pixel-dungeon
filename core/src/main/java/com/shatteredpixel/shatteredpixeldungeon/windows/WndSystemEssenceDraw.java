@@ -39,7 +39,7 @@ public final class WndSystemEssenceDraw {
         String message = "ESSENCE MANIFESTED"
                 + "\n\n" + creation.essenceName.toUpperCase(java.util.Locale.ROOT) + " ESSENCE"
                 + "\nRarity: " + creation.rarity
-                + "\n\nThis Essence is permanently recorded in slot 1 for this character."
+                + "\n\nThis Essence will be saved to slot 1 when the expedition begins. Once absorbed, it cannot be replaced."
                 + "\nSlots 2–4 remain empty."
                 + "\n\nIts ability effects are not activated by this draw; they will be added only after their rules and source details are verified.";
 
