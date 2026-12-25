@@ -98,6 +98,14 @@ Not yet validated or implemented:
 - Cross-language golden-vector comparison against Python is still required.
 - Save/load roundtrip and app-restart behaviour need device-level verification.
 
+## Browser playtest
+
+A static browser interaction prototype is available at:
+
+`https://htmlpreview.github.io/?https://raw.githubusercontent.com/remynopse-del/shattered-pixel-dungeon/feature/character-creation-engine-integration/playtest/native-character-creation/index.html`
+
+It mirrors the selection and stat-preview flow and uses the same seeded essence algorithm. It is a prototype, not a browser build of the full game; manual interaction verification remains outstanding.
+
 ## Remaining implementation sequence
 
 1. Verify the CI result for core tests and Android debug assembly.
