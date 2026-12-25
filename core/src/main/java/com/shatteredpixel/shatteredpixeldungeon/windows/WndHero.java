@@ -290,19 +290,21 @@ public class WndHero extends WndTabbed {
 			Component content = profileList.content();
 			Hero hero = Dungeon.hero;
 
-			addLine(content, "SCOFOX CHARACTER");
-			addLine(content, "Nature: " + displayNature(hero));
-			addLine(content, "Background: " + displayBackground(hero));
-			addLine(content, "ATTRIBUTES");
-			addLine(content, "Power: " + hero.systemPower);
-			addLine(content, "Speed: " + hero.systemSpeed);
-			addLine(content, "Spirit: " + hero.systemSpirit);
-			addLine(content, "Recovery: " + hero.systemRecovery);
-			addLine(content, "ESSENCE SLOTS");
-			addLine(content, "1. " + essenceSlotOne(hero));
-			addLine(content, "2. Empty");
-			addLine(content, "3. Empty");
-			addLine(content, "4. Empty");
+			addSection(content, "PLAYER PROFILE");
+			addField(content, "Nature", displayNature(hero));
+			addField(content, "Path", displayBackground(hero));
+
+			addSection(content, "ATTRIBUTES");
+			addField(content, "Power", String.valueOf(hero.systemPower));
+			addField(content, "Speed", String.valueOf(hero.systemSpeed));
+			addField(content, "Spirit", String.valueOf(hero.systemSpirit));
+			addField(content, "Recovery", String.valueOf(hero.systemRecovery));
+
+			addSection(content, "ESSENCE CONFIGURATION");
+			addField(content, "Slot 01", essenceSlotOne(hero));
+			addField(content, "Slot 02", "Empty");
+			addField(content, "Slot 03", "Empty");
+			addField(content, "Slot 04", "Empty");
 
 			content.setSize(profileList.width(), pos);
 			profileList.setSize(profileList.width(), profileList.height());
@@ -335,13 +337,32 @@ public class WndHero extends WndTabbed {
 			return hero.systemEssenceName + rarity;
 		}
 
-		private void addLine(Component content, String value) {
-			RenderedTextBlock line = PixelScene.renderTextBlock(value, 8);
-			line.maxWidth(WIDTH - 8);
-			line.setPos(4, pos);
-			PixelScene.align(line);
-			content.add(line);
-			pos += line.height() + GAP;
+		private void addSection(Component content, String value) {
+			RenderedTextBlock heading = PixelScene.renderTextBlock(value, 7);
+			heading.hardlight(0xFF75DDE5);
+			heading.maxWidth(WIDTH - 8);
+			heading.setPos(4, pos);
+			PixelScene.align(heading);
+			content.add(heading);
+			pos += heading.height() + 2;
+		}
+
+		private void addField(Component content, String label, String value) {
+			RenderedTextBlock key = PixelScene.renderTextBlock(label, 7);
+			key.hardlight(0xFF91AAB4);
+			key.maxWidth(40);
+			key.setPos(4, pos);
+			PixelScene.align(key);
+			content.add(key);
+
+			RenderedTextBlock data = PixelScene.renderTextBlock(value, 7);
+			data.hardlight(0xFFE5EDF0);
+			data.maxWidth(WIDTH - 50);
+			data.setPos(46, pos);
+			PixelScene.align(data);
+			content.add(data);
+
+			pos += Math.max(key.height(), data.height()) + GAP;
 		}
 	}
 
