@@ -3,6 +3,7 @@
 The user confirms ownership/access to the supplied asset packs. This pass keeps the first live-facing art at a 16px cell scale and avoids importing every pack at once.
 
 ## Included
+- `ASSET_SOURCE_REGISTER.md`: Gmail/Library retrieval audit, source-pack inventory and licence/redistribution decisions.
 - `terra_ground_16.png`: 16px ground atlas derived from Medieval Village Exterior and the basic terrain sample.
 - `terra_start_map.json`: authored island layout metadata and POI plan.
 - `dungeon_poi_templates.json`: first biome-aware POI catalogue for procedural dungeon generation.
