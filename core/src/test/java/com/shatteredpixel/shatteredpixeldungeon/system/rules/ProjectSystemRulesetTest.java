@@ -62,7 +62,7 @@ public class ProjectSystemRulesetTest {
     @Test
     public void skillUnlockRejectsMissingPrerequisites() {
         assertThrows(IllegalArgumentException.class, () -> rules.unlockSkill(
-                "power-strike", 3, 30L, 150L, 50L, Collections.<String>emptySet()));
+                "power-strike", 3, 30L, 150L, 50L, Collections.<String>emptyList()));
     }
 
     @Test
