@@ -187,12 +187,15 @@ public final class SystemCharacterCreation {
         {"visage", "Visage", "Legendary"},
         {"void", "Void", "Legendary"}
     };
+    // Original game-design odds, not percentages supplied by HWFWM or LAW.
+    // Book sources support rarity labels and relative scarcity, but no universal gacha rates.
     private static final int[] RARITY_WEIGHTS = {7500, 1800, 500, 150, 50};
     private static final String[] RARITIES = {"Common", "Uncommon", "Rare", "Epic", "Legendary"};
 
     private static String pendingNature;
     private static String pendingBackground;
     private static long pendingSeed;
+    private static Creation pendingCreation;
 
     private SystemCharacterCreation() {}
 
@@ -294,18 +297,47 @@ public final class SystemCharacterCreation {
                 attributes, seed, selected, RARITY_WEIGHTS[selectedTier]);
     }
 
-    public static void setPending(String natureId, String backgroundId, long gameSeed) {
+    public static Creation setPending(String natureId, String backgroundId, long gameSeed) {
         natureName(natureId);
         backgroundName(backgroundId);
         pendingNature = natureId;
         pendingBackground = backgroundId;
         pendingSeed = gameSeed;
+        pendingCreation = create(natureId, backgroundId, gameSeed);
+        return pendingCreation;
+    }
+
+    public static boolean hasPendingFor(String natureId, String backgroundId) {
+        return pendingCreation != null
+                && pendingNature != null && pendingNature.equals(natureId)
+                && pendingBackground != null && pendingBackground.equals(backgroundId);
+    }
+
+    public static Creation pendingCreation() {
+        return pendingCreation;
+    }
+
+    public static String rarityOddsText() {
+        StringBuilder text = new StringBuilder();
+        for (int i = 0; i < RARITIES.length; i++) {
+            if (i > 0) text.append("\\n");
+            text.append(RARITIES[i]).append(": ")
+                    .append(String.format(java.util.Locale.ROOT, "%.1f", RARITY_WEIGHTS[i] / 100.0))
+                    .append("%");
+        }
+        return text.toString();
+    }
+
+    public static void cancelPending() {
+        clearPending();
     }
 
     public static void applyPending(Hero hero) {
         if (hero == null || pendingNature == null || pendingBackground == null) return;
         if (hero.systemCreationVersion != 0) { clearPending(); return; }
-        Creation c = create(pendingNature, pendingBackground, pendingSeed);
+        Creation c = pendingCreation != null
+                ? pendingCreation
+                : create(pendingNature, pendingBackground, pendingSeed);
         hero.systemCreationVersion = SCHEMA_VERSION;
         hero.systemNatureId = c.natureId;
         hero.systemBackgroundId = c.backgroundId;
@@ -332,6 +364,7 @@ public final class SystemCharacterCreation {
         pendingNature = null;
         pendingBackground = null;
         pendingSeed = 0L;
+        pendingCreation = null;
     }
 
     private static int indexOf(String[] values, String target) {
