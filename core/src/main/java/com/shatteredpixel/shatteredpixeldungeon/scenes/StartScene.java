@@ -28,6 +28,7 @@ import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.SystemCharacterCreation;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Journal;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Button;
@@ -216,14 +217,22 @@ public class StartScene extends PixelScene {
 				}
 			} else {
 				
-				if (info.subClass != HeroSubClass.NONE){
+				boolean systemCharacter = info.natureId != null && !info.natureId.isEmpty();
+				int natureRow = systemCharacter ? SystemCharacterCreation.spriteRow(info.natureId) : 0;
+				String heroSheet = systemCharacter ? Assets.Sprites.SYSTEM_NATURES : info.heroClass.spritesheet();
+				int heroY = systemCharacter ? 16*natureRow : 15*info.armorTier;
+				int heroHeight = systemCharacter ? 16 : 15;
+				
+				if (systemCharacter){
+					name.text(Messages.titleCase(SystemCharacterCreation.natureName(info.natureId)));
+				} else if (info.subClass != HeroSubClass.NONE){
 					name.text(Messages.titleCase(info.subClass.title()));
 				} else {
 					name.text(Messages.titleCase(info.heroClass.title()));
 				}
 				
 				if (hero == null){
-					hero = new Image(info.heroClass.spritesheet(), 0, 15*info.armorTier, 12, 15);
+					hero = new Image(heroSheet, 0, heroY, 12, heroHeight);
 					add(hero);
 					
 					steps = new Image(Icons.get(Icons.STAIRS));
@@ -231,14 +240,20 @@ public class StartScene extends PixelScene {
 					depth = new BitmapText(PixelScene.pixelFont);
 					add(depth);
 					
-					classIcon = new Image(Icons.get(info.heroClass));
+					classIcon = systemCharacter
+							? new Image(Assets.Sprites.SYSTEM_NATURES, 0, 16*natureRow, 12, 16)
+							: new Image(Icons.get(info.heroClass));
 					add(classIcon);
 					level = new BitmapText(PixelScene.pixelFont);
 					add(level);
 				} else {
-					hero.copy(new Image(info.heroClass.spritesheet(), 0, 15*info.armorTier, 12, 15));
+					hero.copy(new Image(heroSheet, 0, heroY, 12, heroHeight));
 					
-					classIcon.copy(Icons.get(info.heroClass));
+					if (systemCharacter){
+						classIcon.copy(new Image(Assets.Sprites.SYSTEM_NATURES, 0, 16*natureRow, 12, 16));
+					} else {
+						classIcon.copy(Icons.get(info.heroClass));
+					}
 				}
 
 				long diff = Game.realTime - info.lastPlayed;
