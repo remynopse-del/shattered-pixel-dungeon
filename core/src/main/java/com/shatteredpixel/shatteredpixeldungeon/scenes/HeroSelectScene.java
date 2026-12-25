@@ -87,6 +87,7 @@ public class HeroSelectScene extends PixelScene {
 	//fading UI elements
 	private RenderedTextBlock title;
 	private ArrayList<StyledButton> heroBtns = new ArrayList<>();
+	private String selectedNatureId = SystemCharacterCreation.natureIds()[0];
 	private RenderedTextBlock heroName; //only on landscape
 	private RenderedTextBlock heroDesc; //only on landscape
 	private StyledButton startBtn;
@@ -157,7 +158,7 @@ public class HeroSelectScene extends PixelScene {
 
 				if (GamesInProgress.selectedClass == null) return;
 
-				WndSystemCharacterCreation.show();
+				WndSystemCharacterCreation.show(selectedNatureId);
 			}
 		};
 		startBtn.icon(Icons.get(Icons.ENTER));
@@ -189,11 +190,13 @@ public class HeroSelectScene extends PixelScene {
 		infoButton.setSize(20, 21);
 		add(infoButton);
 
-		// Legacy classes remain internal compatibility data only.
+		// The visible menu is nature-based; legacy HeroClass remains internal compatibility state.
 		GamesInProgress.selectedClass = HeroClass.NONE;
-		HeroBtn systemButton = new HeroBtn(HeroClass.NONE);
-		add(systemButton);
-		heroBtns.add(systemButton);
+		for (String natureId : SystemCharacterCreation.natureIds()) {
+			HeroBtn button = new HeroBtn(natureId);
+			add(button);
+			heroBtns.add(button);
+		}
 
 		optionsPane = new GameOptions();
 		optionsPane.visible = optionsPane.active = false;
@@ -322,18 +325,18 @@ public class HeroSelectScene extends PixelScene {
 		} else {
 			background.visible = false;
 
-			int btnWidth = HeroBtn.MIN_WIDTH;
+			int cols = 4;
+			int rows = (int)Math.ceil(heroBtns.size() / (float)cols);
+			int btnWidth = Math.max(HeroBtn.MIN_WIDTH, Math.min(30, (int)(w / cols)));
+			float gridWidth = btnWidth * cols;
+			float curX = insets.left + (w - gridWidth) / 2f;
+			float curY = insets.top + h - rows * HeroBtn.HEIGHT + 3;
 
-			float curX = insets.left + (w - btnWidth * heroBtns.size()) / 2f;
-			if (curX > 0) {
-				btnWidth += Math.min(curX / (heroBtns.size() / 2f), 15);
-				curX = insets.left + (w - btnWidth * heroBtns.size()) / 2f;
-			}
-			float curY = insets.top + h - HeroBtn.HEIGHT + 3;
-
-			for (StyledButton button : heroBtns) {
-				button.setRect(curX, curY, btnWidth, HeroBtn.HEIGHT + insets.bottom);
-				curX += btnWidth;
+			for (int i = 0; i < heroBtns.size(); i++) {
+				int col = i % cols;
+				int row = i / cols;
+				heroBtns.get(i).setRect(curX + col * btnWidth, curY + row * HeroBtn.HEIGHT,
+						btnWidth, HeroBtn.HEIGHT + insets.bottom);
 			}
 
 			//add a darkening bar along bottom
@@ -346,9 +349,9 @@ public class HeroSelectScene extends PixelScene {
 				add(blocker);
 			}
 
-			title.setPos(insets.left + (w - title.width()) / 2f, insets.top + (h - HeroBtn.HEIGHT - title.height() - 4));
+			title.setPos(insets.left + (w - title.width()) / 2f, insets.top + (h - rows * HeroBtn.HEIGHT - title.height() - 4));
 
-			btnOptions.setRect(heroBtns.get(0).left() + 16, Camera.main.height-HeroBtn.HEIGHT-16, 20, 21);
+			btnOptions.setRect(heroBtns.get(0).left() + 16, Camera.main.height-rows*HeroBtn.HEIGHT-16, 20, 21);
 			optionsPane.setPos(heroBtns.get(0).left(), 0);
 		}
 
@@ -386,7 +389,8 @@ public class HeroSelectScene extends PixelScene {
 		resetFade();
 
 		if (GamesInProgress.selectedClass != null){
-			setSelectedHero(GamesInProgress.selectedClass);
+			setSelectedHero(HeroClass.NONE);
+			setSelectedNature(selectedNatureId);
 		}
 
 		if (Badges.isUnlocked(Badges.Badge.VICTORY) && !SPDSettings.victoryNagged()) {
@@ -417,6 +421,25 @@ public class HeroSelectScene extends PixelScene {
 		ActionIndicator.clearAction();
 		InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
 		Game.switchScene(InterlevelScene.class);
+	}
+
+	private void setSelectedNature(String natureId) {
+		selectedNatureId = natureId;
+		if (heroName != null) {
+			heroName.text(Messages.titleCase(SystemCharacterCreation.natureName(natureId)));
+			heroName.hardlight(Window.TITLE_COLOR);
+			float leftPortion = Math.max(100, (Camera.main.width - insets.left - insets.right)/3f);
+			heroName.setPos(insets.left + (leftPortion - heroName.width())/2f, heroName.top());
+			align(heroName);
+			heroDesc.text("Nature selected. Choose a background to continue.");
+			heroDesc.maxWidth(90);
+			heroDesc.setPos(insets.left + (leftPortion - heroDesc.width())/2f, heroName.bottom() + 5);
+			align(heroDesc);
+		}
+		if (startBtn != null) {
+			startBtn.text("Choose Background");
+			startBtn.setSize(startBtn.reqWidth() + 8, 21);
+		}
 	}
 
 	private void setSelectedHero(HeroClass cl){
@@ -478,7 +501,7 @@ public class HeroSelectScene extends PixelScene {
 			startBtn.text(Messages.titleCase(cl.title()));
 			startBtn.setSize(startBtn.reqWidth() + 8, 21);
 
-			startBtn.setPos((Camera.main.width - startBtn.width())/2f, (Camera.main.height - insets.bottom - HeroBtn.HEIGHT + 2 - startBtn.height()));
+			startBtn.setPos((Camera.main.width - startBtn.width())/2f, (Camera.main.height - insets.bottom - HeroBtn.HEIGHT * 3 - 4 - startBtn.height()));
 			PixelScene.align(startBtn);
 
 			infoButton.visible = infoButton.active = false;
@@ -579,61 +602,34 @@ public class HeroSelectScene extends PixelScene {
 
 	private class HeroBtn extends StyledButton {
 
-		private HeroClass cl;
+		private String natureId;
 
 		private static final int MIN_WIDTH = 20;
 		private static final int HEIGHT = 24;
 
-		HeroBtn ( HeroClass cl ){
+		HeroBtn ( String natureId ){
 			super(Chrome.Type.GREY_BUTTON_TR, "");
-
-			this.cl = cl;
-
-			// Nature atlas is packaged under core/src/main/assets/sprites.
-			icon(new Image(Assets.Sprites.SYSTEM_NATURES, 0, 0, 12, 16));
-
+			this.natureId = natureId;
+			int row = SystemCharacterCreation.spriteRow(natureId);
+			icon(new Image(Assets.Sprites.SYSTEM_NATURES, 0, row * 16, 12, 16));
 		}
 
 		@Override
 		public void update() {
 			super.update();
-			if (cl != GamesInProgress.selectedClass){
-				if (!cl.isUnlocked()){
-					icon.brightness(0.1f);
-				} else {
-					icon.brightness(0.6f);
-				}
-			} else {
-				icon.brightness(1f);
-			}
+			icon.brightness(natureId.equals(selectedNatureId) ? 1f : 0.6f);
 		}
 
 		@Override
 		protected void onClick() {
 			super.onClick();
-
-			if (cl == HeroClass.NONE) {
-				WndSystemCharacterCreation.show();
-			} else if( !cl.isUnlocked() ){
-				ShatteredPixelDungeon.scene().addToFront( new WndMessage(cl.unlockMsg()));
-			} else if (GamesInProgress.selectedClass == cl) {
-				Window w = new WndHeroInfo(cl);
-				if (landscape()){
-					w.offset(Camera.main.width/6, 0);
-				}
-				ShatteredPixelDungeon.scene().addToFront(w);
-			} else {
-				setSelectedHero(cl);
-			}
+			setSelectedNature(natureId);
 		}
 
 		@Override
 		protected void layout() {
 			super.layout();
-			//if we're super tall (i.e. rendering into display inset) then put hero at the top
-			if (height > 30) {
-				icon.y = y + (HEIGHT - icon.height()) / 2f;
-			}
+			if (height > 30) icon.y = y + (HEIGHT - icon.height()) / 2f;
 		}
 	}
 
