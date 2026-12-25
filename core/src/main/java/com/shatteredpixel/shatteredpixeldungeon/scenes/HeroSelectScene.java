@@ -420,12 +420,19 @@ public class HeroSelectScene extends PixelScene {
 	}
 
 	private void setSelectedHero(HeroClass cl){
-		GamesInProgress.selectedClass = cl;
+		// Keep legacy class state neutral; nature selection is handled by the System window.
+		cl = HeroClass.NONE;
+		GamesInProgress.selectedClass = HeroClass.NONE;
 		GamesInProgress.randomizedClass = false;
 
 		try {
-			//loading these big jpgs fails sometimes, so we have a catch for it
-			background.texture(cl.splashArt());
+			if (cl == HeroClass.NONE) {
+				background.texture(TextureCache.createSolid(0xFF2d2f31));
+				background.frame(0, 0, 800, 450);
+			} else {
+				//loading these big jpgs fails sometimes, so we have a catch for it
+				background.texture(cl.splashArt());
+			}
 		} catch (Exception e){
 			Game.reportException(e);
 			background.texture(TextureCache.createSolid(0xFF2d2f31));
@@ -474,7 +481,7 @@ public class HeroSelectScene extends PixelScene {
 			startBtn.setPos((Camera.main.width - startBtn.width())/2f, (Camera.main.height - insets.bottom - HeroBtn.HEIGHT + 2 - startBtn.height()));
 			PixelScene.align(startBtn);
 
-			infoButton.visible = infoButton.active = true;
+			infoButton.visible = infoButton.active = false;
 			infoButton.setPos(startBtn.right(), startBtn.top());
 
 			btnOptions.visible = btnOptions.active = !SPDSettings.intro();
