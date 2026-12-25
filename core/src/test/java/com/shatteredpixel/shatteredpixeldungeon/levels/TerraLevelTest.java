@@ -33,6 +33,7 @@ public class TerraLevelTest {
             assertEquals(0, portal.destBranch);
             assertEquals(LevelTransition.Type.REGULAR_ENTRANCE, portal.destType);
             assertEquals(Terrain.ENTRANCE, level.map[portal.cell()]);
+            assertEquals(Terrain.EMPTY_DECO, level.map[level.pointToCell(new Point(26, 17))]);
             assertTrue(level.mapped[portal.cell()]);
             assertFalse(level.mapped[level.pointToCell(new Point(40, 30))]);
         } finally {
