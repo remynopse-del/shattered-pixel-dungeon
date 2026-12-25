@@ -52,7 +52,7 @@ public class ProjectSystemRulesetTest {
     @Test
     public void skillUnlockChecksLevelAndUnspentXp() {
         ProjectSystemRuleset.SkillUnlock unlock = rules.unlockSkill(
-                "power-strike", 2, 30L, 150L, 50L, Collections.<String>emptySet());
+                "power-strike", 2, 30L, 150L, 50L, Collections.<String>emptyList());
 
         assertEquals(20L, unlock.unspentXpAfter);
         assertEquals(2, unlock.level);
