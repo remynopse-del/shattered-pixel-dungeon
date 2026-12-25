@@ -27,6 +27,10 @@ public class SystemHumanSoldierSprite extends ImportedMobSprite {
         idle = registerAnimation("sprites/system/human_soldier/idle.png", 49, 34, 6, true, 6);
         run = registerAnimation("sprites/system/human_soldier/walk.png", 49, 34, 8, true, 8);
         attack = registerAnimation("sprites/system/human_soldier/attack1.png", 49, 34, 10, false, 8);
+        alternateAttack = registerAnimation("sprites/system/human_soldier/attack2.png", 49, 34, 10, false, 8);
+        block = registerAnimation("sprites/system/human_soldier/block.png", 49, 34, 8, false, 6);
+        hurt = registerAnimation("sprites/system/human_soldier/hurt.png", 49, 34, 8, false, 4);
+        jumpFall = registerAnimation("sprites/system/human_soldier/jump_fall.png", 49, 34, 8, false, 6);
         die = registerAnimation("sprites/system/human_soldier/death.png", 49, 34, 8, false, 10);
         play(idle);
     }
