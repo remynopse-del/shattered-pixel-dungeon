@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 from pathlib import Path
 
 from PIL import Image
@@ -18,7 +19,7 @@ from PIL import Image
 SOURCE_DIR = Path("enemy_animations_source")
 OUTPUT_DIR = Path("generated/enemy_animations")
 FRAME_SIZE = (32, 32)
-NAME_RE = re.compile(r"^enemies-(skeleton1|skeleton2|vampire)_(attack|death2?|idle|movement|movemen|take_damage)\\.png$")
+NAME_RE = re.compile(r"^enemies-(skeleton1|skeleton2|vampire)_(attack|death2?|idle|movement|movemen|take_damage)\.png$")
 
 
 def sha256(path: Path) -> str:
@@ -85,7 +86,6 @@ def build_enemy_animations(project_root: Path) -> Path:
     # Validate every input before replacing prior generated output.
     temporary_root = output_root.with_name(output_root.name + ".tmp")
     if temporary_root.exists():
-        import shutil
         shutil.rmtree(temporary_root)
     temporary_root.mkdir(parents=True)
     try:
@@ -99,14 +99,12 @@ def build_enemy_animations(project_root: Path) -> Path:
             "timing_policy": "fps intentionally unspecified pending source timeline review and in-game scale validation",
             "animations": entries,
         }
-        (temporary_root / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\\n", encoding="utf-8")
+        (temporary_root / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
         if output_root.exists():
-            import shutil
             shutil.rmtree(output_root)
         os.replace(temporary_root, output_root)
     finally:
         if temporary_root.exists():
-            import shutil
             shutil.rmtree(temporary_root)
     return output_root / "manifest.json"
 
