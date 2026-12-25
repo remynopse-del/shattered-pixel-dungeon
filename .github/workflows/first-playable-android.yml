@@ -11,6 +11,7 @@ on:
       - feature/neutral-nature-character
       - feature/system-dungeon-title-screen
       - feature/hybrid-encounters-first-essence
+      - feature/hybrid-combat-domain-model-v2
   pull_request:
     branches:
       - master
@@ -21,6 +22,7 @@ on:
       - feature/nature-sprites-movement
       - feature/neutral-nature-character
       - feature/system-dungeon-title-screen
+      - feature/hybrid-encounters-first-essence
   workflow_dispatch:
 
 permissions:
