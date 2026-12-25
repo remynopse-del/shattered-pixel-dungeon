@@ -204,6 +204,58 @@ public final class SystemCharacterCreation {
         return NATURE_NAMES[i];
     }
 
+    /**
+     * Visual family for the supplied nature. Rows are sourced from the uploaded
+     * nature sprite sheet; they do not change the nature's game rules.
+     */
+    public static int natureSpriteRow(String id) {
+        if (id == null) return -1;
+        switch (id) {
+            case "outworlder":
+            case "human": return 0;
+            case "elf": return 1;
+            case "goblin":
+            case "valash": return 2;
+            case "draconian":
+            case "smoulder": return 3;
+            case "runic": return 4;
+            case "lehenik":
+            case "merfolk": return 5;
+            case "leonid": return 6;
+            case "celestine": return 7;
+            default: return -1;
+        }
+    }
+
+    /**
+     * Animated portraits supplied by the user currently cover four clear
+     * visual families: human, elf, leonid and draconian.
+     */
+    public static int natureAnimationIndex(String id) {
+        if (id == null) return -1;
+        switch (id) {
+            case "outworlder":
+            case "human": return 0;
+            case "elf": return 1;
+            case "leonid": return 2;
+            case "draconian": return 3;
+            default: return -1;
+        }
+    }
+
+    public static int classPreviewSpriteRow(HeroClass heroClass) {
+        if (heroClass == null) return 0;
+        switch (heroClass) {
+            case WARRIOR: return 0;
+            case ROGUE: return 1;
+            case DUELIST: return 3;
+            case MAGE: return 4;
+            case HUNTRESS: return 6;
+            case CLERIC: return 7;
+            default: return 0;
+        }
+    }
+
     public static String backgroundName(String id) {
         int i = indexOf(BACKGROUND_IDS, id);
         if (i < 0) throw new IllegalArgumentException("Unknown background: " + id);
