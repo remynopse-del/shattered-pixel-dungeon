@@ -4,6 +4,8 @@ Status: foundation / architecture milestone
 Target: Android-first roguelike based on this fork  
 Rules authority: [PROJECT SYSTEM](https://github.com/remynopse-del/PROJECT-SYSTEM)
 
+Detailed audits: [PROJECT SYSTEM rules coverage](./PROJECT_SYSTEM_RULES_AUDIT.md) · [licensed asset import manifest](./ASSET_IMPORT_MANIFEST.md)
+
 ## Project boundary
 
 This repository is the user's fork and is the intended working codebase. Keep all work on feature branches and review it through pull requests. Do not change the upstream repository.
@@ -92,8 +94,9 @@ The current fork's build configuration reports Shattered Pixel Dungeon 4.0.4, Ja
 - [x] Confirm user's fork and default branch.
 - [x] Confirm Android and core modules.
 - [x] Audit the three supplied asset archives and license constraints.
-- [ ] Confirm exact PROJECT SYSTEM export/schema and authoritative ruleset version.
-- [ ] Inventory relevant game classes and existing asset-sheet layouts.
+- [x] Inspect PROJECT SYSTEM's current Python simulation contract and identify implemented actions versus missing content catalogues.
+- [x] Inventory core actor/sprite/effect touchpoints and source animation frame layouts.
+- [ ] Define a versioned Java port contract and cross-language golden fixtures.
 
 ### M1 — Rules adapter foundation
 - [ ] Add isolated rule/data/bridge package.
@@ -120,4 +123,4 @@ The current fork's build configuration reports Shattered Pixel Dungeon 4.0.4, Ja
 
 ## Current limitations
 
-This document is an implementation foundation, not a playable build. No Java gameplay code, sprite binary, Gradle identity, or Android APK has been changed/created in this milestone. The next coding step depends on inspecting the actual PROJECT SYSTEM export contract and the fork's sprite/actor classes.
+This document is an implementation foundation, not a playable build. No Java gameplay code, sprite binary, Gradle identity, or Android APK has been changed/created in this milestone. PROJECT SYSTEM's current RPG kernel is Python and does not yet define all requested races, classes, spells, abilities, rarity tiers or bestiary data. The next coding step is a tested offline Java port of the implemented rules, followed by content work only when canonical definitions exist.
