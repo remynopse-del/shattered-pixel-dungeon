@@ -102,7 +102,8 @@ public enum HeroClass {
 	public void initHero( Hero hero ) {
 
 		hero.heroClass = this;
-		if (this != NONE) Talent.initClassTalents(hero);
+		if (this == NONE) Talent.initNeutralTalents(hero);
+		else Talent.initClassTalents(hero);
 
 		Item i = new ClothArmor().identify();
 		if (!Challenges.isItemBlocked(i)) hero.belongings.armor = (ClothArmor)i;
