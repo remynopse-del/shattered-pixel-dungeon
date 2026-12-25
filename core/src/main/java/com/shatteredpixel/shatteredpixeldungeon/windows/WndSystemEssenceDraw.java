@@ -16,7 +16,8 @@ public final class WndSystemEssenceDraw {
                 + "\n\nThis is one draw for this character. There is no reroll."
                 + "\n\nCurrent draw odds (original game-design values):"
                 + "\n" + SystemCharacterCreation.rarityOddsText()
-                + "\n\nThe books establish rarity descriptions, not these percentages. Rarity does not automatically mean greater power.";
+                + "\n\nThe books establish rarity descriptions, not these percentages. Rarity does not automatically mean greater power."
+                + "\nThe candidate Essence pool uses a community index; not every entry is individually publisher-verified.";
 
         ShatteredPixelDungeon.scene().addToFront(new WndOptions(
                 "SYSTEM // FIRST ESSENCE",
