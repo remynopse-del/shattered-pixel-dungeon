@@ -70,6 +70,7 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.PrisonLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.SewerBossLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.SewerLevel;
+import com.shatteredpixel.shatteredpixeldungeon.levels.TerraLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.VaultLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.secret.SecretRoom;
@@ -190,6 +191,9 @@ public class Dungeon {
 	/** Persistent refuge progression, independent of the active dungeon floor. */
 	public static TerraProgress terraProgress = new TerraProgress();
 
+	/** True for new runs that begin in the Terra refuge; absent in legacy saves. */
+	public static boolean terraEnabled;
+
 	public static QuickSlot quickslot = new QuickSlot();
 	
 	public static int depth;
@@ -265,8 +269,9 @@ public class Dungeon {
 		QuickSlotButton.reset();
 		Toolbar.swappedQuickslots = false;
 		
-		depth = 1;
+		depth = 0;
 		branch = 0;
+		terraEnabled = true;
 		generatedLevels.clear();
 		terraProgress = new TerraProgress();
 
@@ -309,6 +314,9 @@ public class Dungeon {
 		Level level;
 		if (branch == 0) {
 			switch (depth) {
+				case 0:
+					level = terraEnabled ? new TerraLevel() : new DeadEndLevel();
+					break;
 				case 1:
 				case 2:
 				case 3:
@@ -628,6 +636,7 @@ public class Dungeon {
 	private static final String QUESTS		= "quests";
 	private static final String BADGES		= "badges";
 	private static final String TERRA_PROGRESS = "terra_progress";
+	private static final String TERRA_ENABLED = "terra_enabled";
 	
 	public static void saveGame( int save ) {
 		try {
@@ -646,6 +655,7 @@ public class Dungeon {
 			bundle.put( DEPTH, depth );
 			bundle.put( BRANCH, branch );
 			bundle.put( TERRA_PROGRESS, terraProgress == null ? new TerraProgress() : terraProgress );
+			bundle.put( TERRA_ENABLED, terraEnabled );
 
 			bundle.put( GOLD, gold );
 			bundle.put( ENERGY, energy );
@@ -735,6 +745,7 @@ public class Dungeon {
 		terraProgress = bundle.contains(TERRA_PROGRESS)
 				? (TerraProgress) bundle.get(TERRA_PROGRESS)
 				: new TerraProgress();
+		terraEnabled = bundle.contains(TERRA_ENABLED) && bundle.getBoolean(TERRA_ENABLED);
 
 		initialVersion = bundle.getInt( INIT_VER );
 		version = bundle.getInt( VERSION );
