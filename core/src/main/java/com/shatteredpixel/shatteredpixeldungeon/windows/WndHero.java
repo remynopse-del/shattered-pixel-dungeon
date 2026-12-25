@@ -306,6 +306,11 @@ public class WndHero extends WndTabbed {
 			addField(content, "Slot 03", "Empty");
 			addField(content, "Slot 04", "Empty");
 
+			addSection(content, "ABILITY RECORDS");
+			addField(content, "Runtime", "No abilities enabled");
+			addField(content, "Verification", "Awaiting LAW/Scofox source records");
+			addField(content, "Book note", "HWFWM describes five abilities per Essence. This is reference material only, not an executable Scofox rule.");
+
 			content.setSize(profileList.width(), pos);
 			profileList.setSize(profileList.width(), profileList.height());
 		}
