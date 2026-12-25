@@ -20,10 +20,10 @@ public class SystemSlimeSprite extends ImportedMobSprite {
 
     public SystemSlimeSprite() {
         super();
-        idle = registerAnimation("sprites/system/monster_slime/idle.png", 96, 96, 6, true, 6);
-        run = registerAnimation("sprites/system/monster_slime/walk.png", 96, 96, 8, true, 8);
-        attack = registerAnimation("sprites/system/monster_slime/attack1.png", 96, 96, 10, false, 8);
-        die = registerAnimation("sprites/system/monster_slime/death.png", 96, 96, 8, false, 10);
+        idle = registerAnimation("sprites/system/monster_slime/idle.png", 46, 26, 6, true, 6);
+        run = registerAnimation("sprites/system/monster_slime/walk.png", 46, 26, 8, true, 8);
+        attack = registerAnimation("sprites/system/monster_slime/attack1.png", 46, 26, 10, false, 8);
+        die = registerAnimation("sprites/system/monster_slime/death.png", 46, 26, 8, false, 10);
         play(idle);
     }
 }
