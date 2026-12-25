@@ -20,10 +20,10 @@ public class SystemBloodMonsterSprite extends ImportedMobSprite {
 
     public SystemBloodMonsterSprite() {
         super();
-        idle = registerAnimation("sprites/system/blood_monster_a/idle.png", 100, 100, 6, true, 6);
-        run = registerAnimation("sprites/system/blood_monster_a/walk.png", 100, 100, 8, true, 8);
-        attack = registerAnimation("sprites/system/blood_monster_a/attack01.png", 100, 100, 10, false, 8);
-        die = registerAnimation("sprites/system/blood_monster_a/death.png", 100, 100, 8, false, 4);
+        idle = registerAnimation("sprites/system/blood_monster_a/idle.png", 46, 30, 6, true, 6);
+        run = registerAnimation("sprites/system/blood_monster_a/walk.png", 46, 30, 8, true, 8);
+        attack = registerAnimation("sprites/system/blood_monster_a/attack01.png", 46, 30, 10, false, 8);
+        die = registerAnimation("sprites/system/blood_monster_a/death.png", 46, 30, 8, false, 4);
         play(idle);
     }
 }
