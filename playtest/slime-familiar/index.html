@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slime Familiar Command Test</title>
+<style>
+:root{color-scheme:dark;--bg:#10151c;--panel:#1b2531;--line:#344455;--ink:#edf3f8;--muted:#a9bac9;--accent:#80c8b2;--wall:#536273}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:18px;display:grid;gap:14px}
+h1{font-size:1.3rem;margin:0}p{color:var(--muted);line-height:1.4;margin:6px 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px}
+.controls{display:flex;flex-wrap:wrap;gap:8px}
+button{background:#263747;color:var(--ink);border:1px solid #4a6074;border-radius:9px;padding:9px 12px;font:inherit}
+button.active{background:#285747;border-color:var(--accent)}
+button:disabled{opacity:.4}
+#grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:420px;margin:12px auto}
+.cell{aspect-ratio:1;padding:0;border-radius:6px;background:#253847;display:grid;place-items:center;font-size:clamp(14px,4vw,22px)}
+.cell.wall{background:var(--wall)}.cell.player{outline:2px solid #f0c477}.cell.familiar{outline:2px solid var(--accent)}
+.cell.target{box-shadow:inset 0 0 0 3px #80c8b2}
+.small{font-size:.86rem;color:var(--muted)}
+#log{max-height:170px;overflow:auto;display:grid;gap:6px}
+.entry{padding:7px 9px;background:#111a23;border-radius:7px}
+</style>
+</head>
+<body><main>
+<header><h1>Slime familiar — command behaviour test</h1><p>Browser prototype for Follow, Hold and Guard-post selection. This does not run the Java actor or Shattered's actual pathfinder.</p></header>
+<section class="panel">
+<strong>Commands</strong>
+<div class="controls" style="margin-top:10px">
+<button data-command="FOLLOW" class="active">Follow</button>
+<button data-command="HOLD">Hold</button>
+<button data-command="GUARD">Guard</button>
+<button id="step">Advance simulation</button>
+<button id="floor">Simulate floor transition</button>
+<button id="reset">Reset</button>
+</div>
+<p id="status">Command: Follow · familiar movement only · combat disabled</p>
+<p class="small">Choose Guard, then tap a free floor tile to set its post. Walls and occupied tiles are rejected. Advance simulation to see movement.</p>
+</section>
+<section class="panel">
+<div id="grid" aria-label="Dungeon test grid"></div>
+<p class="small">Legend: 🧙 player · 🟢 familiar · 🧱 wall · ◎ guard post</p>
+</section>
+<section class="panel">
+<strong>Event log</strong><div id="log" style="margin-top:10px"></div>
+</section>
+</main>
+<script>
+(()=>{
+const W=7,H=7,walls=new Set([9,10,17,24,31,38,39,40,12,26]);
+let player=24,familiar=22,command="FOLLOW",post=null,floor=1;
+const $=id=>document.getElementById(id);
+const log=(s)=>{const e=document.createElement("div");e.className="entry";e.textContent=s;$("log").prepend(e)};
+const valid=i=>i>=0&&i<W*H&&!walls.has(i);
+const neighbours=i=>{const x=i%W,y=Math.floor(i/W);return [[x+1,y],[x-1,y],[x,y+1],[x,y-1]].map(([a,b])=>b*W+a).filter(n=>n>=0&&n<W*H&&Math.abs(n%W-x)+Math.abs(Math.floor(n/W)-y)===1&&valid(n))};
+function nextStep(start,goal){const q=[start],prev=new Map([[start,null]]);for(let k=0;k<q.length;k++){const at=q[k];if(at===goal)break;for(const n of neighbours(at)){if(n!==familiar&&n!==player&&!prev.has(n)){prev.set(n,at);q.push(n)}}}if(!prev.has(goal))return start;let at=goal;while(prev.get(at)!==start&&prev.get(at)!==null)at=prev.get(at);return at}
+function render(){const g=$("grid");g.innerHTML="";for(let i=0;i<W*H;i++){const b=document.createElement("button");b.className="cell"+(walls.has(i)?" wall":"")+(i===player?" player":"")+(i===familiar?" familiar":"")+(i===post?" target":"");b.textContent=walls.has(i)?"🧱":i===player?"🧙":i===familiar?"🟢":i===post?"◎":"";b.disabled=walls.has(i);b.addEventListener("click",()=>{if(command!=="GUARD"){log("Select Guard before assigning a post.");return}if(!valid(i)||i===player||i===familiar){log("Rejected: guard post must be free floor, not an occupied tile.");return}post=i;log("Guard post selected: tile "+i);render()});g.appendChild(b)}$("status").textContent="Floor "+floor+" · Familiar identity retained · Command: "+command+" · "+(command==="GUARD"&&post!==null?"Guard post "+post:"") +" · combat disabled";document.querySelectorAll("[data-command]").forEach(b=>b.classList.toggle("active",b.dataset.command===command))}
+document.querySelectorAll("[data-command]").forEach(b=>b.addEventListener("click",()=>{command=b.dataset.command;if(command==="FOLLOW")post=null;if(command==="HOLD")post=familiar;log("Command changed to "+command+".");render()}));
+$("step").addEventListener("click",()=>{let goal=command==="FOLLOW"?player:command==="HOLD"?familiar:post;if(command==="GUARD"&&post===null){log("No guard post selected.");return}if(command==="HOLD"){log("Hold: familiar remains in place.");return}const n=nextStep(familiar,goal);if(n===familiar){log("Familiar cannot move closer; no legal path.");return}familiar=n;log("Familiar moved one legal tile to "+n+".");render()});
+$("floor").addEventListener("click",()=>{floor++;command="FOLLOW";post=null;familiar=player+1;if(!valid(familiar)||familiar===player)familiar=player-1;log("Floor transition: familiar identity retained, repositioned beside player; floor-local Guard post cleared and command reset to Follow.");render()});
+$("reset").addEventListener("click",()=>{player=24;familiar=22;command="FOLLOW";post=null;floor=1;$("log").innerHTML="";log("Test reset.");render()});
+log("Ready. Select Follow, Hold or Guard.");render();
+})();
+</script></body></html>
