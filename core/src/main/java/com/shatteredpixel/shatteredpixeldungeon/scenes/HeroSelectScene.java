@@ -439,6 +439,15 @@ public class HeroSelectScene extends PixelScene {
 		if (startBtn != null) {
 			startBtn.text("Choose Background");
 			startBtn.setSize(startBtn.reqWidth() + 8, 21);
+			if (landscape()) {
+				float leftArea = Math.max(100, (Camera.main.width - insets.left - insets.right)/3f);
+				startBtn.setPos(insets.left + (leftArea - startBtn.width())/2f, startBtn.top());
+				align(startBtn);
+			} else {
+				startBtn.setPos((Camera.main.width - startBtn.width())/2f,
+						Camera.main.height - insets.bottom - HeroBtn.HEIGHT * 3 - 4 - startBtn.height());
+				PixelScene.align(startBtn);
+			}
 		}
 	}
 
