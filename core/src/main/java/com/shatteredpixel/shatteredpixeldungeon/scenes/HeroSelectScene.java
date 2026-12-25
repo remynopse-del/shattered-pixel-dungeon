@@ -844,10 +844,7 @@ public class HeroSelectScene extends PixelScene {
 			add(challengeButton);
 			buttons.add(challengeButton);
 
-			int unlockedCount = 0;
-			for (HeroClass cls : HeroClass.values()){
-				if (cls.isUnlocked()) unlockedCount++;
-			}
+			// Class randomization is retired; challenges and seeds remain available.
 
 			if (unlockedCount >= 2) {
 				StyledButton randomButton = new StyledButton(Chrome.Type.BLANK, Messages.get(HeroSelectScene.class, "randomize"), 6) {
