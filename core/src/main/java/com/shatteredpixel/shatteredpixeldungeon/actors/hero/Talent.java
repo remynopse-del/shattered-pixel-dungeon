@@ -962,6 +962,13 @@ public enum Talent {
 
 	public static final int MAX_TALENT_TIERS = 4;
 
+	/** Initializes empty talent tiers for a character with no legacy class talents. */
+	public static void initNeutralTalents( Hero hero ) {
+		while (hero.talents.size() < MAX_TALENT_TIERS) {
+			hero.talents.add(new LinkedHashMap<>());
+		}
+	}
+
 	public static void initClassTalents( Hero hero ){
 		initClassTalents( hero.heroClass, hero.talents, hero.metamorphedTalents );
 	}
