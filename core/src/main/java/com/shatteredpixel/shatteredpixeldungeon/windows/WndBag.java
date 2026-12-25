@@ -51,6 +51,8 @@ import com.watabou.noosa.Game;
 import com.watabou.noosa.Image;
 import com.watabou.utils.PointF;
 
+import java.util.Locale;
+
 public class WndBag extends WndTabbed {
 	
 	//only one bag window can appear at a time
@@ -184,7 +186,7 @@ public class WndBag extends WndTabbed {
 			add(gold);
 
 			BitmapText amt = new BitmapText(Integer.toString(Dungeon.gold), PixelScene.pixelFont);
-			amt.hardlight(TITLE_COLOR);
+			amt.hardlight(Window.SHPX_COLOR);
 			amt.measure();
 			amt.x = width - gold.width() - amt.width() - 1;
 			amt.y = (TITLE_HEIGHT - amt.baseLine()) / 2f - 1;
@@ -228,8 +230,11 @@ public class WndBag extends WndTabbed {
 		}
 
 		String title = selector != null ? selector.textPrompt() : null;
+		if (title == null && Dungeon.hero.systemNatureId != null && !Dungeon.hero.systemNatureId.isEmpty()) {
+			title = "SYSTEM // " + bag.name().toUpperCase(Locale.ENGLISH);
+		}
 		RenderedTextBlock txtTitle = PixelScene.renderTextBlock(
-				title != null ? Messages.titleCase(title) : Messages.titleCase( bag.name() ), 8 );
+				title != null ? (selector != null ? Messages.titleCase(title) : title) : Messages.titleCase( bag.name() ), 8 );
 		txtTitle.hardlight( TITLE_COLOR );
 		txtTitle.maxWidth( (int)titleWidth - 2 );
 		txtTitle.setPos(
