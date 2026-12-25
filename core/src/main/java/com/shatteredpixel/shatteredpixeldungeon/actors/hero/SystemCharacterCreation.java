@@ -193,6 +193,22 @@ public final class SystemCharacterCreation {
 
     private SystemCharacterCreation() {}
 
+    /** Maps the 12 selectable nature IDs onto the eight supplied visual families. */
+    public static int spriteRow(String natureId) {
+        if (natureId == null) return 0;
+        switch (natureId) {
+            case "outworlder": case "human": return 0;
+            case "elf": return 1;
+            case "draconian": case "runic": return 2;
+            case "smoulder": return 3;
+            case "lehenik": return 4;
+            case "goblin": case "merfolk": return 5;
+            case "leonid": return 6;
+            case "celestine": case "valash": return 7;
+            default: return 0;
+        }
+    }
+
     public static String[] natureIds() { return NATURE_IDS.clone(); }
     public static String[] natureNames() { return NATURE_NAMES.clone(); }
     public static String[] backgroundIds() { return BACKGROUND_IDS.clone(); }

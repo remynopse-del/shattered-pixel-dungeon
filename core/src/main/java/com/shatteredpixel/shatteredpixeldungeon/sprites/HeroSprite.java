@@ -26,6 +26,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.HeroDisguise;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.SystemCharacterCreation;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.watabou.gltextures.SmartTexture;
 import com.watabou.gltextures.TextureCache;
@@ -48,11 +49,13 @@ public class HeroSprite extends CharSprite {
 	
 	private Animation fly;
 	private Animation read;
+	private boolean systemNatureSprite;
 
 	public HeroSprite() {
 		super();
 		
-		texture( Dungeon.hero.heroClass.spritesheet() );
+		systemNatureSprite = hasSystemNature(Dungeon.hero);
+		texture( systemNatureSprite ? Assets.Sprites.SYSTEM_NATURES : Dungeon.hero.heroClass.spritesheet() );
 		updateArmor();
 		
 		link( Dungeon.hero );
@@ -64,43 +67,70 @@ public class HeroSprite extends CharSprite {
 	}
 
 	public void disguise(HeroClass cls){
-		texture( cls.spritesheet() );
+		systemNatureSprite = cls == Dungeon.hero.heroClass && hasSystemNature(Dungeon.hero);
+		texture( systemNatureSprite ? Assets.Sprites.SYSTEM_NATURES : cls.spritesheet() );
 		updateArmor();
 	}
 	
 	public void updateArmor() {
 
-		TextureFilm film = new TextureFilm( tiers(), Dungeon.hero.tier(), FRAME_WIDTH, FRAME_HEIGHT );
-		
-		idle = new Animation( 1, true );
-		idle.frames( film, 0, 0, 0, 1, 0, 0, 1, 1 );
-		
-		run = new Animation( RUN_FRAMERATE, true );
-		run.frames( film, 2, 3, 4, 5, 6, 7 );
-		
-		die = new Animation( 20, false );
-		die.frames( film, 8, 9, 10, 11, 12, 11 );
-		
-		attack = new Animation( 15, false );
-		attack.frames( film, 13, 14, 15, 0 );
-		
-		zap = attack.clone();
-		
-		operate = new Animation( 8, false );
-		operate.frames( film, 16, 17, 16, 17 );
-		
-		fly = new Animation( 1, true );
-		fly.frames( film, 18 );
+		if (systemNatureSprite && hasSystemNature(Dungeon.hero)) {
+			TextureFilm film = new TextureFilm(Assets.Sprites.SYSTEM_NATURES, FRAME_WIDTH, 16);
+			int first = SystemCharacterCreation.spriteRow(Dungeon.hero.systemNatureId) * 8;
 
-		read = new Animation( 20, false );
-		read.frames( film, 19, 20, 20, 20, 20, 20, 20, 20, 20, 19 );
-		
-		if (Dungeon.hero.isAlive())
-			idle();
-		else
-			die();
+			idle = new Animation(2, true);
+			idle.frames(film, first, first + 1);
+
+			run = new Animation(RUN_FRAMERATE, true);
+			run.frames(film, first + 2, first + 3, first + 4, first + 5, first + 6, first + 7);
+
+			// Keep this pass movement-only: action animations use a neutral frame.
+			die = new Animation(1, false);
+			die.frames(film, first, first);
+			attack = new Animation(1, false);
+			attack.frames(film, first);
+			zap = attack.clone();
+			operate = new Animation(1, false);
+			operate.frames(film, first);
+			fly = new Animation(1, true);
+			fly.frames(film, first);
+			read = new Animation(1, false);
+			read.frames(film, first);
+
+		} else {
+			TextureFilm film = new TextureFilm( tiers(), Dungeon.hero.tier(), FRAME_WIDTH, FRAME_HEIGHT );
+
+			idle = new Animation( 1, true );
+			idle.frames( film, 0, 0, 0, 1, 0, 0, 1, 1 );
+
+			run = new Animation( RUN_FRAMERATE, true );
+			run.frames( film, 2, 3, 4, 5, 6, 7 );
+
+			die = new Animation( 20, false );
+			die.frames( film, 8, 9, 10, 11, 12, 11 );
+
+			attack = new Animation( 15, false );
+			attack.frames( film, 13, 14, 15, 0 );
+
+			zap = attack.clone();
+
+			operate = new Animation( 8, false );
+			operate.frames( film, 16, 17, 16, 17 );
+
+			fly = new Animation( 1, true );
+			fly.frames( film, 18 );
+
+			read = new Animation( 20, false );
+			read.frames( film, 19, 20, 20, 20, 20, 20, 20, 20, 20, 19 );
+		}
+
+		if (Dungeon.hero.isAlive()) idle(); else die();
 	}
-	
+
+	private static boolean hasSystemNature(Hero hero) {
+		return hero != null && hero.systemNatureId != null && !hero.systemNatureId.isEmpty();
+	}
+
 	@Override
 	public void place( int p ) {
 		super.place( p );
@@ -177,6 +207,8 @@ public class HeroSprite extends CharSprite {
 	public static Image avatar( Hero hero ){
 		if (hero.buff(HeroDisguise.class) != null){
 			return avatar(hero.buff(HeroDisguise.class).getDisguise(), hero.tier());
+		} else if (hasSystemNature(hero)) {
+			return new Image(Assets.Sprites.SYSTEM_NATURES, 0, SystemCharacterCreation.spriteRow(hero.systemNatureId) * 16, 12, 16);
 		} else {
 			return avatar(hero.heroClass, hero.tier());
 		}

@@ -1,8 +1,10 @@
 package com.shatteredpixel.shatteredpixeldungeon.windows;
 
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.SystemCharacterCreation;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.watabou.noosa.Image;
 
 /** Player-driven nature/background selection before a new expedition begins. */
 public final class WndSystemCharacterCreation {
@@ -27,6 +29,17 @@ public final class WndSystemCharacterCreation {
                 "Choose your nature",
                 "Choose your character's nature. These candidates come from a community-maintained HWFWM index; no unverified nature abilities are active.",
                 options) {
+            @Override
+            protected boolean hasIcon(int index) {
+                return index < count;
+            }
+
+            @Override
+            protected Image getIcon(int index) {
+                int row = SystemCharacterCreation.spriteRow(ids[start + index]);
+                return new Image(Assets.Sprites.SYSTEM_NATURES, 0, row * 16, 12, 16);
+            }
+
             @Override
             protected void onSelect(int index) {
                 if (index < count) { showBackground(ids[start + index]); return; }
