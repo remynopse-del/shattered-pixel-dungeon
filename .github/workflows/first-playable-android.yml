@@ -1,0 +1,53 @@
+name: First playable Android build
+
+on:
+  push:
+    branches:
+      - feature/first-playable-android-build
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: first-playable-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android 37 build tools
+        run: |
+          sdkmanager --install "platforms;android-37" "build-tools;37.0.0"
+          yes | sdkmanager --licenses
+
+      - name: Run core tests and assemble Android debug APK
+        run: ./gradlew --no-daemon :core:test :android:assembleDebug
+
+      - name: Upload installable debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: shattered-system-dungeon-debug-apk
+          path: android/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
