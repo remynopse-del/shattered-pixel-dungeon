@@ -80,13 +80,14 @@ public final class WndSystemCharacterCreation {
         int[] a = SystemCharacterCreation.previewAttributes(backgroundId);
         String message = "Nature: " + SystemCharacterCreation.natureName(natureId)
                 + "\nBackground: " + SystemCharacterCreation.backgroundName(backgroundId)
-                + "\n\nStarting attributes"
+                + "\n\nProvisional starting attributes (game-design values)"
                 + "\nPower: " + a[0]
                 + "\nSpeed: " + a[1]
                 + "\nSpirit: " + a[2]
                 + "\nRecovery: " + a[3]
                 + "\nTotal: " + (a[0] + a[1] + a[2] + a[3]) + " / 44"
-                + "\n\nOne starting essence is rolled once when you confirm and saved with this character.";
+                + "\n\nAfter confirmation, the System presents a one-time first-Essence draw. The result is permanent for this character."
+                + "\nThe displayed rarity chances are provisional game-design values; the books do not give universal percentages.";
         ShatteredPixelDungeon.scene().addToFront(new WndOptions(
                 "Confirm character", message,
                 "Confirm and begin", "Choose another background", "Choose another nature") {
