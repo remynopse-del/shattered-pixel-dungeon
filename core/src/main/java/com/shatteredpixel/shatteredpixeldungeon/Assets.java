@@ -277,6 +277,7 @@ public class Assets {
 		public static final String CLERIC   = "sprites/cleric.png";
 		public static final String SYSTEM_NATURES = "sprites/system_nature_static.png";
 		public static final String SYSTEM_NATURE_IDLE = "sprites/system_nature_idle.png";
+		public static final String SYSTEM_NATURE_MOVE = "sprites/system_nature_move.png";
 		public static final String AVATARS  = "sprites/avatars.png";
 		public static final String PET      = "sprites/pet.png";
 		public static final String AMULET   = "sprites/amulet.png";
