@@ -12,6 +12,11 @@ public final class WndSystemCharacterCreation {
 
     public static void show() { showNaturePage(0); }
 
+    public static void show(String natureId) {
+        SystemCharacterCreation.natureName(natureId);
+        showBackground(natureId);
+    }
+
     private static void showNaturePage(final int page) {
         final String[] ids = SystemCharacterCreation.natureIds();
         final String[] names = SystemCharacterCreation.natureNames();
