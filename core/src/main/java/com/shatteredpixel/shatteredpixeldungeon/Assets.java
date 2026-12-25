@@ -350,6 +350,13 @@ public class Assets {
 		public static final String VAULT_BOSS_ELEMENTAL= "sprites/vault_boss_elemental.png";
 	}
 
+	/** Optional first-pass assets for the Terra refuge and dungeon POI prototypes. */
+	public static class SystemWorld {
+		public static final String TERRA_GROUND = "system/terra/terra_ground_16.png";
+		public static final String TERRA_MAP_DATA = "system/terra/terra_start_map.json";
+		public static final String DUNGEON_POI_DATA = "system/dungeon/dungeon_poi_templates.json";
+	}
+
 	public static class Custom {
 		public static final String ITEMS_CUSTOM = "custom/items_custom.png";
 		public static final String ITEM_ICONS_CUSTOM = "custom/item_icons_custom.png";
