@@ -1,0 +1,42 @@
+package com.shatteredpixel.shatteredpixeldungeon.levels;
+
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
+
+import org.junit.Test;
+
+import java.util.ArrayList;
+
+import static org.junit.Assert.*;
+
+public class TerraLevelTest {
+
+    @Test
+    public void buildsStableIslandMapAndPortal() {
+        int previousDepth = Dungeon.depth;
+        boolean previousTerraEnabled = Dungeon.terraEnabled;
+        try {
+            Dungeon.depth = 0;
+            Dungeon.terraEnabled = true;
+
+            TerraLevel level = new TerraLevel();
+            level.transitions = new ArrayList<>();
+
+            assertTrue(level.build());
+            assertEquals(TerraLevel.MAP_WIDTH, level.width());
+            assertEquals(TerraLevel.MAP_HEIGHT, level.height());
+
+            LevelTransition portal = level.getTransition(LevelTransition.Type.REGULAR_EXIT);
+            assertNotNull(portal);
+            assertEquals(1, portal.destDepth);
+            assertEquals(0, portal.destBranch);
+            assertEquals(LevelTransition.Type.REGULAR_ENTRANCE, portal.destType);
+            assertEquals(Terrain.ENTRANCE, level.map[portal.cell()]);
+            assertTrue(level.mapped[portal.cell()]);
+            assertFalse(level.mapped[level.pointToCell(40, 30)]);
+        } finally {
+            Dungeon.depth = previousDepth;
+            Dungeon.terraEnabled = previousTerraEnabled;
+        }
+    }
+}
