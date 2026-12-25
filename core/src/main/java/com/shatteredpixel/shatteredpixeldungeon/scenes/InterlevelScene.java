@@ -163,6 +163,10 @@ public class InterlevelScene extends PixelScene {
 				break;
 		}
 
+		//Depth zero is the Terra refuge. Reuse the first-region loading art until
+		//a dedicated Terra splash is added; this does not alter the saved depth.
+		if (loadingDepth == 0) loadingDepth = 1;
+
 		//flush the texture cache whenever moving between regions, helps reduce memory load
 		int region = (int)Math.ceil(loadingDepth / 5f);
 		if (region != lastRegion){
