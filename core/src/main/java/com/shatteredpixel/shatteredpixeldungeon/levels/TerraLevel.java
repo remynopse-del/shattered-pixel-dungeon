@@ -55,8 +55,8 @@ public class TerraLevel extends Level {
         paintLine(25, 31, 30, 28, Terrain.EMPTY);
 
         // Timber footbridge across the stream on the eastern route.
-        map[cellAt(26, 17)] = Terrain.EXIT;
-        map[cellAt(27, 17)] = Terrain.EXIT;
+        map[cellAt(26, 17)] = Terrain.EMPTY_DECO;
+        map[cellAt(27, 17)] = Terrain.EMPTY_DECO;
 
         // Rocky high ground and old stonework are walkable placeholders until
         // the cliff, cave, and ruin prop layers are wired into the map renderer.
@@ -78,7 +78,7 @@ public class TerraLevel extends Level {
                 int dx = x - START_X;
                 int dy = y - START_Y;
                 if (dx * dx + dy * dy <= INITIAL_REVEAL_RADIUS * INITIAL_REVEAL_RADIUS) {
-                    mapped[pointToCell(x, y)] = true;
+                    mapped[cellAt(x, y)] = true;
                 }
             }
         }
@@ -96,7 +96,7 @@ public class TerraLevel extends Level {
             float t = steps == 0 ? 0 : i / (float) steps;
             int x = Math.round(x0 + (x1 - x0) * t);
             int y = Math.round(y0 + (y1 - y0) * t);
-            if (insideMap(pointToCell(x, y))) map[pointToCell(x, y)] = terrain;
+            if (insideMap(cellAt(x, y))) map[cellAt(x, y)] = terrain;
         }
     }
 
@@ -106,7 +106,7 @@ public class TerraLevel extends Level {
                 int dx = x - centerX;
                 int dy = y - centerY;
                 if (dx * dx + dy * dy <= radius * radius) {
-                    int cell = pointToCell(x, y);
+                    int cell = cellAt(x, y);
                     if (insideMap(cell)) map[cell] = terrain;
                 }
             }
@@ -118,7 +118,7 @@ public class TerraLevel extends Level {
             for (int x = centerX - radiusX; x <= centerX + radiusX; x++) {
                 float dx = (x - centerX) / (float) radiusX;
                 float dy = (y - centerY) / (float) radiusY;
-                int cell = pointToCell(x, y);
+                int cell = cellAt(x, y);
                 if (dx * dx + dy * dy <= 1f && insideMap(cell)) map[cell] = Terrain.WATER;
             }
         }
