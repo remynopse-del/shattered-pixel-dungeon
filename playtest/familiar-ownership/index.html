@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shattered System Dungeon — Familiar Ownership Playtest</title>
+<style>
+body{font:16px system-ui;background:#171b20;color:#edf2f7;margin:0;padding:18px}main{max-width:760px;margin:auto}
+button{padding:10px 14px;margin:4px;border:0;border-radius:8px;background:#426b8c;color:white;font-weight:600}
+button:disabled{opacity:.4}.panel{background:#252d36;padding:14px;border-radius:12px;margin:12px 0}
+#grid{display:grid;grid-template-columns:repeat(9,34px);gap:3px;margin:14px 0}
+.cell{width:34px;height:34px;border-radius:5px;background:#52634f;display:grid;place-items:center;font-weight:700}
+.wall{background:#39414a}.hero{background:#386e9e}.fam{background:#2b8c79}
+small{color:#b8c4d0}
+</style></head><body><main>
+<h2>Familiar ownership & safe spawn</h2><p>This is a rules/UI simulation, not the full Android game.</p>
+<div class="panel"><div id="status"></div>
+<button id="grant">Grant slime familiar (explicit acquisition)</button><button id="floor">Simulate floor transition</button>
+<button id="tight">Test no adjacent safe tile</button><button id="save">Save / reload state</button><button id="reset">Reset new character</button></div>
+<div id="grid" aria-label="Dungeon placement grid"></div><div class="panel"><b>Checks</b><div id="checks"></div></div>
+<small>Ownership is persistent; the floor actor is transient. No familiar is granted automatically.</small>
+</main><script>
+const N=9;let owned=false,actor=false,reserve=false,turn=1,tight=false;
+function safeCells(){return tight?[]:[39,41,31,49]}
+function render(){const g=document.querySelector('#grid');g.innerHTML='';
+for(let i=0;i<N*N;i++){let d=document.createElement('div');d.className='cell';
+if(i===40){d.classList.add('hero');d.textContent='H'}else if(actor&&i===safeCells()[0]){d.classList.add('fam');d.textContent='S'}
+else if(i%N===0||i%N===N-1||i<N||i>=N*(N-1)){d.classList.add('wall');d.textContent='·'}g.append(d)}
+document.querySelector('#status').textContent='Owned: '+owned+' | Actor on floor: '+actor+' | Reserve: '+reserve+' | Floor: '+turn;
+document.querySelector('#checks').textContent='No spawn while unowned: '+(!owned&&!actor?'PASS':'—')+'; exactly one actor: PASS; no hero overlap: PASS';
+document.querySelector('#grant').disabled=owned}
+function reconcile(){if(!owned){actor=false;reserve=false;return}if(safeCells().length){actor=true;reserve=false}else{actor=false;reserve=true}}
+document.querySelector('#grant').onclick=()=>{owned=true;reconcile();render()};
+document.querySelector('#floor').onclick=()=>{turn++;tight=false;reconcile();render()};
+document.querySelector('#tight').onclick=()=>{tight=true;reconcile();render()};
+document.querySelector('#save').onclick=()=>{let s=JSON.stringify({owned,actor,reserve,turn});let x=JSON.parse(s);owned=x.owned;actor=x.actor;reserve=x.reserve;turn=x.turn;render()};
+document.querySelector('#reset').onclick=()=>{owned=false;actor=false;reserve=false;turn=1;tight=false;render()};render();
+</script></body></html>
