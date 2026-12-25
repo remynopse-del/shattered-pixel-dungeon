@@ -53,7 +53,10 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Test local asset importer
+      - name: Install optional sprite-sheet test dependency
+        run: python3 -m pip install Pillow==12.3.0
+
+      - name: Test local asset importer and sprite-sheet builder
         run: python3 -m unittest discover -s tools/tests -v
 
       - name: Set up Java
