@@ -1,6 +1,6 @@
 # Character Creation — Android Engine Integration Plan
 
-Status: implementation contract and integration plan. This document does not claim that the Android game is already wired to the PROJECT SYSTEM Python service.
+Status: first Java integration slice implemented on a draft branch; Android build and device validation are pending. The Java adapter mirrors the versioned PROJECT SYSTEM rules and does not call the Python service at runtime.
 
 ## Scope of this milestone
 
@@ -76,18 +76,36 @@ Only show confirmation after the save transaction succeeds. Suggested concise me
 
 If the transaction fails, show a clear error and do not claim the character was created.
 
-## Implementation sequence
+## Implementation status
 
-1. Audit the exact new-game, hero selection, save, and Bundle code paths in the current app-identity branch.
-2. Identify the smallest safe insertion point before dungeon entry.
-3. Add immutable nature/background catalogue data and validation in Java.
-4. Add the mobile-friendly selection and stat-preview windows using existing UI conventions.
-5. Add a deterministic essence-roll adapter with fixed cross-language test vectors from PROJECT SYSTEM.
-6. Persist the creation record through the existing Hero/Dungeon save lifecycle.
-7. Add save/load, idempotency, invalid-input, and no-turn-cost tests.
-8. Run core tests and Android debug assembly.
-9. Install the APK and manually verify a new character, save/continue, and app restart on Android.
-10. Keep the PR draft and unmerged until review and device testing.
+Implemented in the current draft branch:
+
+- Nature selection (12 candidate choices, paginated for phone-sized windows).
+- Background selection (six packages) and live attribute preview.
+- Confirm/cancel flow before the new game starts.
+- Java deterministic SHA-256 counter roll adapter matching the PROJECT SYSTEM rarity-first/essence-second algorithm and its versioned 142-entry roll-eligible catalogue.
+- One starting essence in slot 1; slots 2–4 remain empty.
+- Nature, background, attributes, seed, essence, rarity weights, and catalogue/rule versions stored in the existing Hero Bundle save.
+- Core JUnit tests for all background budgets, exact stat packages, deterministic repeat rolls, first-slot-only assignment, and invalid choices.
+- Android workflow now triggers for this branch and its PR target.
+
+Not yet validated or implemented:
+
+- CI build/test result is pending; do not treat the feature as build-verified until the workflow completes successfully.
+- No Android device playtest of the new character-creation screens yet.
+- The four new attributes are stored and previewed as character-sheet data only. They do not alter existing Shattered Pixel Dungeon combat formulas yet.
+- No Scofox post-creation text bubble is wired yet; the confirmation is currently the character-selection UI.
+- Cross-language golden-vector comparison against Python is still required.
+- Save/load roundtrip and app-restart behaviour need device-level verification.
+
+## Remaining implementation sequence
+
+1. Verify the CI result for core tests and Android debug assembly.
+2. Add fixed Python/Java golden vectors for deterministic essence rolls.
+3. Add a character-sheet view for the stored nature, background, attributes, and essence.
+4. Add restrained Scofox text-only confirmation after the creation data is committed.
+5. Verify save/continue and app restart on Android without rerolling the essence.
+6. Keep the PR draft and unmerged until review and device testing.
 
 ## Acceptance tests
 
