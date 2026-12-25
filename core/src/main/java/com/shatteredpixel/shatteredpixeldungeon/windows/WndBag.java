@@ -203,7 +203,7 @@ public class WndBag extends WndTabbed {
 			add(gold);
 
 			BitmapText amt = new BitmapText(Integer.toString(Dungeon.gold), PixelScene.pixelFont);
-			amt.hardlight(TITLE_COLOR);
+			amt.hardlight(Window.SHPX_COLOR);
 			amt.measure();
 			amt.x = width - gold.width() - amt.width() - 2f;
 			amt.y = 0;
