@@ -380,3 +380,13 @@ Limitations still open:
 - Cinematic strings are currently English literals; localisation is pending.
 - CI run and Android APK validation are pending; do not claim a successful build or device test until verified.
 - The full LitRPG UI redesign remains a staged migration. Only the cinematic System panel has the new presentation at this point.
+
+
+### Illustrated cinematic and shared chrome pass
+
+- Generated an original four-frame illustrated atlas for the opening sequence and integrated it as `core/src/main/assets/sprites/system_awakening.png` (80×120 atlas, four 40×60 source frames).
+- Frames are mapped to: Earth initialization; portals opening; entrants crossing/transforming; Dungeon Labyrinth reveal. The in-engine scene scales each frame to the active viewport and changes frame by beat while keeping System text, skip and continue controls overlaid.
+- Added `Assets.Sprites.SYSTEM_AWAKENING` for the atlas.
+- Applied a shared cyan/slate/gold tint to the existing Chrome nine-patch styles used by windows, toasts, tabs, tags, scroll panels and grey buttons. Red warning buttons remain red. This is the first broad visual migration step; individual HUD icons, layouts, inventory grids, typography and detailed screen hierarchy still need dedicated redesign passes.
+- The artwork is original generated game art, processed to a small indexed-colour pixel-style atlas for mobile memory/performance. It is not an HWFWM or Scofox canon asset.
+- Android CI for the shared Chrome commit `5e5acd3` passed. CI for the later illustrated-scene integration is running/pending; APK availability and device testing are not yet confirmed.
