@@ -981,7 +981,7 @@ public class Badges {
 				break;
 		}
 		
-		unlock(badge);
+		if (badge != null) unlock(badge);
 	}
 
 	public static void validateRatmogrify(){
