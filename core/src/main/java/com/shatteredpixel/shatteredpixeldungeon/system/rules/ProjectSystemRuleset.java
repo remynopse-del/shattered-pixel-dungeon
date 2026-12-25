@@ -3,7 +3,6 @@ package com.shatteredpixel.shatteredpixeldungeon.system.rules;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Set;
 
 /**
  * Versioned progression rules ported from PROJECT SYSTEM's offline Python
@@ -121,7 +120,7 @@ public final class ProjectSystemRuleset {
      */
     public SkillUnlock unlockSkill(String skillId, int requiredLevel, long costXp,
                                    long lifetimeXp, long unspentXp,
-                                   Set<String> alreadyUnlocked) {
+                                   List<String> alreadyUnlocked) {
         String normalizedId = skillId == null ? "" : skillId.trim();
         if (normalizedId.isEmpty() || requiredLevel < 1 || costXp < 0L) {
             throw new IllegalArgumentException("Skill ID, required level, or XP cost is invalid");
