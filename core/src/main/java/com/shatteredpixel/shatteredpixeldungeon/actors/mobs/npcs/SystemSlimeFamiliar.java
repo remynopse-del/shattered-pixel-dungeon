@@ -118,6 +118,22 @@ public class SystemSlimeFamiliar extends DirectableAlly {
     }
 
     @Override
+    public void directTocell(int cell) {
+        Char target = Actor.findChar(cell);
+        if (target == null) {
+            setGuardPosition(cell);
+        } else if (target == com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero) {
+            setCommand(Command.FOLLOW);
+        }
+        // Enemy targeting is intentionally unavailable in this prototype.
+    }
+
+    @Override
+    public void targetChar(Char target) {
+        // Autonomous and commanded attacks remain disabled pending turn-gate tests.
+    }
+
+    @Override
     public void storeInBundle(Bundle bundle) {
         super.storeInBundle(bundle);
         bundle.put(COMMAND, command.name());
