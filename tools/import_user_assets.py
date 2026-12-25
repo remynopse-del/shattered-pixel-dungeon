@@ -9,7 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import re
+import shutil
 import zipfile
 from pathlib import Path, PurePosixPath
 
@@ -40,20 +40,15 @@ def safe_member(name: str) -> PurePosixPath | None:
     return path
 
 
-def digest(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
 def import_pack(zip_path: Path, key: str, output_root: Path) -> list[dict]:
     spec = PACKS[key]
     if not zip_path.is_file():
         raise FileNotFoundError(f"Asset archive not found: {zip_path}")
     imported = []
     destination = output_root / spec["folder"]
+    # Re-imports replace only this generated pack folder, preventing stale files.
+    if destination.exists():
+        shutil.rmtree(destination)
     with zipfile.ZipFile(zip_path) as archive:
         for info in archive.infolist():
             if info.is_dir() or not info.filename.startswith(spec["prefix"]):
@@ -72,7 +67,7 @@ def import_pack(zip_path: Path, key: str, output_root: Path) -> list[dict]:
                 "pack": key,
                 "source_archive": zip_path.name,
                 "source_member": info.filename,
-                "installed_path": target.as_posix(),
+                "installed_path": (Path("core/src/main/assets/optional_user_assets") / spec["folder"] / relative).as_posix(),
                 "size_bytes": len(data),
                 "sha256": hashlib.sha256(data).hexdigest(),
                 "creator_source": spec["source"],
