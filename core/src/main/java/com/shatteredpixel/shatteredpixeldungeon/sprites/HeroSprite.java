@@ -89,11 +89,15 @@ public class HeroSprite extends CharSprite {
 				idle = new Animation(5, true);
 				idle.frames(film, frames);
 
+				TextureFilm movementFilm = new TextureFilm(Assets.Sprites.SYSTEM_NATURE_MOVE, 20, 32);
+				int[] movementFrames = new int[9];
+				for (int i = 0; i < movementFrames.length; i++) movementFrames[i] = i * 4 + animationIndex;
+
 				run = new Animation(RUN_FRAMERATE, true);
-				run.frames(film, frames);
+				run.frames(movementFilm, movementFrames);
 
 				attack = new Animation(15, false);
-				attack.frames(film, frames[4], frames[5], frames[6], frames[7], frames[8]);
+				attack.frames(movementFilm, movementFrames[4], movementFrames[5], movementFrames[6], movementFrames[7], movementFrames[8]);
 				zap = attack.clone();
 
 				die = new Animation(20, false);
