@@ -24,10 +24,8 @@ import com.watabou.utils.RectF;
 /**
  * A skippable, first-run System transmission shown before nature selection.
  *
- * The first pass deliberately uses procedural System panels and animated scan
- * lines so the flow can be tested without introducing unlicensed art assets.
- * Cinematic illustration assets can replace the abstract background layers
- * without changing the progression or save-flow contract.
+ * The sequence uses original pixel-style scene artwork beneath a restrained
+ * System transmission layer. It remains skippable and never changes game rules.
  */
 public class SystemAwakeningScene extends PixelScene {
 
@@ -45,9 +43,9 @@ public class SystemAwakeningScene extends PixelScene {
             "Planetary scan complete. Human civilization detected.",
             "System registration has begun. Earth's local reality is being indexed.",
             "Gates are opening across the planet. All eligible inhabitants: attend.",
-            "Cross the gate to be registered as Players. Refusal will not halt integration.",
-            "Racial configuration assigned. Some entrants retain their human form. Others awaken in a different race.",
-            "Your first Essence will be assigned upon registration. Individual configuration begins now.",
+            "Enter the gate to register as a Player. The world beyond is changing; the System will record each entrant.",
+            "Registration complete. Some entrants retain their human form. Others emerge with a different racial form.",
+            "Your first Essence draw will follow character configuration. Your nature and path will shape the beginning of your journey.",
             "Defeat the Dungeon Labyrinth. Failure will result in Earth's integration and destruction. Preserve Earth."
     };
 
@@ -62,6 +60,7 @@ public class SystemAwakeningScene extends PixelScene {
     private Image cinematicArt;
     private ColorBlock panel;
     private ColorBlock panelAccent;
+    private ColorBlock[] progressSegments;
     private RenderedTextBlock systemLabel;
     private RenderedTextBlock headline;
     private RenderedTextBlock message;
@@ -129,6 +128,16 @@ public class SystemAwakeningScene extends PixelScene {
         panelAccent.x = panelX;
         panelAccent.y = panelY;
         add(panelAccent);
+
+        progressSegments = new ColorBlock[HEADERS.length];
+        float segmentGap = 2f;
+        float segmentWidth = (panelW - 20f - segmentGap * (HEADERS.length - 1)) / HEADERS.length;
+        for (int i = 0; i < progressSegments.length; i++) {
+            progressSegments[i] = new ColorBlock(segmentWidth, 2, 0x665B7A86);
+            progressSegments[i].x = panelX + 10 + i * (segmentWidth + segmentGap);
+            progressSegments[i].y = panelY + panelH - 7;
+            add(progressSegments[i]);
+        }
 
         systemLabel = PixelScene.renderTextBlock(7);
         systemLabel.text("SCOFOX SYSTEM TRANSMISSION");
@@ -217,6 +226,9 @@ public class SystemAwakeningScene extends PixelScene {
         align(message);
 
         continueButton.text(beat == HEADERS.length - 1 ? "ENTER" : "CONTINUE");
+        for (int i = 0; i < progressSegments.length; i++) {
+            progressSegments[i].color( i <= beat ? 0xFF54D1D9 : 0x665B7A86 );
+        }
     }
 
     private void nextBeat() {
