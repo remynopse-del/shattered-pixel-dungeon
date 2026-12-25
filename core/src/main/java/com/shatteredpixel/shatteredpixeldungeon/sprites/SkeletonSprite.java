@@ -21,15 +21,23 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.sprites;
 
+import com.badlogic.gdx.Gdx;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.watabou.noosa.TextureFilm;
 
 public class SkeletonSprite extends MobSprite {
+
+	private final boolean optionalIdle;
 	
 	public SkeletonSprite() {
 		super();
+
+		// Optional local art is only used when the imported atlas exists. Standard
+		// builds and installations without private user assets keep the shipped sprite.
+		optionalIdle = texOffset() == 0
+				&& Gdx.files.internal(Assets.Sprites.OPTIONAL_SKELETON_IDLE).exists();
 		
 		texture( Assets.Sprites.SKELETON );
 		
@@ -49,7 +57,26 @@ public class SkeletonSprite extends MobSprite {
 		die = new Animation( 12, false );
 		die.frames( frames, 10+c, 11+c, 12+c, 13+c );
 		
+		if (optionalIdle) {
+			TextureFilm optionalFrames = new TextureFilm(Assets.Sprites.OPTIONAL_SKELETON_IDLE, 16, 16);
+			idle = new Animation(4, true).frames(optionalFrames, 0, 1, 2, 3);
+		}
+
 		play( idle );
+	}
+
+	@Override
+	public void play(Animation anim) {
+		// CharSprite deliberately prevents interruptions to the death animation.
+		// Preserve that behaviour before changing the texture backing the frame.
+		if (curAnim != null && curAnim == die && anim != die) {
+			super.play(anim);
+			return;
+		}
+		texture(optionalIdle && anim == idle
+				? Assets.Sprites.OPTIONAL_SKELETON_IDLE
+				: Assets.Sprites.SKELETON);
+		super.play(anim);
 	}
 
 	protected int texOffset() {
