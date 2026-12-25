@@ -52,6 +52,35 @@ public class SystemCharacterCreationTest {
         assertEquals("", hero.systemEssenceSlot4);
     }
 
+    @Test
+    public void knownNaturesResolveToNatureSpriteFamilies() {
+        assertEquals(0, SystemCharacterCreation.natureSpriteRow("human"));
+        assertEquals(1, SystemCharacterCreation.natureSpriteRow("elf"));
+        assertEquals(3, SystemCharacterCreation.natureSpriteRow("draconian"));
+        assertEquals(6, SystemCharacterCreation.natureSpriteRow("leonid"));
+        assertEquals(7, SystemCharacterCreation.natureSpriteRow("celestine"));
+        assertEquals(-1, SystemCharacterCreation.natureSpriteRow("not_a_nature"));
+    }
+
+    @Test
+    public void animatedNatureFamiliesUseTheFourUploadedGifCharacters() {
+        assertEquals(0, SystemCharacterCreation.natureAnimationIndex("human"));
+        assertEquals(1, SystemCharacterCreation.natureAnimationIndex("elf"));
+        assertEquals(2, SystemCharacterCreation.natureAnimationIndex("leonid"));
+        assertEquals(3, SystemCharacterCreation.natureAnimationIndex("draconian"));
+        assertEquals(-1, SystemCharacterCreation.natureAnimationIndex("celestine"));
+    }
+
+    @Test
+    public void classMenuPreviewsUseNatureArt() {
+        assertEquals(0, SystemCharacterCreation.classPreviewSpriteRow(HeroClass.WARRIOR));
+        assertEquals(4, SystemCharacterCreation.classPreviewSpriteRow(HeroClass.MAGE));
+        assertEquals(1, SystemCharacterCreation.classPreviewSpriteRow(HeroClass.ROGUE));
+        assertEquals(6, SystemCharacterCreation.classPreviewSpriteRow(HeroClass.HUNTRESS));
+        assertEquals(3, SystemCharacterCreation.classPreviewSpriteRow(HeroClass.DUELIST));
+        assertEquals(7, SystemCharacterCreation.classPreviewSpriteRow(HeroClass.CLERIC));
+    }
+
     @Test(expected = IllegalArgumentException.class)
     public void unknownNatureIsRejected() {
         SystemCharacterCreation.create("unknown", "guard", 1L);

@@ -26,6 +26,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.HeroDisguise;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.SystemCharacterCreation;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.watabou.gltextures.SmartTexture;
 import com.watabou.gltextures.TextureCache;
@@ -48,11 +49,18 @@ public class HeroSprite extends CharSprite {
 	
 	private Animation fly;
 	private Animation read;
+	private boolean useNatureSprites = false;
 
 	public HeroSprite() {
 		super();
 		
-		texture( Dungeon.hero.heroClass.spritesheet() );
+		useNatureSprites = SystemCharacterCreation.natureSpriteRow(Dungeon.hero.systemNatureId) >= 0;
+		if (useNatureSprites) {
+			texture(SystemCharacterCreation.natureAnimationIndex(Dungeon.hero.systemNatureId) >= 0
+					? Assets.Sprites.SYSTEM_NATURE_IDLE : Assets.Sprites.SYSTEM_NATURES);
+		} else {
+			texture(Dungeon.hero.heroClass.spritesheet());
+		}
 		updateArmor();
 		
 		link( Dungeon.hero );
@@ -64,43 +72,96 @@ public class HeroSprite extends CharSprite {
 	}
 
 	public void disguise(HeroClass cls){
+		useNatureSprites = false;
 		texture( cls.spritesheet() );
 		updateArmor();
 	}
 	
 	public void updateArmor() {
 
-		TextureFilm film = new TextureFilm( tiers(), Dungeon.hero.tier(), FRAME_WIDTH, FRAME_HEIGHT );
-		
-		idle = new Animation( 1, true );
-		idle.frames( film, 0, 0, 0, 1, 0, 0, 1, 1 );
-		
-		run = new Animation( RUN_FRAMERATE, true );
-		run.frames( film, 2, 3, 4, 5, 6, 7 );
-		
-		die = new Animation( 20, false );
-		die.frames( film, 8, 9, 10, 11, 12, 11 );
-		
-		attack = new Animation( 15, false );
-		attack.frames( film, 13, 14, 15, 0 );
-		
-		zap = attack.clone();
-		
-		operate = new Animation( 8, false );
-		operate.frames( film, 16, 17, 16, 17 );
-		
-		fly = new Animation( 1, true );
-		fly.frames( film, 18 );
+		if (useNatureSprites) {
+			int animationIndex = SystemCharacterCreation.natureAnimationIndex(Dungeon.hero.systemNatureId);
+			if (animationIndex >= 0) {
+				TextureFilm film = new TextureFilm(Assets.Sprites.SYSTEM_NATURE_IDLE, 20, 32);
+				int[] frames = new int[9];
+				for (int i = 0; i < frames.length; i++) frames[i] = i * 4 + animationIndex;
 
-		read = new Animation( 20, false );
-		read.frames( film, 19, 20, 20, 20, 20, 20, 20, 20, 20, 19 );
-		
+				idle = new Animation(5, true);
+				idle.frames(film, frames);
+
+				TextureFilm movementFilm = new TextureFilm(Assets.Sprites.SYSTEM_NATURE_MOVE, 20, 32);
+				int[] movementFrames = new int[9];
+				for (int i = 0; i < movementFrames.length; i++) movementFrames[i] = i * 4 + animationIndex;
+
+				run = new Animation(RUN_FRAMERATE, true);
+				run.frames(movementFilm, movementFrames);
+
+				attack = new Animation(15, false);
+				attack.frames(movementFilm, movementFrames[4], movementFrames[5], movementFrames[6], movementFrames[7], movementFrames[8]);
+				zap = attack.clone();
+
+				die = new Animation(20, false);
+				die.frames(film, frames[8], frames[8], frames[8]);
+
+				operate = new Animation(8, false);
+				operate.frames(film, frames[0], frames[1], frames[0]);
+				fly = new Animation(1, true);
+				fly.frames(film, frames[8]);
+
+				read = new Animation(8, false);
+				read.frames(film, frames[0], frames[1], frames[2], frames[1]);
+			} else {
+				int row = SystemCharacterCreation.natureSpriteRow(Dungeon.hero.systemNatureId);
+				TextureFilm film = new TextureFilm(Assets.Sprites.SYSTEM_NATURES, 16, 22);
+				idle = new Animation(1, true);
+				idle.frames(film, row);
+				run = new Animation(RUN_FRAMERATE, true);
+				run.frames(film, row);
+				attack = new Animation(15, false);
+				attack.frames(film, row, row, row);
+				zap = attack.clone();
+				die = new Animation(20, false);
+				die.frames(film, row, row, row);
+				operate = new Animation(8, false);
+				operate.frames(film, row, row);
+				fly = new Animation(1, true);
+				fly.frames(film, row);
+				read = new Animation(8, false);
+				read.frames(film, row, row);
+			}
+		} else {
+			TextureFilm film = new TextureFilm( tiers(), Dungeon.hero.tier(), FRAME_WIDTH, FRAME_HEIGHT );
+
+			idle = new Animation( 1, true );
+			idle.frames( film, 0, 0, 0, 1, 0, 0, 1, 1 );
+
+			run = new Animation( RUN_FRAMERATE, true );
+			run.frames( film, 2, 3, 4, 5, 6, 7 );
+
+			die = new Animation( 20, false );
+			die.frames( film, 8, 9, 10, 11, 12, 11 );
+
+			attack = new Animation( 15, false );
+			attack.frames( film, 13, 14, 15, 0 );
+
+			zap = attack.clone();
+
+			operate = new Animation( 8, false );
+			operate.frames( film, 16, 17, 16, 17 );
+
+			fly = new Animation( 1, true );
+			fly.frames( film, 18 );
+
+			read = new Animation( 20, false );
+			read.frames( film, 19, 20, 20, 20, 20, 20, 20, 20, 20, 19 );
+		}
+
 		if (Dungeon.hero.isAlive())
 			idle();
 		else
 			die();
 	}
-	
+
 	@Override
 	public void place( int p ) {
 		super.place( p );
@@ -178,6 +239,14 @@ public class HeroSprite extends CharSprite {
 		if (hero.buff(HeroDisguise.class) != null){
 			return avatar(hero.buff(HeroDisguise.class).getDisguise(), hero.tier());
 		} else {
+			int animationIndex = SystemCharacterCreation.natureAnimationIndex(hero.systemNatureId);
+			if (animationIndex >= 0) {
+				return new Image(Assets.Sprites.SYSTEM_NATURE_IDLE, animationIndex * 20, 0, 20, 32);
+			}
+			int row = SystemCharacterCreation.natureSpriteRow(hero.systemNatureId);
+			if (row >= 0) {
+				return new Image(Assets.Sprites.SYSTEM_NATURES, row * 16, 0, 16, 22);
+			}
 			return avatar(hero.heroClass, hero.tier());
 		}
 	}
