@@ -8,8 +8,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Player-selected Scofox character data and portable deterministic starting essence roll.
- * Nature candidates and essence names/rarities are secondary-source references, not publisher canon.
+ * Player-selected System character profile and portable deterministic starting essence roll.
+ * Nature candidates and essence names/rarities are community-index references, not publisher canon.
+ * The 44-point starting budget and background bonuses are provisional game-design data pending
+ * a verified Scofox source locator; they are not established HWFWM or LAW rules.
  * The four attributes are profile data only; they do not yet alter SPD combat calculations.
  */
 public final class SystemCharacterCreation {
@@ -18,6 +20,7 @@ public final class SystemCharacterCreation {
     public static final int BACKGROUND_RULES_VERSION = 1;
     public static final int ESSENCE_CATALOGUE_VERSION = 1;
     public static final int ESSENCE_RULE_VERSION = 1;
+    // Provisional game-design budget; not a verified book-canon or LAW/Scofox threshold.
     public static final int STARTING_ATTRIBUTE_TOTAL = 44;
 
     private static final String[] NATURE_IDS = {
@@ -34,7 +37,7 @@ public final class SystemCharacterCreation {
     private static final String[] BACKGROUND_NAMES = {
         "Guard", "Scout", "Scholar", "Survivor", "Artisan", "Field Medic"
     };
-    // Columns: Power, Speed, Spirit, Recovery. Each background adds four points.
+    // Provisional game-design distributions. Each background adds four points; source provenance is pending.
     private static final int[][] BACKGROUND_BONUSES = {
         {3, 0, 0, 1}, {0, 3, 1, 0}, {0, 1, 3, 0},
         {0, 1, 0, 3}, {2, 0, 2, 0}, {0, 0, 1, 3}

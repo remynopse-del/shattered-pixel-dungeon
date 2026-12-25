@@ -196,6 +196,7 @@ public class GamesInProgress {
 		public int shld;
 		public HeroClass heroClass;
 		public HeroSubClass subClass;
+		public String natureId = "";
 		public int armorTier;
 		
 		public int goldCollected;

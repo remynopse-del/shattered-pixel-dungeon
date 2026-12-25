@@ -255,14 +255,15 @@ public class HeroSelectScene extends PixelScene {
 			title.setPos(insets.left + (leftArea - title.width())/2f, (h-uiHeight)/2f);
 			align(title);
 
-			int btnWidth = HeroBtn.MIN_WIDTH + 15;
 			int btnHeight = HeroBtn.HEIGHT;
 			if (uiHeight >= 180){
 				btnHeight += 6;
 			}
 
 			int cols = (int)Math.ceil(heroBtns.size()/2f);
-			float curX = insets.left + (leftArea - btnWidth * cols + (cols-1))/2f;
+			int btnWidth = Math.max(14, Math.min(HeroBtn.MIN_WIDTH + 15, (int)((leftArea - (cols - 1))/cols)));
+			float gridWidth = btnWidth * cols + (cols - 1);
+			float curX = insets.left + (leftArea - gridWidth)/2f;
 			float curY = title.bottom() + uiSpacing;
 
 			int count = 0;
@@ -930,14 +931,10 @@ public class HeroSelectScene extends PixelScene {
 						}
 
 						if (chkHero.checked()){
-							HeroClass randomCls;
-							do {
-								randomCls = Random.oneOf(HeroClass.values());
-							} while (!randomCls.isUnlocked());
-							setSelectedHero(randomCls);
+							setSelectedNature(Random.oneOf(SystemCharacterCreation.natureIds()));
 							GamesInProgress.randomizedClass = true;
 						} else {
-							setSelectedHero(GamesInProgress.selectedClass);
+							GamesInProgress.randomizedClass = false;
 						}
 					}
 				};
