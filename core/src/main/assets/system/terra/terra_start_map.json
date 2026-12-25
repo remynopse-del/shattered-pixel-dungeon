@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "name": "Terra — First Refuge",
+  "status": "prototype-data-not-yet-connected-to-runtime",
+  "tile_size": 16,
+  "map_size_cells": [48, 36],
+  "start": [12, 17],
+  "initial_reveal_radius": 7,
+  "settlement_stage": "camp",
+  "starting_buildings": [],
+  "starting_features": ["portal_clearing", "campfire", "temporary_shelter"],
+  "geography": {
+    "north": "forest_and_stream",
+    "northeast": "rocky_highlands_and_cave",
+    "east": "abandoned_coast_and_shipwreck",
+    "southeast": "freshwater_lake_and_marsh",
+    "south": "grassland_and_standing_stones",
+    "southwest": "overgrown_road_and_old_ruins",
+    "west": "cliffs_and_lookout"
+  },
+  "progression": {
+    "unlock_by": ["deposited_resources", "rescued_npcs", "discovered_recipes", "completed_quests"],
+    "stages": ["camp", "safe_camp", "work_yard", "settlement", "established_refuge"]
+  },
+  "pois": [
+    {"id":"starter_camp","cell":[12,17],"state":"discovered"},
+    {"id":"north_forest","cell":[18,7],"state":"hidden"},
+    {"id":"highland_cave","cell":[37,7],"state":"hidden"},
+    {"id":"coastal_ruins","cell":[39,17],"state":"hidden"},
+    {"id":"south_lake","cell":[34,26],"state":"hidden"},
+    {"id":"standing_stones","cell":[25,31],"state":"hidden"},
+    {"id":"old_road_ruins","cell":[8,28],"state":"hidden"},
+    {"id":"west_lookout","cell":[4,17],"state":"hidden"}
+  ],
+  "rules": [
+    "Keep the first camp small and leave most of Terra undeveloped.",
+    "Use 16px-compatible art in the first runtime pass.",
+    "Keep watercourses connected to lakes or the sea and provide bridges at crossings.",
+    "Do not reveal undiscovered POIs.",
+    "Persist map discoveries and settlement upgrades across save/load."
+  ]
+}

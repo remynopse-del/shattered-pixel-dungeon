@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "status": "prototype-data-not-yet-connected-to-runtime",
+  "classification": "Original game implementation inspired by HWFWM-style progression-fantasy exploration; not book canon.",
+  "rules": {
+    "seed_deterministic": true,
+    "main_route_required": true,
+    "optional_rooms_reachable": true,
+    "never_block_entrance_or_exit": true,
+    "essence_draws_only_after_boss_milestones": true,
+    "boss_depths": [10,20,30],
+    "poi_limit_per_floor": {"1-4":2,"5-9":3,"10-19":4,"20+":5}
+  },
+  "templates": [
+    {"id":"abandoned_camp","weight":12,"min_depth":1,"size":[5,7],"encounter":"none_or_small_patrol","reward":"supplies_or_lore"},
+    {"id":"resource_cache","weight":14,"min_depth":1,"size":[3,5],"encounter":"optional_guard","reward":"biome_materials_for_terra"},
+    {"id":"monster_den","weight":13,"min_depth":2,"size":[5,7],"encounter":"themed_monster_group","reward":"materials_and_loot"},
+    {"id":"resonance_shrine","weight":7,"min_depth":3,"size":[5,5],"encounter":"hazard_or_guardian","reward":"codex_lore_or_temporary_boon"},
+    {"id":"collapsed_passage","weight":10,"min_depth":3,"size":[3,7],"encounter":"none_or_ambush","reward":"shortcut_or_hidden_cache"},
+    {"id":"sealed_store_room","weight":7,"min_depth":5,"size":[5,5],"encounter":"lock_or_guard","reward":"equipment_or_materials"},
+    {"id":"faction_waystation","weight":5,"min_depth":6,"size":[7,7],"encounter":"rare_social_or_trade","reward":"information_or_quest_hook"},
+    {"id":"elite_lair","weight":4,"min_depth":8,"size":[7,9],"encounter":"elite_and_support","reward":"rare_materials_and_loot"},
+    {"id":"ancient_archive","weight":3,"min_depth":10,"size":[7,7],"encounter":"trap_or_guardian","reward":"codex_entry_or_world_clue"},
+    {"id":"boss_approach","weight":1,"min_depth":10,"size":[7,9],"encounter":"telegraphed_pre_boss_hazard","reward":"none_before_boss"}
+  ],
+  "asset_themes": {
+    "early_dungeon": "existing Shattered Pixel Dungeon tiles and rooms",
+    "cave_conversion": "Basic Caves and Dungeons 32x32 converted to 16px",
+    "deep_dungeon_later": ["RF Catacombs","Dungeon Gathering","DungeonTale","2D Pixel Dungeon","Enemy Animations Set"]
+  }
+}

@@ -276,6 +276,7 @@ public class Assets {
 		public static final String DUELIST  = "sprites/duelist.png";
 		public static final String CLERIC   = "sprites/cleric.png";
 		public static final String SYSTEM_NATURES = "sprites/system_natures.png";
+		public static final String SYSTEM_AWAKENING = "sprites/system_awakening.png";
 		public static final String AVATARS  = "sprites/avatars.png";
 		public static final String PET      = "sprites/pet.png";
 		public static final String AMULET   = "sprites/amulet.png";
@@ -347,6 +348,13 @@ public class Assets {
 		public static final String VAULT_TOKENS_DOOR= "sprites/vault_tokens_door.png";
 		public static final String VAULT_MIRROR     = "sprites/vault_mirror.png";
 		public static final String VAULT_BOSS_ELEMENTAL= "sprites/vault_boss_elemental.png";
+	}
+
+	/** Optional first-pass assets for the Terra refuge and dungeon POI prototypes. */
+	public static class SystemWorld {
+		public static final String TERRA_GROUND = "system/terra/terra_ground_16.png";
+		public static final String TERRA_MAP_DATA = "system/terra/terra_start_map.json";
+		public static final String DUNGEON_POI_DATA = "system/dungeon/dungeon_poi_templates.json";
 	}
 
 	public static class Custom {
