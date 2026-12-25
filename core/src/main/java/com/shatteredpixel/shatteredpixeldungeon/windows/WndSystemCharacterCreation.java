@@ -31,8 +31,8 @@ public final class WndSystemCharacterCreation {
         options[cursor] = "Cancel";
 
         ShatteredPixelDungeon.scene().addToFront(new WndOptions(
-                "Choose your nature",
-                "Choose your character's nature. These candidates come from a community-maintained HWFWM index; no unverified nature abilities are active.",
+                "SYSTEM // NATURE SELECTION",
+                "[IDENTITY CONFIGURATION]\nChoose your character's nature. These candidates come from a community-maintained HWFWM index; no unverified nature abilities are active.",
                 options) {
             @Override
             protected boolean hasIcon(int index) {
@@ -65,8 +65,8 @@ public final class WndSystemCharacterCreation {
         System.arraycopy(names, 0, options, 0, names.length);
         options[names.length] = "Back to natures";
         ShatteredPixelDungeon.scene().addToFront(new WndOptions(
-                "Choose your background",
-                "Your background sets four bonus attribute points. Nature does not change these starting values.",
+                "SYSTEM // BACKGROUND SELECTION",
+                "[ORIGIN PROFILE]\nChoose a background to preview its provisional starting-attribute allocation. Nature does not change these starting values.",
                 options) {
             @Override
             protected void onSelect(int index) {
@@ -78,9 +78,10 @@ public final class WndSystemCharacterCreation {
 
     private static void showConfirmation(final String natureId, final String backgroundId) {
         int[] a = SystemCharacterCreation.previewAttributes(backgroundId);
-        String message = "Nature: " + SystemCharacterCreation.natureName(natureId)
+        String message = "[PLAYER IDENTITY]"
+                + "\nNature: " + SystemCharacterCreation.natureName(natureId)
                 + "\nBackground: " + SystemCharacterCreation.backgroundName(backgroundId)
-                + "\n\nProvisional starting attributes (game-design values)"
+                + "\n\n[ATTRIBUTE ALLOCATION — PROVISIONAL GAME DESIGN]"
                 + "\nPower: " + a[0]
                 + "\nSpeed: " + a[1]
                 + "\nSpirit: " + a[2]
@@ -89,8 +90,8 @@ public final class WndSystemCharacterCreation {
                 + "\n\nAfter confirmation, the System presents a one-time first-Essence draw. The result is permanent for this character."
                 + "\nThe displayed rarity chances are provisional game-design values; the books do not give universal percentages.";
         ShatteredPixelDungeon.scene().addToFront(new WndOptions(
-                "Confirm character", message,
-                "Confirm and begin", "Choose another background", "Choose another nature") {
+                "SYSTEM // CONFIRM REGISTRATION", message,
+                "Confirm registration", "Change background", "Change nature") {
             @Override
             protected void onSelect(int index) {
                 if (index == 0) HeroSelectScene.startWithSystemCharacter(natureId, backgroundId);

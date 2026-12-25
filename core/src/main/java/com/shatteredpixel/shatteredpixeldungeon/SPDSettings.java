@@ -233,6 +233,17 @@ public class SPDSettings extends GameSettings {
 	public static boolean intro() {
 		return getBoolean( KEY_INTRO, true );
 	}
+
+	// First-run Shattered System Dungeon awakening cinematic.
+	public static final String KEY_SYSTEM_INTRO_SEEN = "system_intro_seen";
+
+	public static void systemIntroSeen(boolean value) {
+		put(KEY_SYSTEM_INTRO_SEEN, value);
+	}
+
+	public static boolean systemIntroSeen() {
+		return getBoolean(KEY_SYSTEM_INTRO_SEEN, false);
+	}
 	
 	public static void lastClass( int value ) {
 		put( KEY_LAST_CLASS, value );
