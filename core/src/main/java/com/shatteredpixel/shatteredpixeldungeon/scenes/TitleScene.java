@@ -127,7 +127,7 @@ public class TitleScene extends PixelScene {
 				if (GamesInProgress.checkAll().size() == 0){
 					GamesInProgress.selectedClass = null;
 					GamesInProgress.curSlot = 1;
-					ShatteredPixelDungeon.switchScene(HeroSelectScene.class);
+					SystemAwakeningScene.beginNewGame();
 				} else {
 					ShatteredPixelDungeon.switchNoFade( StartScene.class );
 				}
