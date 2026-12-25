@@ -79,6 +79,7 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.QuickSlotButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Toolbar;
 import com.shatteredpixel.shatteredpixeldungeon.utils.DungeonSeed;
+import com.shatteredpixel.shatteredpixeldungeon.world.terra.TerraProgress;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndResurrect;
 import com.watabou.noosa.Game;
 import com.watabou.utils.BArray;
@@ -186,6 +187,9 @@ public class Dungeon {
 	public static Hero hero;
 	public static Level level;
 
+	/** Persistent refuge progression, independent of the active dungeon floor. */
+	public static TerraProgress terraProgress = new TerraProgress();
+
 	public static QuickSlot quickslot = new QuickSlot();
 	
 	public static int depth;
@@ -264,6 +268,7 @@ public class Dungeon {
 		depth = 1;
 		branch = 0;
 		generatedLevels.clear();
+		terraProgress = new TerraProgress();
 
 		gold = 0;
 		energy = 0;
@@ -622,6 +627,7 @@ public class Dungeon {
 	private static final String CHAPTERS	= "chapters";
 	private static final String QUESTS		= "quests";
 	private static final String BADGES		= "badges";
+	private static final String TERRA_PROGRESS = "terra_progress";
 	
 	public static void saveGame( int save ) {
 		try {
@@ -639,6 +645,7 @@ public class Dungeon {
 			bundle.put( HERO, hero );
 			bundle.put( DEPTH, depth );
 			bundle.put( BRANCH, branch );
+			bundle.put( TERRA_PROGRESS, terraProgress == null ? new TerraProgress() : terraProgress );
 
 			bundle.put( GOLD, gold );
 			bundle.put( ENERGY, energy );
@@ -725,6 +732,9 @@ public class Dungeon {
 	public static void loadGame( int save, boolean fullLoad ) throws IOException {
 		
 		Bundle bundle = FileUtils.bundleFromFile( GamesInProgress.gameFile( save ) );
+		terraProgress = bundle.contains(TERRA_PROGRESS)
+				? (TerraProgress) bundle.get(TERRA_PROGRESS)
+				: new TerraProgress();
 
 		initialVersion = bundle.getInt( INIT_VER );
 		version = bundle.getInt( VERSION );
