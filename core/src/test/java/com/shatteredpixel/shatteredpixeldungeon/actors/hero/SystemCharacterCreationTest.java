@@ -52,6 +52,23 @@ public class SystemCharacterCreationTest {
         assertEquals("", hero.systemEssenceSlot4);
     }
 
+    @Test
+    public void everyNatureHasAValidVisualRow() {
+        for (String nature : SystemCharacterCreation.natureIds()) {
+            int row = SystemCharacterCreation.spriteRow(nature);
+            assertTrue(row >= 0 && row < 8);
+        }
+    }
+
+    @Test
+    public void natureVisualFamiliesUseTheExpectedRows() {
+        assertEquals(0, SystemCharacterCreation.spriteRow("human"));
+        assertEquals(1, SystemCharacterCreation.spriteRow("elf"));
+        assertEquals(3, SystemCharacterCreation.spriteRow("smoulder"));
+        assertEquals(6, SystemCharacterCreation.spriteRow("leonid"));
+        assertEquals(7, SystemCharacterCreation.spriteRow("celestine"));
+    }
+
     @Test(expected = IllegalArgumentException.class)
     public void unknownNatureIsRejected() {
         SystemCharacterCreation.create("unknown", "guard", 1L);

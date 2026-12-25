@@ -581,7 +581,7 @@ public class HeroSelectScene extends PixelScene {
 
 			this.cl = cl;
 
-			icon(new Image(cl.spritesheet(), 0, 90, 12, 15));
+			icon(new Image(Assets.Sprites.SYSTEM_NATURES, 0, cl.ordinal() * 16, 12, 16));
 
 		}
 
