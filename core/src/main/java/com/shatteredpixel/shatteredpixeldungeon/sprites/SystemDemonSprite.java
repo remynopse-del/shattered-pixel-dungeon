@@ -20,10 +20,10 @@ public class SystemDemonSprite extends ImportedMobSprite {
 
     public SystemDemonSprite() {
         super();
-        idle = registerAnimation("sprites/system/demon_a/idle.png", 100, 100, 6, true, 6);
-        run = registerAnimation("sprites/system/demon_a/walk.png", 100, 100, 8, true, 8);
-        attack = registerAnimation("sprites/system/demon_a/attack01.png", 100, 100, 10, false, 7);
-        die = registerAnimation("sprites/system/demon_a/death.png", 100, 100, 8, false, 4);
+        idle = registerAnimation("sprites/system/demon_a/idle.png", 52, 29, 6, true, 6);
+        run = registerAnimation("sprites/system/demon_a/walk.png", 52, 29, 8, true, 8);
+        attack = registerAnimation("sprites/system/demon_a/attack01.png", 52, 29, 10, false, 7);
+        die = registerAnimation("sprites/system/demon_a/death.png", 52, 29, 8, false, 4);
         play(idle);
     }
 }
