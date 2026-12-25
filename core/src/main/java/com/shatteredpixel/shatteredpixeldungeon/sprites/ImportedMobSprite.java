@@ -29,6 +29,14 @@ public abstract class ImportedMobSprite extends MobSprite {
     private final Map<Animation, String> animationTextures = new IdentityHashMap<>();
     private String currentTexturePath;
 
+    protected ImportedMobSprite() {
+        super();
+        // The imported source cells are normalized to compact character bounds.
+        // Keep the renderer's ground shadow proportional to the visible sprite.
+        shadowWidth = 0.5f;
+        shadowHeight = 0.25f;
+    }
+
     protected Animation registerAnimation(String texturePath, int frameWidth, int frameHeight,
                                           int fps, boolean looped, int frameCount) {
         if (texturePath == null || texturePath.isEmpty()) {
