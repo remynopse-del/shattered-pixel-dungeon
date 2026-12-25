@@ -89,7 +89,9 @@ public enum HeroClass {
 	ROGUE( HeroSubClass.ASSASSIN, HeroSubClass.FREERUNNER ),
 	HUNTRESS( HeroSubClass.SNIPER, HeroSubClass.WARDEN ),
 	DUELIST( HeroSubClass.CHAMPION, HeroSubClass.MONK ),
-	CLERIC( HeroSubClass.PRIEST, HeroSubClass.PALADIN );
+	CLERIC( HeroSubClass.PRIEST, HeroSubClass.PALADIN ),
+	// Internal compatibility value; players select a nature instead of a legacy class.
+	NONE;
 
 	private HeroSubClass[] subClasses;
 
@@ -100,7 +102,7 @@ public enum HeroClass {
 	public void initHero( Hero hero ) {
 
 		hero.heroClass = this;
-		Talent.initClassTalents(hero);
+		if (this != NONE) Talent.initClassTalents(hero);
 
 		Item i = new ClothArmor().identify();
 		if (!Challenges.isItemBlocked(i)) hero.belongings.armor = (ClothArmor)i;
@@ -261,15 +263,15 @@ public enum HeroClass {
 	}
 
 	public String title() {
-		return Messages.get(HeroClass.class, name());
+		return this == NONE ? "System Character" : Messages.get(HeroClass.class, name());
 	}
 
 	public String desc(){
-		return Messages.get(HeroClass.class, name()+"_desc");
+		return this == NONE ? "A character without a legacy class. Nature and verified System progression will define development." : Messages.get(HeroClass.class, name()+"_desc");
 	}
 
 	public String shortDesc(){
-		return Messages.get(HeroClass.class, name()+"_desc_short");
+		return this == NONE ? "Nature-based character" : Messages.get(HeroClass.class, name()+"_desc_short");
 	}
 
 	public HeroSubClass[] subClasses() {
@@ -278,6 +280,8 @@ public enum HeroClass {
 
 	public ArmorAbility[] armorAbilities(){
 		switch (this) {
+			case NONE:
+				return new ArmorAbility[0];
 			case WARRIOR: default:
 				return new ArmorAbility[]{new HeroicLeap(), new Shockwave(), new Endure()};
 			case MAGE:
@@ -295,6 +299,8 @@ public enum HeroClass {
 
 	public String spritesheet() {
 		switch (this) {
+			case NONE:
+				return Assets.Sprites.SYSTEM_NATURES;
 			case WARRIOR: default:
 				return Assets.Sprites.WARRIOR;
 			case MAGE:
@@ -312,6 +318,8 @@ public enum HeroClass {
 
 	public String splashArt(){
 		switch (this) {
+			case NONE:
+				return Assets.Splashes.WARRIOR;
 			case WARRIOR: default:
 				return Assets.Splashes.WARRIOR;
 			case MAGE:
@@ -332,6 +340,7 @@ public enum HeroClass {
 		if (DeviceCompat.isDebug()) return true;
 
 		switch (this){
+			case NONE:
 			case WARRIOR: default:
 				return true;
 			case MAGE:
