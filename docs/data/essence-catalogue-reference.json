@@ -1,0 +1,791 @@
+{
+  "schema_version": 1,
+  "title": "He Who Fights with Monsters — known essence reference index",
+  "purpose": "Name-and-rarity reference for an original game adaptation. This is not an authoritative book database and does not reproduce essence ability descriptions.",
+  "source": {
+    "title": "He Who Fights with Monsters Wiki — Essences",
+    "url": "https://he-who-fights-with-monsters.fandom.com/wiki/Essences",
+    "accessed": "2026-12-25",
+    "type": "community-maintained secondary index",
+    "scope_note": "The page says its known-essence entries appear in the books, official sources, or author interviews/public posts. Verify individual entries against licensed books/author sources before treating them as canon."
+  },
+  "rarity_tiers": [
+    {
+      "rarity": "Common",
+      "count": 89,
+      "roll_eligible": true,
+      "essences": [
+        {
+          "id": "adept",
+          "name": "Adept",
+          "rarity": "Common"
+        },
+        {
+          "id": "ape",
+          "name": "Ape",
+          "rarity": "Common"
+        },
+        {
+          "id": "air",
+          "name": "Air",
+          "rarity": "Common"
+        },
+        {
+          "id": "armour",
+          "name": "Armour",
+          "rarity": "Common"
+        },
+        {
+          "id": "axe",
+          "name": "Axe",
+          "rarity": "Common"
+        },
+        {
+          "id": "bat",
+          "name": "Bat",
+          "rarity": "Common"
+        },
+        {
+          "id": "bear",
+          "name": "Bear",
+          "rarity": "Common"
+        },
+        {
+          "id": "bee",
+          "name": "Bee",
+          "rarity": "Common"
+        },
+        {
+          "id": "bird",
+          "name": "Bird",
+          "rarity": "Common"
+        },
+        {
+          "id": "bow",
+          "name": "Bow",
+          "rarity": "Common"
+        },
+        {
+          "id": "cage",
+          "name": "Cage",
+          "rarity": "Common"
+        },
+        {
+          "id": "cat",
+          "name": "Cat",
+          "rarity": "Common"
+        },
+        {
+          "id": "cattle",
+          "name": "Cattle",
+          "rarity": "Common"
+        },
+        {
+          "id": "chain",
+          "name": "Chain",
+          "rarity": "Common"
+        },
+        {
+          "id": "cloth",
+          "name": "Cloth",
+          "rarity": "Common"
+        },
+        {
+          "id": "coral",
+          "name": "Coral",
+          "rarity": "Common"
+        },
+        {
+          "id": "crocodile",
+          "name": "Crocodile",
+          "rarity": "Common"
+        },
+        {
+          "id": "deer",
+          "name": "Deer",
+          "rarity": "Common"
+        },
+        {
+          "id": "dog",
+          "name": "Dog",
+          "rarity": "Common"
+        },
+        {
+          "id": "duck",
+          "name": "Duck",
+          "rarity": "Common"
+        },
+        {
+          "id": "earth",
+          "name": "Earth",
+          "rarity": "Common"
+        },
+        {
+          "id": "eye",
+          "name": "Eye",
+          "rarity": "Common"
+        },
+        {
+          "id": "feast",
+          "name": "Feast",
+          "rarity": "Common"
+        },
+        {
+          "id": "fire",
+          "name": "Fire",
+          "rarity": "Common"
+        },
+        {
+          "id": "fish",
+          "name": "Fish",
+          "rarity": "Common"
+        },
+        {
+          "id": "flea",
+          "name": "Flea",
+          "rarity": "Common"
+        },
+        {
+          "id": "foot",
+          "name": "Foot",
+          "rarity": "Common"
+        },
+        {
+          "id": "fork",
+          "name": "Fork",
+          "rarity": "Common"
+        },
+        {
+          "id": "fox",
+          "name": "Fox",
+          "rarity": "Common"
+        },
+        {
+          "id": "frog",
+          "name": "Frog",
+          "rarity": "Common"
+        },
+        {
+          "id": "fungus",
+          "name": "Fungus",
+          "rarity": "Common"
+        },
+        {
+          "id": "goat",
+          "name": "Goat",
+          "rarity": "Common"
+        },
+        {
+          "id": "grazen",
+          "name": "Grazen",
+          "rarity": "Common"
+        },
+        {
+          "id": "gun",
+          "name": "Gun",
+          "rarity": "Common"
+        },
+        {
+          "id": "hair",
+          "name": "Hair",
+          "rarity": "Common"
+        },
+        {
+          "id": "hammer",
+          "name": "Hammer",
+          "rarity": "Common"
+        },
+        {
+          "id": "hand",
+          "name": "Hand",
+          "rarity": "Common"
+        },
+        {
+          "id": "heidel",
+          "name": "Heidel",
+          "rarity": "Common"
+        },
+        {
+          "id": "hook",
+          "name": "Hook",
+          "rarity": "Common"
+        },
+        {
+          "id": "horse",
+          "name": "Horse",
+          "rarity": "Common"
+        },
+        {
+          "id": "hunt",
+          "name": "Hunt",
+          "rarity": "Common"
+        },
+        {
+          "id": "iron",
+          "name": "Iron",
+          "rarity": "Common"
+        },
+        {
+          "id": "knife",
+          "name": "Knife",
+          "rarity": "Common"
+        },
+        {
+          "id": "lizard",
+          "name": "Lizard",
+          "rarity": "Common"
+        },
+        {
+          "id": "locust",
+          "name": "Locust",
+          "rarity": "Common"
+        },
+        {
+          "id": "magic",
+          "name": "Magic",
+          "rarity": "Common"
+        },
+        {
+          "id": "manatee",
+          "name": "Manatee",
+          "rarity": "Common"
+        },
+        {
+          "id": "might",
+          "name": "Might",
+          "rarity": "Common"
+        },
+        {
+          "id": "monkey",
+          "name": "Monkey",
+          "rarity": "Common"
+        },
+        {
+          "id": "mouse",
+          "name": "Mouse",
+          "rarity": "Common"
+        },
+        {
+          "id": "needle",
+          "name": "Needle",
+          "rarity": "Common"
+        },
+        {
+          "id": "net",
+          "name": "Net",
+          "rarity": "Common"
+        },
+        {
+          "id": "octopus",
+          "name": "Octopus",
+          "rarity": "Common"
+        },
+        {
+          "id": "pangolin",
+          "name": "Pangolin",
+          "rarity": "Common"
+        },
+        {
+          "id": "paper",
+          "name": "Paper",
+          "rarity": "Common"
+        },
+        {
+          "id": "plant",
+          "name": "Plant",
+          "rarity": "Common"
+        },
+        {
+          "id": "rabbit",
+          "name": "Rabbit",
+          "rarity": "Common"
+        },
+        {
+          "id": "rake",
+          "name": "Rake",
+          "rarity": "Common"
+        },
+        {
+          "id": "rat",
+          "name": "Rat",
+          "rarity": "Common"
+        },
+        {
+          "id": "sceptre",
+          "name": "Sceptre",
+          "rarity": "Common"
+        },
+        {
+          "id": "shark",
+          "name": "Shark",
+          "rarity": "Common"
+        },
+        {
+          "id": "shield",
+          "name": "Shield",
+          "rarity": "Common"
+        },
+        {
+          "id": "ship",
+          "name": "Ship",
+          "rarity": "Common"
+        },
+        {
+          "id": "shovel",
+          "name": "Shovel",
+          "rarity": "Common"
+        },
+        {
+          "id": "sickle",
+          "name": "Sickle",
+          "rarity": "Common"
+        },
+        {
+          "id": "skunk",
+          "name": "Skunk",
+          "rarity": "Common"
+        },
+        {
+          "id": "sloth",
+          "name": "Sloth",
+          "rarity": "Common"
+        },
+        {
+          "id": "snake",
+          "name": "Snake",
+          "rarity": "Common"
+        },
+        {
+          "id": "spear",
+          "name": "Spear",
+          "rarity": "Common"
+        },
+        {
+          "id": "spider",
+          "name": "Spider",
+          "rarity": "Common"
+        },
+        {
+          "id": "spike",
+          "name": "Spike",
+          "rarity": "Common"
+        },
+        {
+          "id": "staff",
+          "name": "Staff",
+          "rarity": "Common"
+        },
+        {
+          "id": "swift",
+          "name": "Swift",
+          "rarity": "Common"
+        },
+        {
+          "id": "sword",
+          "name": "Sword",
+          "rarity": "Common"
+        },
+        {
+          "id": "technology",
+          "name": "Technology",
+          "rarity": "Common"
+        },
+        {
+          "id": "thread",
+          "name": "Thread",
+          "rarity": "Common"
+        },
+        {
+          "id": "tooth",
+          "name": "Tooth",
+          "rarity": "Common"
+        },
+        {
+          "id": "trap",
+          "name": "Trap",
+          "rarity": "Common"
+        },
+        {
+          "id": "tree",
+          "name": "Tree",
+          "rarity": "Common"
+        },
+        {
+          "id": "trowel",
+          "name": "Trowel",
+          "rarity": "Common"
+        },
+        {
+          "id": "turtle",
+          "name": "Turtle",
+          "rarity": "Common"
+        },
+        {
+          "id": "vehicle",
+          "name": "Vehicle",
+          "rarity": "Common"
+        },
+        {
+          "id": "wasp",
+          "name": "Wasp",
+          "rarity": "Common"
+        },
+        {
+          "id": "water",
+          "name": "Water",
+          "rarity": "Common"
+        },
+        {
+          "id": "whale",
+          "name": "Whale",
+          "rarity": "Common"
+        },
+        {
+          "id": "wheel",
+          "name": "Wheel",
+          "rarity": "Common"
+        },
+        {
+          "id": "whip",
+          "name": "Whip",
+          "rarity": "Common"
+        },
+        {
+          "id": "wind",
+          "name": "Wind",
+          "rarity": "Common"
+        },
+        {
+          "id": "wolf",
+          "name": "Wolf",
+          "rarity": "Common"
+        }
+      ]
+    },
+    {
+      "rarity": "Uncommon",
+      "count": 24,
+      "roll_eligible": true,
+      "essences": [
+        {
+          "id": "balance",
+          "name": "Balance",
+          "rarity": "Uncommon"
+        },
+        {
+          "id": "blood",
+          "name": "Blood",
+          "rarity": "Uncommon"
+        },
+        {
+          "id": "bone",
+          "name": "Bone",
+          "rarity": "Uncommon"
+        },
+        {
+          "id": "claw",
+          "name": "Claw",
+          "rarity": "Uncommon"
+        },
+        {
+          "id": "cloud",
+          "name": "Cloud",
+          "rarity": "Uncommon"
+        },
+        {
+          "id": "cold",
+          "name": "Cold",
+          "rarity": "Uncommon"
+        },
+        {
+          "id": "dance",
+          "name": "Dance",
+          "rarity": "Uncommon"
+        },
+        {
+          "id": "dark",
+          "name": "Dark",
+          "rarity": "Uncommon"
+        },
+        {
+          "id": "death",
+          "name": "Death",
+          "rarity": "Uncommon"
+        },
+        {
+          "id": "dust",
+          "name": "Dust",
+          "rarity": "Uncommon"
+        },
+        {
+          "id": "flesh",
+          "name": "Flesh",
+          "rarity": "Uncommon"
+        },
+        {
+          "id": "glass",
+          "name": "Glass",
+          "rarity": "Uncommon"
+        },
+        {
+          "id": "growth",
+          "name": "Growth",
+          "rarity": "Uncommon"
+        },
+        {
+          "id": "ice",
+          "name": "Ice",
+          "rarity": "Uncommon"
+        },
+        {
+          "id": "knowledge",
+          "name": "Knowledge",
+          "rarity": "Uncommon"
+        },
+        {
+          "id": "life",
+          "name": "Life",
+          "rarity": "Uncommon"
+        },
+        {
+          "id": "light",
+          "name": "Light",
+          "rarity": "Uncommon"
+        },
+        {
+          "id": "lightning",
+          "name": "Lightning",
+          "rarity": "Uncommon"
+        },
+        {
+          "id": "mirror",
+          "name": "Mirror",
+          "rarity": "Uncommon"
+        },
+        {
+          "id": "pure",
+          "name": "Pure",
+          "rarity": "Uncommon"
+        },
+        {
+          "id": "sand",
+          "name": "Sand",
+          "rarity": "Uncommon"
+        },
+        {
+          "id": "smoke",
+          "name": "Smoke",
+          "rarity": "Uncommon"
+        },
+        {
+          "id": "song",
+          "name": "Song",
+          "rarity": "Uncommon"
+        },
+        {
+          "id": "venom",
+          "name": "Venom",
+          "rarity": "Uncommon"
+        }
+      ]
+    },
+    {
+      "rarity": "Rare",
+      "count": 11,
+      "roll_eligible": true,
+      "essences": [
+        {
+          "id": "crystal",
+          "name": "Crystal",
+          "rarity": "Rare"
+        },
+        {
+          "id": "deep",
+          "name": "Deep",
+          "rarity": "Rare"
+        },
+        {
+          "id": "echo",
+          "name": "Echo",
+          "rarity": "Rare"
+        },
+        {
+          "id": "gathering",
+          "name": "Gathering",
+          "rarity": "Rare"
+        },
+        {
+          "id": "hunger",
+          "name": "Hunger",
+          "rarity": "Rare"
+        },
+        {
+          "id": "moon",
+          "name": "Moon",
+          "rarity": "Rare"
+        },
+        {
+          "id": "resolute",
+          "name": "Resolute",
+          "rarity": "Rare"
+        },
+        {
+          "id": "serene",
+          "name": "Serene",
+          "rarity": "Rare"
+        },
+        {
+          "id": "star",
+          "name": "Star",
+          "rarity": "Rare"
+        },
+        {
+          "id": "sun",
+          "name": "Sun",
+          "rarity": "Rare"
+        },
+        {
+          "id": "zeal",
+          "name": "Zeal",
+          "rarity": "Rare"
+        }
+      ]
+    },
+    {
+      "rarity": "Epic",
+      "count": 12,
+      "roll_eligible": true,
+      "essences": [
+        {
+          "id": "corrupt",
+          "name": "Corrupt",
+          "rarity": "Epic"
+        },
+        {
+          "id": "discord",
+          "name": "Discord",
+          "rarity": "Epic"
+        },
+        {
+          "id": "elemental",
+          "name": "Elemental",
+          "rarity": "Epic"
+        },
+        {
+          "id": "harmonic",
+          "name": "Harmonic",
+          "rarity": "Epic"
+        },
+        {
+          "id": "malign",
+          "name": "Malign",
+          "rarity": "Epic"
+        },
+        {
+          "id": "omen",
+          "name": "Omen",
+          "rarity": "Epic"
+        },
+        {
+          "id": "potent",
+          "name": "Potent",
+          "rarity": "Epic"
+        },
+        {
+          "id": "renewal",
+          "name": "Renewal",
+          "rarity": "Epic"
+        },
+        {
+          "id": "rune",
+          "name": "Rune",
+          "rarity": "Epic"
+        },
+        {
+          "id": "shimmer",
+          "name": "Shimmer",
+          "rarity": "Epic"
+        },
+        {
+          "id": "tentacle",
+          "name": "Tentacle",
+          "rarity": "Epic"
+        },
+        {
+          "id": "wing",
+          "name": "Wing",
+          "rarity": "Epic"
+        }
+      ]
+    },
+    {
+      "rarity": "Legendary",
+      "count": 6,
+      "roll_eligible": true,
+      "essences": [
+        {
+          "id": "dimension",
+          "name": "Dimension",
+          "rarity": "Legendary"
+        },
+        {
+          "id": "myriad",
+          "name": "Myriad",
+          "rarity": "Legendary"
+        },
+        {
+          "id": "sin",
+          "name": "Sin",
+          "rarity": "Legendary"
+        },
+        {
+          "id": "vast",
+          "name": "Vast",
+          "rarity": "Legendary"
+        },
+        {
+          "id": "visage",
+          "name": "Visage",
+          "rarity": "Legendary"
+        },
+        {
+          "id": "void",
+          "name": "Void",
+          "rarity": "Legendary"
+        }
+      ]
+    },
+    {
+      "rarity": "Unknown",
+      "count": 5,
+      "roll_eligible": false,
+      "essences": [
+        {
+          "id": "blight",
+          "name": "Blight",
+          "rarity": "Unknown"
+        },
+        {
+          "id": "brush",
+          "name": "Brush",
+          "rarity": "Unknown"
+        },
+        {
+          "id": "feeble",
+          "name": "Feeble",
+          "rarity": "Unknown"
+        },
+        {
+          "id": "lurker",
+          "name": "Lurker",
+          "rarity": "Unknown"
+        },
+        {
+          "id": "wood",
+          "name": "Wood",
+          "rarity": "Unknown"
+        }
+      ]
+    }
+  ]
+}
