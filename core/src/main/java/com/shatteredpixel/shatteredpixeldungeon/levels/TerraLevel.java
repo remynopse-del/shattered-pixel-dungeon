@@ -7,7 +7,12 @@ package com.shatteredpixel.shatteredpixeldungeon.levels;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Flare;
+import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
+import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
+import com.watabou.noosa.Group;
 import com.watabou.utils.Point;
+import com.watabou.utils.PointF;
 
 import java.util.ArrayList;
 
@@ -123,6 +128,33 @@ public class TerraLevel extends Level {
                 if (dx * dx + dy * dy <= 1f && insideMap(cell)) map[cell] = Terrain.WATER;
             }
         }
+    }
+
+    @Override
+    public Group addVisuals() {
+        Group visuals = super.addVisuals();
+
+        // Temporary, high-contrast portal beacon. The entrance currently uses
+        // the same ground art as the footbridge, so keep this overlay until a
+        // dedicated portal tile is added to the Terra atlas.
+        float centerX = (START_X + 0.5f) * DungeonTilemap.SIZE;
+        float centerY = (START_Y + 0.5f) * DungeonTilemap.SIZE;
+
+        Flare outerBeacon = new Flare(16, 27).color(0xFF35E8FF, false);
+        outerBeacon.point(new PointF(centerX, centerY));
+        visuals.add(outerBeacon);
+
+        Flare innerBeacon = new Flare(12, 17).color(0xFFFFD45A, false);
+        innerBeacon.point(new PointF(centerX, centerY));
+        visuals.add(innerBeacon);
+
+        RenderedTextBlock portalLabel = new RenderedTextBlock("ENTER DUNGEON", 8);
+        portalLabel.hardlight(0xFFFFE58A);
+        portalLabel.align(RenderedTextBlock.CENTER_ALIGN);
+        portalLabel.setPos(centerX - portalLabel.width() / 2f, centerY - 31);
+        visuals.add(portalLabel);
+
+        return visuals;
     }
 
     @Override
