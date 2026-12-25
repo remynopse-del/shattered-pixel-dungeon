@@ -27,12 +27,14 @@ class BuildOptionalEnemyAnimationsTests(unittest.TestCase):
         manifest_path = build_enemy_animations(self.root)
         manifest = json.loads(manifest_path.read_text())
         self.assertEqual(manifest["schema"], "optional-enemy-animations/1")
+        self.assertEqual(manifest["fps"], 10)
+        self.assertIn("100 ms", manifest["timing_source"])
         self.assertEqual(len(manifest["animations"]), 2)
         by_enemy = {(a["enemy"], a["animation"]): a for a in manifest["animations"]}
         self.assertEqual(by_enemy[("skeleton1", "idle")]["frame_count"], 6)
         self.assertEqual(by_enemy[("skeleton2", "movement")]["frame_count"], 10)
         self.assertTrue(by_enemy[("skeleton1", "idle")]["loop"])
-        self.assertIsNone(by_enemy[("skeleton1", "idle")]["fps"])
+        self.assertEqual(by_enemy[("skeleton1", "idle")]["fps"], 10)
         self.assertTrue((manifest_path.parent / "skeleton2/movement.png").is_file())
 
     def test_rejects_wrong_height(self):
