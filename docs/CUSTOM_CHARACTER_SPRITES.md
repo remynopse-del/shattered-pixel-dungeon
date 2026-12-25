@@ -1,0 +1,41 @@
+# Imported character sprite adapter
+
+This branch adds a reusable `ImportedMobSprite` and four concrete visual adapters:
+
+- `SystemSlimeSprite`
+- `SystemDemonSprite`
+- `SystemBloodMonsterSprite`
+- `SystemHumanSoldierSprite` (NPC/ally prototype only; not a hero replacement)
+
+## Runtime texture layout
+
+The game expects locally staged animation-strip textures at:
+
+```text
+core/src/main/assets/sprites/system/
+  monster_slime/{idle,walk,attack1,death}.png
+  demon_a/{idle,walk,attack01,death}.png
+  blood_monster_a/{idle,walk,attack01,death}.png
+  human_soldier/{idle,walk,attack1,death}.png
+```
+
+Each PNG is one complete horizontal strip from the matching source animation. The private importer writes these strips as `<asset_id>/<animation>/sheet.png`; copy them to the runtime names above. Do not commit the third-party binary art to the public source repository.
+
+## Engine behaviour
+
+The adapter builds a `TextureFilm` for each animation and records which texture belongs to each `MovieClip.Animation`. Before playback it switches to the matching texture, then delegates to `CharSprite.play`. Existing movement, attack-completion callbacks, death fade, shadows, status effects and health indicators remain in the original superclass.
+
+The initial FPS values are provisional visual tuning, not combat timing. The four source strips are single-direction sequences; no directional support is claimed.
+
+## Not connected yet
+
+No existing Mob class has been assigned these sprites. This is intentional: the local texture files are not in the repository, and no PROJECT SYSTEM bestiary mapping has yet approved which game mob each asset should represent. Assigning the classes before staging textures would cause missing-texture failures. Human Soldier is not connected to HeroSprite.
+
+## Required validation
+
+1. Run the private importer against the original email ZIPs.
+2. Copy the engine-ready `sheet.png` files to the paths above.
+3. Run the Java/Gradle tests and desktop build.
+4. Connect one test mob and verify idle, move, attack, and death.
+5. Add the remaining mobs only after the first visual test succeeds.
+6. Build and install the Android APK after desktop validation.
