@@ -1,0 +1,68 @@
+/*
+ * Shattered System Dungeon
+ * Copyright (C) 2026 remynopse-del
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+package com.shatteredpixel.shatteredpixeldungeon.sprites;
+
+import com.watabou.noosa.TextureFilm;
+
+import java.util.IdentityHashMap;
+import java.util.Map;
+
+/**
+ * MobSprite adapter for imported characters whose animations are stored as
+ * separate sprite-strip textures. Gameplay and actor timing remain unchanged.
+ */
+public abstract class ImportedMobSprite extends MobSprite {
+
+    private final Map<Animation, String> animationTextures = new IdentityHashMap<>();
+    private String currentTexturePath;
+
+    protected Animation registerAnimation(String texturePath, int frameWidth, int frameHeight,
+                                          int fps, boolean looped, int frameCount) {
+        if (texturePath == null || texturePath.isEmpty()) {
+            throw new IllegalArgumentException("Animation texture path must not be empty");
+        }
+        if (frameWidth <= 0 || frameHeight <= 0 || fps <= 0 || frameCount <= 0) {
+            throw new IllegalArgumentException("Frame size, FPS, and frame count must be positive");
+        }
+
+        TextureFilm film = new TextureFilm(texturePath, frameWidth, frameHeight);
+        Object[] frameIds = new Object[frameCount];
+        for (int i = 0; i < frameCount; i++) {
+            frameIds[i] = i;
+        }
+
+        Animation animation = new Animation(fps, looped);
+        animation.frames(film, frameIds);
+        animationTextures.put(animation, texturePath);
+        return animation;
+    }
+
+    @Override
+    public void play(Animation animation) {
+        // Preserve CharSprite's rule that a death animation cannot be interrupted.
+        if (curAnim == die && animation != die) {
+            super.play(animation);
+            return;
+        }
+
+        String nextTexture = animationTextures.get(animation);
+        if (nextTexture != null && !nextTexture.equals(currentTexturePath)) {
+            texture(nextTexture);
+            currentTexturePath = nextTexture;
+        }
+        super.play(animation);
+    }
+}
