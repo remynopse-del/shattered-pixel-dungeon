@@ -99,9 +99,10 @@ The current fork's build configuration reports Shattered Pixel Dungeon 4.0.4, Ja
 - [ ] Define a versioned Java port contract and cross-language golden fixtures.
 
 ### M1 — Rules adapter foundation
-- [ ] Add isolated rule/data/bridge package.
-- [ ] Define versioned content IDs and deterministic result contracts.
-- [ ] Add validation tests for missing/invalid canonical data.
+- [x] Add the first isolated Java progression contract in `system/rules/ProjectSystemRuleset.java` (versioned ruleset descriptor, XP grants, level calculation and skill-unlock prerequisites).
+- [x] Add JUnit tests for prototype defaults, level boundaries, XP caps and skill prerequisites.
+- [ ] Expand the Java port to combat, inventory, quests, seeded random rolls, event journal and replay.
+- [ ] Define versioned content IDs and deterministic result contracts for the remaining domains.
 - [ ] Ensure old game constants cannot silently override canonical rules.
 
 ### M2 — First playable content slice
@@ -123,4 +124,4 @@ The current fork's build configuration reports Shattered Pixel Dungeon 4.0.4, Ja
 
 ## Current limitations
 
-This document is an implementation foundation, not a playable build. No Java gameplay code, sprite binary, Gradle identity, or Android APK has been changed/created in this milestone. PROJECT SYSTEM's current RPG kernel is Python and does not yet define all requested races, classes, spells, abilities, rarity tiers or bestiary data. The next coding step is a tested offline Java port of the implemented rules, followed by content work only when canonical definitions exist.
+This is an early implementation foundation, not a playable build. The first Java progression contract and JUnit tests have been added, and a standalone Java 11 smoke harness for the same progression logic passed. The repository Gradle/JUnit suite and Android APK build have not yet been run. The Java rules class is not connected to Hero, Mob, Item or save-state gameplay yet. No sprite binaries or app identity changes have been committed. PROJECT SYSTEM's current RPG kernel is Python and does not yet define all requested races, classes, spells, abilities, rarity tiers or bestiary data. Continue the offline Java port with parity tests before wiring game actions; add content only when canonical definitions exist.
