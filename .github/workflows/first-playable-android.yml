@@ -7,6 +7,9 @@ on:
       - feature/shattered-system-app-identity
       - feature/character-creation-engine-integration
       - feature/system-character-profile
+      - feature/nature-sprites-movement
+      - feature/system-character-profile
+      - feature/nature-sprites-movement
   pull_request:
     branches:
       - master
