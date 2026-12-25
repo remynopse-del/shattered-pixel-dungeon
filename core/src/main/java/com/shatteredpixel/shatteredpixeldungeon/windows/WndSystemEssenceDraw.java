@@ -13,10 +13,10 @@ public final class WndSystemEssenceDraw {
         if (creation == null) return;
 
         String message = "Your first Essence will be manifested before the expedition begins."
-                + "\\n\\nThis is one draw for this character. There is no reroll."
-                + "\\n\\nCurrent draw odds (original game-design values):"
-                + "\\n" + SystemCharacterCreation.rarityOddsText()
-                + "\\n\\nThe books establish rarity descriptions, not these percentages. Rarity does not automatically mean greater power.";
+                + "\n\nThis is one draw for this character. There is no reroll."
+                + "\n\nCurrent draw odds (original game-design values):"
+                + "\n" + SystemCharacterCreation.rarityOddsText()
+                + "\n\nThe books establish rarity descriptions, not these percentages. Rarity does not automatically mean greater power.";
 
         ShatteredPixelDungeon.scene().addToFront(new WndOptions(
                 "SYSTEM // FIRST ESSENCE",
@@ -37,11 +37,11 @@ public final class WndSystemEssenceDraw {
 
     private static void showResult(final SystemCharacterCreation.Creation creation) {
         String message = "ESSENCE MANIFESTED"
-                + "\\n\\n" + creation.essenceName.toUpperCase(java.util.Locale.ROOT) + " ESSENCE"
-                + "\\nRarity: " + creation.rarity
-                + "\\n\\nThis Essence is permanently recorded in slot 1 for this character."
-                + "\\nSlots 2–4 remain empty."
-                + "\\n\\nIts ability effects are not activated by this draw; they will be added only after their rules and source details are verified.";
+                + "\n\n" + creation.essenceName.toUpperCase(java.util.Locale.ROOT) + " ESSENCE"
+                + "\nRarity: " + creation.rarity
+                + "\n\nThis Essence is permanently recorded in slot 1 for this character."
+                + "\nSlots 2–4 remain empty."
+                + "\n\nIts ability effects are not activated by this draw; they will be added only after their rules and source details are verified.";
 
         ShatteredPixelDungeon.scene().addToFront(new WndOptions(
                 "ESSENCE ACQUIRED",
