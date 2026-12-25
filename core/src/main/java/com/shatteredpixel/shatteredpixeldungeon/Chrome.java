@@ -44,38 +44,43 @@ public class Chrome {
 		BLANK
 	}
 	
+	private static NinePatch tint(NinePatch patch, int color) {
+		patch.hardlight(color);
+		return patch;
+	}
+
 	public static NinePatch get( Type type ) {
 		String Asset = Assets.Interfaces.CHROME;
 		switch (type) {
 		case WINDOW:
-			return new NinePatch( Asset, 0, 0, 20, 20, 6 );
+			return tint(new NinePatch( Asset, 0, 0, 20, 20, 6 ), 0x8AAEBB);
 		case WINDOW_SILVER:
-			return new NinePatch( Asset, 86, 0, 22, 22, 7 );
+			return tint(new NinePatch( Asset, 86, 0, 22, 22, 7 ), 0xA3C7D0);
 		case TOAST:
-			return new NinePatch( Asset, 20, 0, 9, 9, 4 );
+			return tint(new NinePatch( Asset, 20, 0, 9, 9, 4 ), 0x88B6C0);
 		case TOAST_TR:
 		case GREY_BUTTON_TR:
-			return new NinePatch( Asset, 20, 9, 9, 9, 4 );
+			return tint(new NinePatch( Asset, 20, 9, 9, 9, 4 ), type == Type.GREY_BUTTON_TR ? 0x70A6B6 : 0x76A9B8);
 		case TOAST_TR_HEAVY:
-			return new NinePatch( Asset, 29, 9, 9, 9, 4 );
+			return tint(new NinePatch( Asset, 29, 9, 9, 9, 4 ), 0x5B8D9D);
 		case TOAST_WHITE:
-			return new NinePatch( Asset, 29, 0, 9, 9, 4 );
+			return tint(new NinePatch( Asset, 29, 0, 9, 9, 4 ), 0xB5D5DC);
 		case RED_BUTTON:
 			return new NinePatch( Asset, 38, 0, 6, 6, 2 );
 		case GREY_BUTTON:
-			return new NinePatch( Asset, 38, 6, 6, 6, 2 );
+			return tint(new NinePatch( Asset, 38, 6, 6, 6, 2 ), 0x84B7C4);
 		case TAG:
-			return new NinePatch( Asset, 22, 18, 16, 14, 3 );
+			return tint(new NinePatch( Asset, 22, 18, 16, 14, 3 ), 0xC9B06F);
 		case GEM:
-			return new NinePatch( Asset, 0, 32, 32, 32, 13 );
+			return tint(new NinePatch( Asset, 0, 32, 32, 32, 13 ), 0xBFA15E);
 		case SCROLL:
-			return new NinePatch( Asset, 32, 32, 32, 32, 5, 11, 5, 11 );
+			return tint(new NinePatch( Asset, 32, 32, 32, 32, 5, 11, 5, 11 ), 0x82AAB6);
 		case TAB_SET:
-			return new NinePatch( Asset, 64, 0, 20, 20, 6 );
+			return tint(new NinePatch( Asset, 64, 0, 20, 20, 6 ), 0x6C99A7);
 		case TAB_SELECTED:
-			return new NinePatch( Asset, 65, 22, 8, 13, 3, 7, 3, 5 );
+			return tint(new NinePatch( Asset, 65, 22, 8, 13, 3, 7, 3, 5 ), 0xA9D8DF);
 		case TAB_UNSELECTED:
-			return new NinePatch( Asset, 75, 22, 8, 13, 3, 7, 3, 5 );
+			return tint(new NinePatch( Asset, 75, 22, 8, 13, 3, 7, 3, 5 ), 0x6F9CA9);
 		case BLANK:
 			return new NinePatch( Asset, 45, 0, 1, 1, 0, 0, 0, 0 );
 		default:
