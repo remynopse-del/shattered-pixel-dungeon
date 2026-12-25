@@ -32,6 +32,7 @@ button:disabled{opacity:.4}
 <button data-command="HOLD">Hold</button>
 <button data-command="GUARD">Guard</button>
 <button id="step">Advance simulation</button>
+<button id="floor">Simulate floor transition</button>
 <button id="reset">Reset</button>
 </div>
 <p id="status">Command: Follow · familiar movement only · combat disabled</p>
@@ -48,16 +49,17 @@ button:disabled{opacity:.4}
 <script>
 (()=>{
 const W=7,H=7,walls=new Set([9,10,17,24,31,38,39,40,12,26]);
-let player=24,familiar=22,command="FOLLOW",post=null;
+let player=24,familiar=22,command="FOLLOW",post=null,floor=1;
 const $=id=>document.getElementById(id);
 const log=(s)=>{const e=document.createElement("div");e.className="entry";e.textContent=s;$("log").prepend(e)};
 const valid=i=>i>=0&&i<W*H&&!walls.has(i);
 const neighbours=i=>{const x=i%W,y=Math.floor(i/W);return [[x+1,y],[x-1,y],[x,y+1],[x,y-1]].map(([a,b])=>b*W+a).filter(n=>n>=0&&n<W*H&&Math.abs(n%W-x)+Math.abs(Math.floor(n/W)-y)===1&&valid(n))};
 function nextStep(start,goal){const q=[start],prev=new Map([[start,null]]);for(let k=0;k<q.length;k++){const at=q[k];if(at===goal)break;for(const n of neighbours(at)){if(n!==familiar&&n!==player&&!prev.has(n)){prev.set(n,at);q.push(n)}}}if(!prev.has(goal))return start;let at=goal;while(prev.get(at)!==start&&prev.get(at)!==null)at=prev.get(at);return at}
-function render(){const g=$("grid");g.innerHTML="";for(let i=0;i<W*H;i++){const b=document.createElement("button");b.className="cell"+(walls.has(i)?" wall":"")+(i===player?" player":"")+(i===familiar?" familiar":"")+(i===post?" target":"");b.textContent=walls.has(i)?"🧱":i===player?"🧙":i===familiar?"🟢":i===post?"◎":"";b.disabled=walls.has(i);b.addEventListener("click",()=>{if(command!=="GUARD"){log("Select Guard before assigning a post.");return}if(!valid(i)||i===player||i===familiar){log("Rejected: guard post must be free floor, not an occupied tile.");return}post=i;log("Guard post selected: tile "+i);render()});g.appendChild(b)}$("status").textContent="Command: "+command+" · "+(command==="GUARD"&&post!==null?"Guard post "+post:"") +" · combat disabled";document.querySelectorAll("[data-command]").forEach(b=>b.classList.toggle("active",b.dataset.command===command))}
+function render(){const g=$("grid");g.innerHTML="";for(let i=0;i<W*H;i++){const b=document.createElement("button");b.className="cell"+(walls.has(i)?" wall":"")+(i===player?" player":"")+(i===familiar?" familiar":"")+(i===post?" target":"");b.textContent=walls.has(i)?"🧱":i===player?"🧙":i===familiar?"🟢":i===post?"◎":"";b.disabled=walls.has(i);b.addEventListener("click",()=>{if(command!=="GUARD"){log("Select Guard before assigning a post.");return}if(!valid(i)||i===player||i===familiar){log("Rejected: guard post must be free floor, not an occupied tile.");return}post=i;log("Guard post selected: tile "+i);render()});g.appendChild(b)}$("status").textContent="Floor "+floor+" · Familiar identity retained · Command: "+command+" · "+(command==="GUARD"&&post!==null?"Guard post "+post:"") +" · combat disabled";document.querySelectorAll("[data-command]").forEach(b=>b.classList.toggle("active",b.dataset.command===command))}
 document.querySelectorAll("[data-command]").forEach(b=>b.addEventListener("click",()=>{command=b.dataset.command;if(command==="FOLLOW")post=null;if(command==="HOLD")post=familiar;log("Command changed to "+command+".");render()}));
 $("step").addEventListener("click",()=>{let goal=command==="FOLLOW"?player:command==="HOLD"?familiar:post;if(command==="GUARD"&&post===null){log("No guard post selected.");return}if(command==="HOLD"){log("Hold: familiar remains in place.");return}const n=nextStep(familiar,goal);if(n===familiar){log("Familiar cannot move closer; no legal path.");return}familiar=n;log("Familiar moved one legal tile to "+n+".");render()});
-$("reset").addEventListener("click",()=>{player=24;familiar=22;command="FOLLOW";post=null;$("log").innerHTML="";log("Test reset.");render()});
+$("floor").addEventListener("click",()=>{floor++;command="FOLLOW";post=null;familiar=player+1;if(!valid(familiar)||familiar===player)familiar=player-1;log("Floor transition: familiar identity retained, repositioned beside player; floor-local Guard post cleared and command reset to Follow.");render()});
+$("reset").addEventListener("click",()=>{player=24;familiar=22;command="FOLLOW";post=null;floor=1;$("log").innerHTML="";log("Test reset.");render()});
 log("Ready. Select Follow, Hold or Guard.");render();
 })();
 </script></body></html>
