@@ -234,7 +234,7 @@ public class Hero extends Char {
 	
 	public int STR;
 
-	// Scofox character profile data. These values do not yet affect SPD combat formulas.
+	// System character profile data. The provisional starting budget is not yet a verified rule and these values do not affect SPD combat formulas.
 	public int systemCreationVersion = 0;
 	public String systemNatureId = "";
 	public String systemBackgroundId = "";
