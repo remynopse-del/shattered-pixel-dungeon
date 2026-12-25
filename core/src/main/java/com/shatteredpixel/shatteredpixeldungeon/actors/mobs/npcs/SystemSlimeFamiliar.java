@@ -15,6 +15,8 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs;
 
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.RatSprite;
 import com.watabou.utils.Bundle;
@@ -77,15 +79,42 @@ public class SystemSlimeFamiliar extends DirectableAlly {
                 break;
 
             case HOLD:
+                holdPosition();
+                break;
+
             case GUARD:
-                // Guard currently means "hold this position as a sentry".
-                // It does not attack until the actor scheduler gate is ready.
-                defendingPos = pos;
-                movingToDefendPos = false;
-                aggro(null);
-                state = WANDERING;
+                setGuardPosition(pos);
                 break;
         }
+    }
+
+    /** Sets a legal guard post. Movement uses DirectableAlly pathfinding. */
+    public boolean setGuardPosition(int cell) {
+        if (Dungeon.level == null || cell < 0 || cell >= Dungeon.level.length()) {
+            return false;
+        }
+        if (!Dungeon.level.passable[cell] && !Dungeon.level.avoid[cell]) {
+            return false;
+        }
+        Char occupant = Actor.findChar(cell);
+        if (occupant != null && occupant != this) {
+            return false;
+        }
+        command = Command.GUARD;
+        attacksAutomatically = false;
+        if (cell == pos) {
+            holdPosition();
+        } else {
+            defendPos(cell);
+        }
+        return true;
+    }
+
+    private void holdPosition() {
+        defendingPos = pos;
+        movingToDefendPos = false;
+        aggro(null);
+        state = WANDERING;
     }
 
     @Override
@@ -112,10 +141,7 @@ public class SystemSlimeFamiliar extends DirectableAlly {
         attacksAutomatically = false;
 
         if (command == Command.HOLD || command == Command.GUARD) {
-            defendingPos = pos;
-            movingToDefendPos = false;
-            aggro(null);
-            state = WANDERING;
+            holdPosition();
         } else {
             followHero();
         }
