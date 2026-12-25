@@ -6,11 +6,13 @@ on:
       - feature/first-playable-android-build
       - feature/shattered-system-app-identity
       - feature/character-creation-engine-integration
+      - feature/system-character-profile
   pull_request:
     branches:
       - master
       - feature/first-playable-android-build
       - feature/shattered-system-app-identity
+      - feature/character-creation-engine-integration
   workflow_dispatch:
 
 permissions:
