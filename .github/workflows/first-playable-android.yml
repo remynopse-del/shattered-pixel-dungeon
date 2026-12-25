@@ -14,6 +14,7 @@ on:
       - feature/hybrid-combat-domain-model-v2
       - feature/system-awakening-cinematic-litrpg-ui
       - fix/start-scene-null-save-icon-terra-design
+      - feature/law-rule-gate-foundation
   pull_request:
     branches:
       - master
