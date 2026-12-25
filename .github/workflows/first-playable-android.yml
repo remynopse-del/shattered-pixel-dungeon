@@ -19,6 +19,7 @@ on:
       - feature/law-m27-schema-parity
       - docs/external-asset-license-audit
       - feature/local-asset-import-pipeline
+      - feature/optional-skeleton-idle-art
   pull_request:
     branches:
       - master
@@ -36,6 +37,7 @@ on:
       - feature/law-m27-schema-parity
       - docs/external-asset-license-audit
       - feature/local-asset-import-pipeline
+      - feature/optional-skeleton-idle-art
   workflow_dispatch:
 
 permissions:
