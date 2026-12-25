@@ -6,5 +6,6 @@ java.sourceCompatibility = java.targetCompatibility = appJavaCompatibility
 dependencies {
     api project(':SPD-classes')
     implementation project(':services')
+    implementation 'org.json:json:20240303'
     testImplementation 'junit:junit:4.13.2'
 }
