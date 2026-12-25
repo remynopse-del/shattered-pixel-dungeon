@@ -24,6 +24,8 @@ public class TerraLevelTest {
             level.transitions = new ArrayList<>();
 
             assertTrue(level.build());
+            assertNotNull(level.waterTex());
+            assertEquals(com.shatteredpixel.shatteredpixeldungeon.Assets.Environment.WATER_SEWERS, level.waterTex());
             assertEquals(TerraLevel.MAP_WIDTH, level.width());
             assertEquals(TerraLevel.MAP_HEIGHT, level.height());
 
