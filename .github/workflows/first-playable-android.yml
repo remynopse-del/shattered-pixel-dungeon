@@ -20,6 +20,7 @@ on:
       - docs/external-asset-license-audit
       - feature/local-asset-import-pipeline
       - feature/optional-skeleton-idle-art
+      - feature/private-enemy-animation-pipeline
   pull_request:
     branches:
       - master
@@ -38,13 +39,14 @@ on:
       - docs/external-asset-license-audit
       - feature/local-asset-import-pipeline
       - feature/optional-skeleton-idle-art
+      - feature/private-enemy-animation-pipeline
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: first-playable-android-${{ github.ref }}
+  group: first-playable-android-\${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -58,7 +60,7 @@ jobs:
       - name: Install optional sprite-sheet test dependency
         run: python3 -m pip install Pillow==12.3.0
 
-      - name: Test local asset importer and sprite-sheet builder
+      - name: Test local asset importer and animation builders
         run: python3 -m unittest discover -s tools/tests -v
 
       - name: Set up Java
