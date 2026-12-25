@@ -10,6 +10,7 @@ on:
       - feature/nature-sprites-movement
       - feature/neutral-nature-character
       - feature/system-dungeon-title-screen
+      - feature/hybrid-encounters-first-essence
   pull_request:
     branches:
       - master
