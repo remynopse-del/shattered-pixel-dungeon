@@ -23,6 +23,7 @@ on:
       - feature/neutral-nature-character
       - feature/system-dungeon-title-screen
       - feature/hybrid-encounters-first-essence
+      - feature/hybrid-combat-domain-model-v2
   workflow_dispatch:
 
 permissions:
