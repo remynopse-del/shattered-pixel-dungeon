@@ -8,6 +8,7 @@ This is the first data-only implementation step in the progression migration. It
 
 - Overall rank: `UNKNOWN`, `NORMAL`, `IRON`, `BRONZE`, `SILVER`, `GOLD`, or `DIAMOND`.
 - Four independent attribute tracks: Power, Speed, Spirit and Recovery. Each stores its own rank and sublevel.
+- Individual ability tracks, keyed by Essence ID and ability ID, store observed rank, subrank and progress percentage separately. Each observation retains provenance and a source reference. Unknown subrank/progress use `-1`; values are never calculated or awarded by this profile.
 - Unknown rank/sublevel values remain explicit. A sublevel of `-1` means unknown, not zero.
 - Existing numeric starting attributes and four Essence identity slots remain separate Hero fields; this profile does not duplicate or reinterpret them.
 - Append-only progression events record training, ability use, mastery, Essence absorption, attribute advancement, rank thresholds and challenge outcomes.
@@ -32,12 +33,13 @@ Book observations are useful reference data but do not automatically become Scof
 This phase does not:
 - award rank, attribute sublevels, ability progress or experience;
 - calculate rank thresholds or percentage progress;
+- infer an ability rank, subrank or progress value from use, training or elapsed time;
 - derive a universal attribute formula;
 - apply rank-disparity protection or combat modifiers;
 - change the inherited level/XP system or its dependencies;
 - replace legacy save fields.
 
-The existing 44-point starting-attribute budget remains provisional and is not mapped to attribute ranks/sublevels.
+The existing 44-point starting-attribute budget remains provisional and is not mapped to attribute ranks/sublevels. Book Three character-sheet observations support storing individual ability rank/subrank/progress, but do not establish a universal growth formula; the profile therefore stores only source-observed values.
 
 ## Save compatibility
 
