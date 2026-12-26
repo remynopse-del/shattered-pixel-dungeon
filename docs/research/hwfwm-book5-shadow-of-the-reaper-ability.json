@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "title": "HWFWM Book 5 — Shadow of the Reaper ability definition",
+  "source_status": "Primary-source checked; data-only reference",
+  "display_name": "Shadow of the Reaper",
+  "ability_id": "shadow-of-the-reaper",
+  "essence_name": "Dark",
+  "essence_id": "dark",
+  "ability_type": "familiar",
+  "classifications": [
+    "ritual",
+    "summon"
+  ],
+  "cost": "Extreme mana",
+  "cooldown": "None",
+  "observed_rank": {
+    "rank": "SILVER",
+    "subrank": 0,
+    "progress_percent": 0
+  },
+  "rank_effects": {
+    "IRON": "Summons a Shadow of the Reaper to serve as a familiar.",
+    "BRONZE": "The summoned familiar has Bronze-rank vessels with additional abilities.",
+    "SILVER": "The summoned familiar has Silver-rank vessels with additional abilities."
+  },
+  "rank_cap_condition": "Cannot advance further until all four attributes have reached Silver rank.",
+  "source_class": "BOOK_CANON",
+  "review_status": "VERIFIED",
+  "source_ref": "He Who Fights with Monsters, Book 5, Chapter 15: Another Step Forward",
+  "observation_scope": "A specific ability panel for Jason Asano. The rank cap is stated for this ability; do not generalise it to other abilities.",
+  "implementation_status": "REFERENCE_ONLY",
+  "additional_observations": [
+    "The rank-up occurs from Bronze 9 (100%) to Silver 0 (00%).",
+    "The familiar must be resummoned before it can use its new Silver-rank strength.",
+    "The text discusses the resource-intensive nature of familiar vessels and the need for Silver-rank materials."
+  ],
+  "rules_not_inferred": [
+    "No exact mana amount, vessel recipe, summoning duration or familiar stat values are supplied here.",
+    "No universal familiar rank-up cost or attribute-rank cap is inferred.",
+    "This source observation does not automatically authorise a runtime implementation; Scofox/LAW rules remain a separate gate."
+  ]
+}
