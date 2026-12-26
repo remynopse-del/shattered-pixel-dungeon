@@ -355,7 +355,8 @@ public final class SystemProgressionProfile implements Bundlable {
             rank = bundle.getEnum(RANK, Rank.class);
             subrank = bundle.getInt(SUBRANK);
             progressPercent = bundle.contains(PROGRESS) ? bundle.getInt(PROGRESS) : -1;
-            provenance = bundle.getEnum(PROVENANCE, Provenance.class);
+            provenance = bundle.contains(PROVENANCE)
+                    ? bundle.getEnum(PROVENANCE, Provenance.class) : Provenance.UNKNOWN;
             sourceRef = safe(bundle.getString(SOURCE_REF));
             if (rank == null) rank = Rank.UNKNOWN;
             if (provenance == null) provenance = Provenance.UNKNOWN;
@@ -445,7 +446,8 @@ public final class SystemProgressionProfile implements Bundlable {
             eventId = safe(bundle.getString(EVENT_ID));
             type = bundle.getEnum(TYPE, EventType.class);
             subjectId = safe(bundle.getString(SUBJECT_ID));
-            provenance = bundle.getEnum(PROVENANCE, Provenance.class);
+            provenance = bundle.contains(PROVENANCE)
+                    ? bundle.getEnum(PROVENANCE, Provenance.class) : Provenance.UNKNOWN;
             sourceRef = safe(bundle.getString(SOURCE_REF));
             detail = safe(bundle.getString(DETAIL));
             verified = bundle.getBoolean(VERIFIED);
@@ -453,6 +455,11 @@ public final class SystemProgressionProfile implements Bundlable {
             approvedForRuntime = bundle.getBoolean(APPROVED);
             if (type == null) type = EventType.TRAINING;
             if (provenance == null) provenance = Provenance.UNKNOWN;
+            // Revalidate the LAW gate on restore; malformed or older records fail closed.
+            if (executable && !(provenance == Provenance.LAW_VERIFIED
+                    && verified && approvedForRuntime)) {
+                executable = false;
+            }
         }
 
         private static String safe(String value) {
