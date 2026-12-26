@@ -83,11 +83,8 @@ class BuildOptionalEnemyAnimationsTests(unittest.TestCase):
         self.assertEqual(timeline["skeleton1_attack"], [100, 100])
 
     def test_builder_preserves_tag_durations_and_normalizes_tag_names(self):
-        self.write("enemies-skeleton1_idle.png", (64, 32))
+        self.write("enemies-skeleton1_idle.png", (192, 32))
         self.write("enemies-skeleton2_movemen.png", (320, 32))
-        durations = [100] * 162
-        durations[146] = 300
-        durations[161] = 300
         tags = [
             ("skeleton1_idle", 0, 5),
             ("skeleton2_movemen", 6, 15),
@@ -101,6 +98,14 @@ class BuildOptionalEnemyAnimationsTests(unittest.TestCase):
         self.assertEqual(by_key[("skeleton1", "idle")]["frame_durations_ms"], [100] * 6)
         self.assertEqual(by_key[("skeleton2", "movement")]["frame_durations_ms"], [100] * 9 + [300])
         self.assertEqual(by_key[("skeleton2", "movement")]["duration_ms_total"], 1200)
+
+    def test_rejects_invalid_aseprite_magic(self):
+        path = self.source / "enemies.aseprite"
+        header = bytearray(128)
+        struct.pack_into("<IHH", header, 0, 128, 0x0000, 1)
+        path.write_bytes(header)
+        with self.assertRaisesRegex(ValueError, "Invalid Aseprite file magic"):
+            parse_aseprite_timeline(path)
 
     def test_rejects_timeline_frame_count_mismatch(self):
         self.write("enemies-skeleton1_idle.png", (96, 32))
