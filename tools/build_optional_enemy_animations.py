@@ -178,7 +178,7 @@ def build_enemy_animations(project_root: Path) -> Path:
 
         frame_count = strip.width // FRAME_SIZE[0]
         if timelines is not None:
-            tag_name = f"{enemy}_{source.stem.removeprefix(f'enemies-{enemy}_')}"
+            tag_name = f"{enemy}_{animation}"
             durations = timelines.get(tag_name)
             if durations is None:
                 raise ValueError(f"Missing Aseprite timeline tag for {source.name}: {tag_name}")
