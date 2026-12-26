@@ -20,6 +20,7 @@ public class SystemAbilityProgressionTest {
         SystemProgressionProfile.AbilityTrack track = hero.systemProgression.abilities().get(0);
         assertEquals("dark", track.essenceId());
         assertEquals("test-ability-1", track.abilityId());
+        assertEquals("test-type", track.abilityType());
         assertEquals(65, track.progressPercent());
     }
 
