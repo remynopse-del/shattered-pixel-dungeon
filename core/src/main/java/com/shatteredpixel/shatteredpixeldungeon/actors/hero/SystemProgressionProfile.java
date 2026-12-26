@@ -98,6 +98,14 @@ public final class SystemProgressionProfile implements Bundlable {
     public void setAbilityState(String essenceId, String abilityId, Rank rank,
                                 int subrank, int progressPercent,
                                 Provenance provenance, String sourceRef) {
+        setAbilityState(essenceId, abilityId, "", rank, subrank,
+                progressPercent, provenance, sourceRef);
+    }
+
+    /** Stores a source-observed ability type label without assigning gameplay meaning to it. */
+    public void setAbilityState(String essenceId, String abilityId, String abilityType,
+                                Rank rank, int subrank, int progressPercent,
+                                Provenance provenance, String sourceRef) {
         requireText(essenceId, "essenceId");
         requireText(abilityId, "abilityId");
         requireText(sourceRef, "sourceRef");
@@ -108,7 +116,8 @@ public final class SystemProgressionProfile implements Bundlable {
         if (progressPercent < -1 || progressPercent > 100) {
             throw new IllegalArgumentException("Progress must be unknown (-1) or 0..100");
         }
-        AbilityTrack replacement = new AbilityTrack(essenceId, abilityId, rank,
+        String observedType = abilityType == null ? "" : abilityType.trim();
+        AbilityTrack replacement = new AbilityTrack(essenceId, abilityId, observedType, rank,
                 subrank, progressPercent, provenance, sourceRef);
         for (int i = 0; i < abilities.size(); i++) {
             AbilityTrack current = abilities.get(i);
@@ -281,6 +290,7 @@ public final class SystemProgressionProfile implements Bundlable {
     public static final class AbilityTrack implements Bundlable {
         private static final String ESSENCE_ID = "essence_id";
         private static final String ABILITY_ID = "ability_id";
+        private static final String ABILITY_TYPE = "ability_type";
         private static final String RANK = "rank";
         private static final String SUBRANK = "subrank";
         private static final String PROGRESS = "progress_percent";
@@ -289,6 +299,7 @@ public final class SystemProgressionProfile implements Bundlable {
 
         private String essenceId = "";
         private String abilityId = "";
+        private String abilityType = "";
         private Rank rank = Rank.UNKNOWN;
         private int subrank = -1;
         private int progressPercent = -1;
@@ -297,11 +308,12 @@ public final class SystemProgressionProfile implements Bundlable {
 
         public AbilityTrack() {}
 
-        private AbilityTrack(String essenceId, String abilityId, Rank rank,
+        private AbilityTrack(String essenceId, String abilityId, String abilityType, Rank rank,
                              int subrank, int progressPercent,
                              Provenance provenance, String sourceRef) {
             this.essenceId = essenceId;
             this.abilityId = abilityId;
+            this.abilityType = abilityType;
             this.rank = rank;
             this.subrank = subrank;
             this.progressPercent = progressPercent;
@@ -311,6 +323,7 @@ public final class SystemProgressionProfile implements Bundlable {
 
         public String essenceId() { return essenceId; }
         public String abilityId() { return abilityId; }
+        public String abilityType() { return abilityType; }
         public Rank rank() { return rank; }
         public int subrank() { return subrank; }
         public int progressPercent() { return progressPercent; }
@@ -318,7 +331,7 @@ public final class SystemProgressionProfile implements Bundlable {
         public String sourceRef() { return sourceRef; }
 
         private AbilityTrack copy() {
-            return new AbilityTrack(essenceId, abilityId, rank, subrank,
+            return new AbilityTrack(essenceId, abilityId, abilityType, rank, subrank,
                     progressPercent, provenance, sourceRef);
         }
 
@@ -326,6 +339,7 @@ public final class SystemProgressionProfile implements Bundlable {
         public void storeInBundle(Bundle bundle) {
             bundle.put(ESSENCE_ID, essenceId);
             bundle.put(ABILITY_ID, abilityId);
+            bundle.put(ABILITY_TYPE, abilityType);
             bundle.put(RANK, rank);
             bundle.put(SUBRANK, subrank);
             bundle.put(PROGRESS, progressPercent);
@@ -337,6 +351,7 @@ public final class SystemProgressionProfile implements Bundlable {
         public void restoreFromBundle(Bundle bundle) {
             essenceId = safe(bundle.getString(ESSENCE_ID));
             abilityId = safe(bundle.getString(ABILITY_ID));
+            abilityType = safe(bundle.getString(ABILITY_TYPE));
             rank = bundle.getEnum(RANK, Rank.class);
             subrank = bundle.getInt(SUBRANK);
             progressPercent = bundle.contains(PROGRESS) ? bundle.getInt(PROGRESS) : -1;
