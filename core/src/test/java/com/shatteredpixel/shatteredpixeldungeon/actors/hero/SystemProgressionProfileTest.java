@@ -81,6 +81,30 @@ public class SystemProgressionProfileTest {
     }
 
     @Test
+    public void savesAndRestoresIndividualAbilityObservation() {
+        SystemProgressionProfile profile = new SystemProgressionProfile();
+        profile.setAbilityState("dark", "shadow-step",
+                SystemProgressionProfile.Rank.IRON, 2, 65,
+                SystemProgressionProfile.Provenance.BOOK_CANON,
+                "HWFWM Book 3, character status sheet");
+
+        Bundle bundle = new Bundle();
+        profile.storeInBundle(bundle);
+        SystemProgressionProfile restored = new SystemProgressionProfile();
+        restored.restoreFromBundle(bundle);
+
+        assertEquals(1, restored.abilities().size());
+        SystemProgressionProfile.AbilityTrack track = restored.abilities().get(0);
+        assertEquals("dark", track.essenceId());
+        assertEquals("shadow-step", track.abilityId());
+        assertEquals(SystemProgressionProfile.Rank.IRON, track.rank());
+        assertEquals(2, track.subrank());
+        assertEquals(65, track.progressPercent());
+        assertEquals(SystemProgressionProfile.Provenance.BOOK_CANON, track.provenance());
+        assertEquals("HWFWM Book 3, character status sheet", track.sourceRef());
+    }
+
+    @Test
     public void appendsSourceLinkedEventsInSequence() {
         SystemProgressionProfile profile = new SystemProgressionProfile();
         SystemProgressionProfile.ProgressionEvent first = profile.appendEvent(
