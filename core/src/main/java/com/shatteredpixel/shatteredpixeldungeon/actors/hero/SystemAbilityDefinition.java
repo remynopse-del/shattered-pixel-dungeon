@@ -82,10 +82,11 @@ public final class SystemAbilityDefinition {
 
     /**
      * Metadata gate only. This definition still has no effect executor.
-     * Book canon, inference, game-design and unknown records remain reference-only.
+     * Book-canon records are primary and may pass this gate when verified and explicitly approved. LAW-verified records may also pass as secondary cross-checks. Inference, game-design and unknown records remain reference-only.
      */
     public boolean isRuntimeEligible() {
-        return provenance == SystemProgressionProfile.Provenance.LAW_VERIFIED
+        return (provenance == SystemProgressionProfile.Provenance.BOOK_CANON
+                || provenance == SystemProgressionProfile.Provenance.LAW_VERIFIED)
                 && verified && approvedForRuntime;
     }
 
