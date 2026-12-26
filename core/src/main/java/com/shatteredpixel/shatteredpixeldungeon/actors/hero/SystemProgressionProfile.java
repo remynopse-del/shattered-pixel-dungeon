@@ -157,10 +157,9 @@ public final class SystemProgressionProfile implements Bundlable {
         if (type == null || provenance == null) {
             throw new IllegalArgumentException("Event type and provenance are required");
         }
-        if (executable && !(provenance == Provenance.LAW_VERIFIED
-                && verified && approvedForRuntime)) {
+        if (executable && !isRuntimeApproved(provenance, verified, approvedForRuntime)) {
             throw new IllegalArgumentException(
-                    "Only verified, approved LAW records may be marked executable");
+                    "Only verified, explicitly approved book-canon or secondary LAW records may be executable");
         }
         for (ProgressionEvent event : events) {
             if (event.eventId().equals(eventId)) {
@@ -235,6 +234,13 @@ public final class SystemProgressionProfile implements Bundlable {
         int highestSequence = 0;
         for (ProgressionEvent event : events) highestSequence = Math.max(highestSequence, event.sequence());
         nextSequence = Math.max(bundle.getInt(NEXT_SEQUENCE), highestSequence + 1);
+    }
+
+    /** Books are the primary authority; Scofox/LAW may corroborate or constrain implementation. */
+    private static boolean isRuntimeApproved(Provenance provenance, boolean verified,
+                                             boolean approvedForRuntime) {
+        return (provenance == Provenance.BOOK_CANON || provenance == Provenance.LAW_VERIFIED)
+                && verified && approvedForRuntime;
     }
 
     private static Provenance readProvenance(Bundle bundle, String key) {
@@ -463,8 +469,7 @@ public final class SystemProgressionProfile implements Bundlable {
             if (type == null) type = EventType.TRAINING;
             if (provenance == null) provenance = Provenance.UNKNOWN;
             // Revalidate the LAW gate on restore; malformed or older records fail closed.
-            if (executable && !(provenance == Provenance.LAW_VERIFIED
-                    && verified && approvedForRuntime)) {
+            if (executable && !isRuntimeApproved(provenance, verified, approvedForRuntime)) {
                 executable = false;
             }
         }
