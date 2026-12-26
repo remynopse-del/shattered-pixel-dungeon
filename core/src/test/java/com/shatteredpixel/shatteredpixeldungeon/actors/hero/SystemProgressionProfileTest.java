@@ -233,6 +233,22 @@ public class SystemProgressionProfileTest {
     }
 
     @Test
+    public void restoredEventWithInvalidProvenanceCannotRemainExecutable() {
+        Bundle bundle = new Bundle();
+        bundle.put("provenance", "NOT_A_PROVENANCE");
+        bundle.put("executable", true);
+        bundle.put("verified", true);
+        bundle.put("approved", true);
+
+        SystemProgressionProfile.ProgressionEvent event =
+                new SystemProgressionProfile.ProgressionEvent();
+        event.restoreFromBundle(bundle);
+
+        assertEquals(SystemProgressionProfile.Provenance.UNKNOWN, event.provenance());
+        assertFalse(event.executable());
+    }
+
+    @Test
     public void restoredAbilityWithMissingProvenanceRemainsUnknown() {
         SystemProgressionProfile.AbilityTrack ability =
                 new SystemProgressionProfile.AbilityTrack();
