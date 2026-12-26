@@ -40,12 +40,14 @@ public final class SystemProgressionProfile implements Bundlable {
     private static final String SCHEMA_VERSION = "schema_version";
     private static final String OVERALL_RANK = "overall_rank";
     private static final String ATTRIBUTES = "attributes";
+    private static final String ABILITIES = "abilities";
     private static final String EVENTS = "events";
     private static final String NEXT_SEQUENCE = "next_sequence";
 
     private int schemaVersion = 1;
     private Rank overallRank = Rank.UNKNOWN;
     private ArrayList<AttributeTrack> attributes = new ArrayList<>();
+    private ArrayList<AbilityTrack> abilities = new ArrayList<>();
     private ArrayList<ProgressionEvent> events = new ArrayList<>();
     private int nextSequence = 1;
 
@@ -86,6 +88,43 @@ public final class SystemProgressionProfile implements Bundlable {
             }
         }
         throw new IllegalStateException("Missing attribute track: " + attribute);
+    }
+
+    /**
+     * Stores an individually observed ability state. Rank, subrank and progress
+     * are recorded independently; this method never awards or calculates them.
+     * A value of -1 means the source did not establish that field.
+     */
+    public void setAbilityState(String essenceId, String abilityId, Rank rank,
+                                int subrank, int progressPercent,
+                                Provenance provenance, String sourceRef) {
+        requireText(essenceId, "essenceId");
+        requireText(abilityId, "abilityId");
+        requireText(sourceRef, "sourceRef");
+        if (rank == null || provenance == null) {
+            throw new IllegalArgumentException("Ability rank and provenance are required");
+        }
+        if (subrank < -1) throw new IllegalArgumentException("Subrank cannot be below -1");
+        if (progressPercent < -1 || progressPercent > 100) {
+            throw new IllegalArgumentException("Progress must be unknown (-1) or 0..100");
+        }
+        AbilityTrack replacement = new AbilityTrack(essenceId, abilityId, rank,
+                subrank, progressPercent, provenance, sourceRef);
+        for (int i = 0; i < abilities.size(); i++) {
+            AbilityTrack current = abilities.get(i);
+            if (current.essenceId().equals(essenceId)
+                    && current.abilityId().equals(abilityId)) {
+                abilities.set(i, replacement);
+                return;
+            }
+        }
+        abilities.add(replacement);
+    }
+
+    public List<AbilityTrack> abilities() {
+        ArrayList<AbilityTrack> copy = new ArrayList<>();
+        for (AbilityTrack ability : abilities) copy.add(ability.copy());
+        return Collections.unmodifiableList(copy);
     }
 
     /**
@@ -138,6 +177,7 @@ public final class SystemProgressionProfile implements Bundlable {
         bundle.put(SCHEMA_VERSION, schemaVersion);
         bundle.put(OVERALL_RANK, overallRank);
         bundle.put(ATTRIBUTES, attributes);
+        bundle.put(ABILITIES, abilities);
         bundle.put(EVENTS, events);
         bundle.put(NEXT_SEQUENCE, nextSequence);
     }
@@ -162,6 +202,14 @@ public final class SystemProgressionProfile implements Bundlable {
                 if (track.attribute() == attribute) present = true;
             }
             if (!present) attributes.add(new AttributeTrack(attribute, Rank.UNKNOWN, -1));
+        }
+
+        abilities = new ArrayList<>();
+        if (bundle.contains(ABILITIES)) {
+            Collection<Bundlable> restored = bundle.getCollection(ABILITIES);
+            for (Bundlable item : restored) {
+                if (item instanceof AbilityTrack) abilities.add(((AbilityTrack) item).copy());
+            }
         }
 
         events = new ArrayList<>();
@@ -226,6 +274,82 @@ public final class SystemProgressionProfile implements Bundlable {
             if (attribute == null) attribute = Attribute.POWER;
             if (rank == null) rank = Rank.UNKNOWN;
             if (sublevel < -1) sublevel = -1;
+        }
+    }
+
+    /** Per-ability state, kept separate from Essence and attribute progression. */
+    public static final class AbilityTrack implements Bundlable {
+        private static final String ESSENCE_ID = "essence_id";
+        private static final String ABILITY_ID = "ability_id";
+        private static final String RANK = "rank";
+        private static final String SUBRANK = "subrank";
+        private static final String PROGRESS = "progress_percent";
+        private static final String PROVENANCE = "provenance";
+        private static final String SOURCE_REF = "source_ref";
+
+        private String essenceId = "";
+        private String abilityId = "";
+        private Rank rank = Rank.UNKNOWN;
+        private int subrank = -1;
+        private int progressPercent = -1;
+        private Provenance provenance = Provenance.UNKNOWN;
+        private String sourceRef = "";
+
+        public AbilityTrack() {}
+
+        private AbilityTrack(String essenceId, String abilityId, Rank rank,
+                             int subrank, int progressPercent,
+                             Provenance provenance, String sourceRef) {
+            this.essenceId = essenceId;
+            this.abilityId = abilityId;
+            this.rank = rank;
+            this.subrank = subrank;
+            this.progressPercent = progressPercent;
+            this.provenance = provenance;
+            this.sourceRef = sourceRef;
+        }
+
+        public String essenceId() { return essenceId; }
+        public String abilityId() { return abilityId; }
+        public Rank rank() { return rank; }
+        public int subrank() { return subrank; }
+        public int progressPercent() { return progressPercent; }
+        public Provenance provenance() { return provenance; }
+        public String sourceRef() { return sourceRef; }
+
+        private AbilityTrack copy() {
+            return new AbilityTrack(essenceId, abilityId, rank, subrank,
+                    progressPercent, provenance, sourceRef);
+        }
+
+        @Override
+        public void storeInBundle(Bundle bundle) {
+            bundle.put(ESSENCE_ID, essenceId);
+            bundle.put(ABILITY_ID, abilityId);
+            bundle.put(RANK, rank);
+            bundle.put(SUBRANK, subrank);
+            bundle.put(PROGRESS, progressPercent);
+            bundle.put(PROVENANCE, provenance);
+            bundle.put(SOURCE_REF, sourceRef);
+        }
+
+        @Override
+        public void restoreFromBundle(Bundle bundle) {
+            essenceId = safe(bundle.getString(ESSENCE_ID));
+            abilityId = safe(bundle.getString(ABILITY_ID));
+            rank = bundle.getEnum(RANK, Rank.class);
+            subrank = bundle.getInt(SUBRANK);
+            progressPercent = bundle.contains(PROGRESS) ? bundle.getInt(PROGRESS) : -1;
+            provenance = bundle.getEnum(PROVENANCE, Provenance.class);
+            sourceRef = safe(bundle.getString(SOURCE_REF));
+            if (rank == null) rank = Rank.UNKNOWN;
+            if (provenance == null) provenance = Provenance.UNKNOWN;
+            if (subrank < -1) subrank = -1;
+            if (progressPercent < -1 || progressPercent > 100) progressPercent = -1;
+        }
+
+        private static String safe(String value) {
+            return value == null ? "" : value;
         }
     }
 
