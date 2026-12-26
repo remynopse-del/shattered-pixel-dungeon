@@ -36,7 +36,7 @@ public class SystemAbilityDefinitionTest {
     }
 
     @Test
-    public void onlyVerifiedAndApprovedLawDefinitionsPassMetadataGate() {
+    public void verifiedApprovedBookCanonAndSecondaryLawDefinitionsPassMetadataGate() {
         SystemAbilityDefinition allowed = definition(
                 SystemProgressionProfile.Provenance.LAW_VERIFIED, true, true);
         SystemAbilityDefinition unapproved = definition(
@@ -46,7 +46,10 @@ public class SystemAbilityDefinitionTest {
 
         assertTrue(allowed.isRuntimeEligible());
         assertFalse(unapproved.isRuntimeEligible());
-        assertFalse(book.isRuntimeEligible());
+        assertTrue(book.isRuntimeEligible());
+        SystemAbilityDefinition inference = definition(
+                SystemProgressionProfile.Provenance.INFERENCE, true, true);
+        assertFalse(inference.isRuntimeEligible());
     }
 
     @Test(expected = IllegalArgumentException.class)
