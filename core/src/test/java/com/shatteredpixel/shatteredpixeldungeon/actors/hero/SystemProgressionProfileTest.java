@@ -217,4 +217,31 @@ public class SystemProgressionProfileTest {
                 "", false, false, false);
         assertEquals(2, next.sequence());
     }
+    @Test
+    public void restoredEventWithMissingProvenanceCannotRemainExecutable() {
+        Bundle bundle = new Bundle();
+        bundle.put("executable", true);
+        bundle.put("verified", true);
+        bundle.put("approved", true);
+
+        SystemProgressionProfile.ProgressionEvent event =
+                new SystemProgressionProfile.ProgressionEvent();
+        event.restoreFromBundle(bundle);
+
+        assertEquals(SystemProgressionProfile.Provenance.UNKNOWN, event.provenance());
+        assertFalse(event.executable());
+    }
+
+    @Test
+    public void restoredAbilityWithMissingProvenanceRemainsUnknown() {
+        SystemProgressionProfile.AbilityTrack ability =
+                new SystemProgressionProfile.AbilityTrack();
+        ability.restoreFromBundle(new Bundle());
+
+        assertEquals(SystemProgressionProfile.Provenance.UNKNOWN, ability.provenance());
+        assertEquals(SystemProgressionProfile.Rank.UNKNOWN, ability.rank());
+        assertEquals(-1, ability.subrank());
+        assertEquals(-1, ability.progressPercent());
+    }
+
 }
