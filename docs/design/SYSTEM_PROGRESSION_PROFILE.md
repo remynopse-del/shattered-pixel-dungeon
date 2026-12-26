@@ -25,15 +25,15 @@ Provenance is one of:
 - `GAME_DESIGN`
 - `UNKNOWN`
 
-A record can only be marked executable when its provenance is LAW-verified and both verification and runtime approval are true. This is a fail-closed metadata gate, not an ability or modifier executor. The event ledger never applies effects.
+A record can be marked executable when it is a verified, explicitly approved book-canon rule. Book canon is the primary rules authority for this project. A verified and explicitly approved Scofox/LAW record may also pass as a secondary implementation cross-check. Inference, original game design and unknown records cannot pass this gate. This is a fail-closed metadata gate, not an ability or modifier executor; the event ledger never applies effects.
 
-Book observations are useful reference data but do not automatically become Scofox/LAW rules. Inferences and original game-design proposals remain labelled as such. Missing or invalid provenance is restored as `UNKNOWN`; restored events are rechecked against the LAW gate and cannot remain executable if that gate is not satisfied.
+Book-derived rules should be implemented from the books first, preserving scope, conditions, exceptions and contradictions across volumes. Scofox/LAW may clarify project-specific implementation constraints or expose conflicts, but it does not silently override the books. If a genuine conflict remains, record it for review rather than silently merging the rules. Missing or invalid provenance is restored as `UNKNOWN`; restored events are rechecked against the same book-primary gate.
 
 ## Static ability-definition layer
 
 `SystemAbilityDefinition` is immutable catalogue metadata, separate from the Hero save profile. It stores Essence and ability IDs, descriptive name/type, description, classifications, resource-cost and cooldown labels, rank-specific effect descriptions, an optional ability-specific advancement gate, provenance, source reference and review flags. Rank effects and classifications are defensively copied and exposed as unmodifiable collections.
 
-Definitions do not award progression, execute effects, or populate a character's ability list. Per-character rank/subrank/progress remains in `SystemProgressionProfile.AbilityTrack`. Missing cost, cooldown, effect or gate information remains blank/unknown rather than being guessed. A definition passes the metadata eligibility gate only when it is `LAW_VERIFIED`, verified and explicitly approved; this gate is not an effect executor. Book-derived definitions remain reference-only.
+Definitions do not award progression, execute effects, or populate a character's ability list. Per-character rank/subrank/progress remains in `SystemProgressionProfile.AbilityTrack`. Missing cost, cooldown, effect or gate information remains blank/unknown rather than being guessed. A definition passes the metadata eligibility gate when it is verified and explicitly approved as `BOOK_CANON` (primary authority) or `LAW_VERIFIED` (secondary cross-check). This gate is not an effect executor. Inference, game-design and unknown definitions remain reference-only.
 
 No named ability definitions are being bulk-imported from the current book notes: the catalogue needs individually reviewed source records, and the Library inventory flags some email-discovered book attachments as requiring source/permission review. This avoids treating an earlier summary or a fan list as a verified primary-source record.
 
@@ -59,7 +59,7 @@ The profile is stored as an optional Hero bundle entry. If a save predates this 
 ## Next mechanics stages
 
 1. Keep the Book 3/Book 5 character snapshots and Book 8 ability-panel examples as reference-only definitions; do not import them as a generic player loadout.
-2. Add a reviewed source/rule registry adapter so only approved LAW rules can change progression state.
+2. Add a reviewed source/rule registry adapter so verified, explicitly approved book-canon rules can drive progression; use Scofox/LAW as secondary cross-checks.
 3. Add explicit event producers for training, ability mastery, Essence absorption and challenge outcomes; producers record facts but do not invent rewards.
 4. Reconcile attribute and ability progression gates against the primary books and Scofox/LAW sources.
 5. Only after numeric rules are verified and approved, add deterministic progression resolution.
