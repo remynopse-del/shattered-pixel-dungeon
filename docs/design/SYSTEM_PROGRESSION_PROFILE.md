@@ -27,7 +27,7 @@ Provenance is one of:
 
 A record can only be marked executable when its provenance is LAW-verified and both verification and runtime approval are true. This is a fail-closed metadata gate, not an ability or modifier executor. The event ledger never applies effects.
 
-Book observations are useful reference data but do not automatically become Scofox/LAW rules. Inferences and original game-design proposals remain labelled as such.
+Book observations are useful reference data but do not automatically become Scofox/LAW rules. Inferences and original game-design proposals remain labelled as such. Missing or invalid provenance is restored as `UNKNOWN`; restored events are rechecked against the LAW gate and cannot remain executable if that gate is not satisfied.
 
 ## Deliberate non-goals
 
@@ -35,12 +35,14 @@ This phase does not:
 - award rank, attribute sublevels, ability progress or experience;
 - calculate rank thresholds or percentage progress;
 - infer an ability rank, subrank or progress value from use, training or elapsed time;
+- treat a character's Essence ability set as the guaranteed ability list for every holder of that Essence;
+- apply one ability's rank cap to other abilities;
 - derive a universal attribute formula;
 - apply rank-disparity protection or combat modifiers;
 - change the inherited level/XP system or its dependencies;
 - replace legacy save fields.
 
-The existing 44-point starting-attribute budget remains provisional and is not mapped to attribute ranks/sublevels. Book Three character-sheet observations support storing individual ability rank/subrank/progress, but do not establish a universal growth formula; the profile therefore stores only source-observed values.
+The existing 44-point starting-attribute budget remains provisional and is not mapped to attribute ranks/sublevels. Book Three (PDF p. 122) and Book Five (Chapter 4) each show Jason's 20 abilities with independent types, ranks, subranks and progress. The later snapshot demonstrates that one ability can reach Silver while others remain Bronze. Book Five also records ability-specific attribute-rank caps for Midnight Eyes and Shadow of the Reaper; these are per-ability observations, not universal gates. Book Seven discusses how Essence/Awakening Stone choices and their order can influence acquisition without guaranteeing a result. Therefore, do not hardcode a fixed five-ability set for every Essence. Store character-specific, source-observed ability identities and progression only.
 
 ## Save compatibility
 
@@ -48,11 +50,12 @@ The profile is stored as an optional Hero bundle entry. If a save predates this 
 
 ## Next mechanics stages
 
-1. Add a reviewed source/rule registry adapter so only approved LAW rules can change progression state.
-2. Add explicit event producers for training, ability mastery, Essence absorption and challenge outcomes; producers record facts but do not invent rewards.
-3. Reconcile attribute and ability progression gates against the primary books and Scofox/LAW sources.
-4. Only after numeric rules are verified and approved, add deterministic progression resolution.
-5. Migrate visible level/XP UI and inherited combat dependencies separately, with old-save regression coverage.
+1. Keep the Book 3/Book 5 character snapshots and Book 8 ability-panel examples as reference-only definitions; do not import them as a generic player loadout.
+2. Add a reviewed source/rule registry adapter so only approved LAW rules can change progression state.
+3. Add explicit event producers for training, ability mastery, Essence absorption and challenge outcomes; producers record facts but do not invent rewards.
+4. Reconcile attribute and ability progression gates against the primary books and Scofox/LAW sources.
+5. Only after numeric rules are verified and approved, add deterministic progression resolution.
+6. Migrate visible level/XP UI and inherited combat dependencies separately, with old-save regression coverage.
 
 ## Validation still required
 
