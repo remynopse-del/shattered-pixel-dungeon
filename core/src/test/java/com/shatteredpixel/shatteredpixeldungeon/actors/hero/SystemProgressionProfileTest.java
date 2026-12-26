@@ -38,7 +38,7 @@ public class SystemProgressionProfileTest {
     @Test
     public void storesAbilityProgressIndividuallyWithoutCalculatingIt() {
         SystemProgressionProfile profile = new SystemProgressionProfile();
-        profile.setAbilityState("essence:dark", "ability:shadow-step",
+        profile.setAbilityState("essence:dark", "ability:test-ability-1",
                 SystemProgressionProfile.Rank.IRON, 2, 65,
                 SystemProgressionProfile.Provenance.BOOK_CANON,
                 "HWFWM Book 3, character status sheet");
@@ -46,7 +46,7 @@ public class SystemProgressionProfileTest {
         assertEquals(1, profile.abilities().size());
         SystemProgressionProfile.AbilityTrack track = profile.abilities().get(0);
         assertEquals("essence:dark", track.essenceId());
-        assertEquals("ability:shadow-step", track.abilityId());
+        assertEquals("ability:test-ability-1", track.abilityId());
         assertEquals(SystemProgressionProfile.Rank.IRON, track.rank());
         assertEquals(2, track.subrank());
         assertEquals(65, track.progressPercent());
@@ -83,7 +83,7 @@ public class SystemProgressionProfileTest {
     @Test
     public void savesAndRestoresIndividualAbilityObservation() {
         SystemProgressionProfile profile = new SystemProgressionProfile();
-        profile.setAbilityState("dark", "shadow-step",
+        profile.setAbilityState("dark", "test-ability-1", "test-type",
                 SystemProgressionProfile.Rank.IRON, 2, 65,
                 SystemProgressionProfile.Provenance.BOOK_CANON,
                 "HWFWM Book 3, character status sheet");
@@ -96,7 +96,8 @@ public class SystemProgressionProfileTest {
         assertEquals(1, restored.abilities().size());
         SystemProgressionProfile.AbilityTrack track = restored.abilities().get(0);
         assertEquals("dark", track.essenceId());
-        assertEquals("shadow-step", track.abilityId());
+        assertEquals("test-ability-1", track.abilityId());
+        assertEquals("test-type", track.abilityType());
         assertEquals(SystemProgressionProfile.Rank.IRON, track.rank());
         assertEquals(2, track.subrank());
         assertEquals(65, track.progressPercent());
