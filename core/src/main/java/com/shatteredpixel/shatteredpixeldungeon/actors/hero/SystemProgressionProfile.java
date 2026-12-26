@@ -237,6 +237,15 @@ public final class SystemProgressionProfile implements Bundlable {
         nextSequence = Math.max(bundle.getInt(NEXT_SEQUENCE), highestSequence + 1);
     }
 
+    private static Provenance readProvenance(Bundle bundle, String key) {
+        if (!bundle.contains(key)) return Provenance.UNKNOWN;
+        try {
+            return Provenance.valueOf(bundle.getString(key));
+        } catch (RuntimeException invalidValue) {
+            return Provenance.UNKNOWN;
+        }
+    }
+
     private static void requireText(String value, String name) {
         if (value == null || value.trim().isEmpty()) {
             throw new IllegalArgumentException(name + " is required");
@@ -355,8 +364,7 @@ public final class SystemProgressionProfile implements Bundlable {
             rank = bundle.getEnum(RANK, Rank.class);
             subrank = bundle.getInt(SUBRANK);
             progressPercent = bundle.contains(PROGRESS) ? bundle.getInt(PROGRESS) : -1;
-            provenance = bundle.contains(PROVENANCE)
-                    ? bundle.getEnum(PROVENANCE, Provenance.class) : Provenance.UNKNOWN;
+            provenance = readProvenance(bundle, PROVENANCE);
             sourceRef = safe(bundle.getString(SOURCE_REF));
             if (rank == null) rank = Rank.UNKNOWN;
             if (provenance == null) provenance = Provenance.UNKNOWN;
@@ -446,8 +454,7 @@ public final class SystemProgressionProfile implements Bundlable {
             eventId = safe(bundle.getString(EVENT_ID));
             type = bundle.getEnum(TYPE, EventType.class);
             subjectId = safe(bundle.getString(SUBJECT_ID));
-            provenance = bundle.contains(PROVENANCE)
-                    ? bundle.getEnum(PROVENANCE, Provenance.class) : Provenance.UNKNOWN;
+            provenance = readProvenance(bundle, PROVENANCE);
             sourceRef = safe(bundle.getString(SOURCE_REF));
             detail = safe(bundle.getString(DETAIL));
             verified = bundle.getBoolean(VERIFIED);
