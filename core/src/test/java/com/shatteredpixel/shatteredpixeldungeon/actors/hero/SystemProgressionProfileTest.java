@@ -121,7 +121,7 @@ public class SystemProgressionProfileTest {
         assertEquals(SystemProgressionProfile.Rank.IRON, track.rank());
         assertEquals(2, track.subrank());
         assertEquals(65, track.progressPercent());
-        assertEquals(SystemProgressionProfile.Provenance.GAME_DESIGN, track.provenance());
+        assertEquals(SystemProgressionProfile.Provenance.BOOK_CANON, track.provenance());
         assertEquals("test:ability-observation-fixture", track.sourceRef());
     }
 
