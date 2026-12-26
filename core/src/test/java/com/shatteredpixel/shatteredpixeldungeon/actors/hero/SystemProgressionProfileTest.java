@@ -85,6 +85,19 @@ public class SystemProgressionProfileTest {
         assertTrue(event.approvedForRuntime());
     }
 
+
+    @Test
+    public void restoresMissingProfileKeysAsUnknownForLegacySaves() {
+        SystemProgressionProfile restored = new SystemProgressionProfile();
+        restored.restoreFromBundle(new Bundle());
+        assertEquals(SystemProgressionProfile.Rank.UNKNOWN, restored.overallRank());
+        assertEquals(SystemProgressionProfile.Rank.UNKNOWN,
+                restored.attribute(SystemProgressionProfile.Attribute.RECOVERY).rank());
+        assertEquals(-1,
+                restored.attribute(SystemProgressionProfile.Attribute.RECOVERY).sublevel());
+        assertTrue(restored.events().isEmpty());
+    }
+
     @Test
     public void savesAndRestoresProfileAndEventHistory() {
         SystemProgressionProfile profile = new SystemProgressionProfile();
