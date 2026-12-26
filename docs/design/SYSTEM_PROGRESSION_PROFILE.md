@@ -29,6 +29,14 @@ A record can only be marked executable when its provenance is LAW-verified and b
 
 Book observations are useful reference data but do not automatically become Scofox/LAW rules. Inferences and original game-design proposals remain labelled as such. Missing or invalid provenance is restored as `UNKNOWN`; restored events are rechecked against the LAW gate and cannot remain executable if that gate is not satisfied.
 
+## Static ability-definition layer
+
+`SystemAbilityDefinition` is immutable catalogue metadata, separate from the Hero save profile. It stores Essence and ability IDs, descriptive name/type, description, classifications, resource-cost and cooldown labels, rank-specific effect descriptions, an optional ability-specific advancement gate, provenance, source reference and review flags. Rank effects and classifications are defensively copied and exposed as unmodifiable collections.
+
+Definitions do not award progression, execute effects, or populate a character's ability list. Per-character rank/subrank/progress remains in `SystemProgressionProfile.AbilityTrack`. Missing cost, cooldown, effect or gate information remains blank/unknown rather than being guessed. A definition passes the metadata eligibility gate only when it is `LAW_VERIFIED`, verified and explicitly approved; this gate is not an effect executor. Book-derived definitions remain reference-only.
+
+No named ability definitions are being bulk-imported from the current book notes: the catalogue needs individually reviewed source records, and the Library inventory flags some email-discovered book attachments as requiring source/permission review. This avoids treating an earlier summary or a fan list as a verified primary-source record.
+
 ## Deliberate non-goals
 
 This phase does not:
