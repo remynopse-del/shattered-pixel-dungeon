@@ -39,7 +39,11 @@ def sha256(path: Path) -> str:
 
 
 def normalize_animation_name(animation: str) -> str:
-    return "movement" if animation == "movemen" else animation
+    if animation == "movemen":
+        return "movement"
+    if animation.endswith("_movemen"):
+        return animation[:-7] + "movement"
+    return animation
 
 
 def parse_name(filename: str) -> tuple[str, str]:
