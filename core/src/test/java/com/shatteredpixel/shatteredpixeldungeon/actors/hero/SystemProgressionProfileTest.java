@@ -54,21 +54,23 @@ public class SystemProgressionProfileTest {
     }
 
     @Test
-    public void recordsDifferentBookObservedProgressForAbilitiesOfTheSameEssence() {
+    public void storesDifferentObservedProgressForAbilitiesOfTheSameEssence() {
         SystemProgressionProfile profile = new SystemProgressionProfile();
-        String source = "HWFWM Book 3, character status sheet";
-        profile.setAbilityState("dark", "Midnight Eyes", "special ability",
-                SystemProgressionProfile.Rank.IRON, 9, 99,
-                SystemProgressionProfile.Provenance.BOOK_CANON, source);
-        profile.setAbilityState("dark", "Cloak of Night", "special ability",
-                SystemProgressionProfile.Rank.IRON, 9, 12,
-                SystemProgressionProfile.Provenance.BOOK_CANON, source);
+        String source = "test:ability-progress-fixture";
+        profile.setAbilityState("essence-test", "ability-test-1", "type-test",
+                SystemProgressionProfile.Rank.IRON, 2, 99,
+                SystemProgressionProfile.Provenance.GAME_DESIGN, source);
+        profile.setAbilityState("essence-test", "ability-test-2", "type-test",
+                SystemProgressionProfile.Rank.IRON, 2, 12,
+                SystemProgressionProfile.Provenance.GAME_DESIGN, source);
 
         assertEquals(2, profile.abilities().size());
         assertEquals(99, profile.abilities().get(0).progressPercent());
         assertEquals(12, profile.abilities().get(1).progressPercent());
-        assertEquals("special ability", profile.abilities().get(0).abilityType());
-        assertEquals("special ability", profile.abilities().get(1).abilityType());
+        assertEquals("type-test", profile.abilities().get(0).abilityType());
+        assertEquals("type-test", profile.abilities().get(1).abilityType());
+        assertEquals(SystemProgressionProfile.Provenance.GAME_DESIGN,
+                profile.abilities().get(0).provenance());
     }
 
     @Test
