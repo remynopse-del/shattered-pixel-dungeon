@@ -13,8 +13,8 @@ public class SystemAbilityProgressionTest {
 
         SystemAbilityProgression.recordObservation(hero, "dark", "test-ability-1", "test-type",
                 SystemProgressionProfile.Rank.IRON, 2, 65,
-                SystemProgressionProfile.Provenance.BOOK_CANON,
-                "HWFWM Book 3, character status sheet");
+                SystemProgressionProfile.Provenance.GAME_DESIGN,
+                "test:ability-observation-fixture");
 
         assertEquals(1, hero.systemProgression.abilities().size());
         SystemProgressionProfile.AbilityTrack track = hero.systemProgression.abilities().get(0);
