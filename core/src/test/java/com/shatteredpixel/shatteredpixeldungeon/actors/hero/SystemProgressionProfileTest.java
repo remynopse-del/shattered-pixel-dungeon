@@ -156,15 +156,15 @@ public class SystemProgressionProfileTest {
     }
 
     @Test(expected = IllegalArgumentException.class)
-    public void rejectsExecutableBookCanonOrInferenceRecords() {
+    public void rejectsExecutableInferenceRecords() {
         SystemProgressionProfile profile = new SystemProgressionProfile();
         profile.appendEvent("event", SystemProgressionProfile.EventType.RANK_THRESHOLD, "overall",
-                SystemProgressionProfile.Provenance.BOOK_CANON, "HWFWM Book 5, Chapter 4",
-                "Observed rank pace", true, true, true);
+                SystemProgressionProfile.Provenance.INFERENCE, "research:unverified-formula",
+                "Unverified inferred formula", true, true, true);
     }
 
     @Test
-    public void onlyExplicitlyApprovedVerifiedLawEventsCanBeMarkedExecutable() {
+    public void verifiedApprovedBookCanonAndSecondaryLawEventsCanBeMarkedExecutable() {
         SystemProgressionProfile profile = new SystemProgressionProfile();
         SystemProgressionProfile.ProgressionEvent event = profile.appendEvent(
                 "law-event", SystemProgressionProfile.EventType.ATTRIBUTE_ADVANCEMENT, "power",
@@ -173,6 +173,12 @@ public class SystemProgressionProfileTest {
         assertTrue(event.verified());
         assertTrue(event.executable());
         assertTrue(event.approvedForRuntime());
+
+        SystemProgressionProfile.ProgressionEvent bookEvent = profile.appendEvent(
+                "book-event", SystemProgressionProfile.EventType.RANK_THRESHOLD, "overall",
+                SystemProgressionProfile.Provenance.BOOK_CANON, "HWFWM Book 5, Chapter 4",
+                "Explicit book rule, approved for implementation", true, true, true);
+        assertTrue(bookEvent.executable());
     }
 
 
