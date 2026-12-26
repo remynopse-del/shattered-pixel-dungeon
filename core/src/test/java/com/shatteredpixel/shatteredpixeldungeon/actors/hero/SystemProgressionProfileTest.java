@@ -41,7 +41,7 @@ public class SystemProgressionProfileTest {
         profile.setAbilityState("essence:dark", "ability:test-ability-1",
                 SystemProgressionProfile.Rank.IRON, 2, 65,
                 SystemProgressionProfile.Provenance.BOOK_CANON,
-                "HWFWM Book 3, character status sheet");
+                "test:ability-observation-fixture");
 
         assertEquals(1, profile.abilities().size());
         SystemProgressionProfile.AbilityTrack track = profile.abilities().get(0);
@@ -106,7 +106,7 @@ public class SystemProgressionProfileTest {
         profile.setAbilityState("dark", "test-ability-1", "test-type",
                 SystemProgressionProfile.Rank.IRON, 2, 65,
                 SystemProgressionProfile.Provenance.BOOK_CANON,
-                "HWFWM Book 3, character status sheet");
+                "test:ability-observation-fixture");
 
         Bundle bundle = new Bundle();
         profile.storeInBundle(bundle);
@@ -121,8 +121,8 @@ public class SystemProgressionProfileTest {
         assertEquals(SystemProgressionProfile.Rank.IRON, track.rank());
         assertEquals(2, track.subrank());
         assertEquals(65, track.progressPercent());
-        assertEquals(SystemProgressionProfile.Provenance.BOOK_CANON, track.provenance());
-        assertEquals("HWFWM Book 3, character status sheet", track.sourceRef());
+        assertEquals(SystemProgressionProfile.Provenance.GAME_DESIGN, track.provenance());
+        assertEquals("test:ability-observation-fixture", track.sourceRef());
     }
 
     @Test
