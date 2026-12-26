@@ -37,6 +37,25 @@ public final class SystemAbilityProgression {
             SystemProgressionProfile.Provenance provenance,
             String sourceRef) {
 
+        recordObservation(hero, essenceId, abilityId, "", rank, subrank,
+                progressPercent, provenance, sourceRef);
+    }
+
+    /**
+     * Records a reviewed ability observation with its source-provided type label.
+     * The type is descriptive metadata only; it does not activate an ability.
+     */
+    public static void recordObservation(
+            Hero hero,
+            String essenceId,
+            String abilityId,
+            String abilityType,
+            SystemProgressionProfile.Rank rank,
+            int subrank,
+            int progressPercent,
+            SystemProgressionProfile.Provenance provenance,
+            String sourceRef) {
+
         if (hero == null) throw new IllegalArgumentException("Hero is required");
         if (!hasEssence(hero, essenceId)) {
             throw new IllegalArgumentException("Ability observation must reference an Essence in a Hero slot");
@@ -44,7 +63,7 @@ public final class SystemAbilityProgression {
         if (hero.systemProgression == null) {
             hero.systemProgression = new SystemProgressionProfile();
         }
-        hero.systemProgression.setAbilityState(essenceId, abilityId, rank,
+        hero.systemProgression.setAbilityState(essenceId, abilityId, abilityType, rank,
                 subrank, progressPercent, provenance, sourceRef);
     }
 }
