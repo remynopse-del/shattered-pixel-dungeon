@@ -11,7 +11,7 @@ public class SystemAbilityProgressionTest {
         Hero hero = new Hero();
         hero.systemEssenceSlot1 = "dark";
 
-        SystemAbilityProgression.recordObservation(hero, "dark", "shadow-step",
+        SystemAbilityProgression.recordObservation(hero, "dark", "test-ability-1", "test-type",
                 SystemProgressionProfile.Rank.IRON, 2, 65,
                 SystemProgressionProfile.Provenance.BOOK_CANON,
                 "HWFWM Book 3, character status sheet");
@@ -19,7 +19,7 @@ public class SystemAbilityProgressionTest {
         assertEquals(1, hero.systemProgression.abilities().size());
         SystemProgressionProfile.AbilityTrack track = hero.systemProgression.abilities().get(0);
         assertEquals("dark", track.essenceId());
-        assertEquals("shadow-step", track.abilityId());
+        assertEquals("test-ability-1", track.abilityId());
         assertEquals(65, track.progressPercent());
     }
 
