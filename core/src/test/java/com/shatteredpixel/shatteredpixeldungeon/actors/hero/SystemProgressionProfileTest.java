@@ -54,6 +54,24 @@ public class SystemProgressionProfileTest {
     }
 
     @Test
+    public void recordsDifferentBookObservedProgressForAbilitiesOfTheSameEssence() {
+        SystemProgressionProfile profile = new SystemProgressionProfile();
+        String source = "HWFWM Book 3, character status sheet";
+        profile.setAbilityState("dark", "Midnight Eyes", "special ability",
+                SystemProgressionProfile.Rank.IRON, 9, 99,
+                SystemProgressionProfile.Provenance.BOOK_CANON, source);
+        profile.setAbilityState("dark", "Cloak of Night", "special ability",
+                SystemProgressionProfile.Rank.IRON, 9, 12,
+                SystemProgressionProfile.Provenance.BOOK_CANON, source);
+
+        assertEquals(2, profile.abilities().size());
+        assertEquals(99, profile.abilities().get(0).progressPercent());
+        assertEquals(12, profile.abilities().get(1).progressPercent());
+        assertEquals("special ability", profile.abilities().get(0).abilityType());
+        assertEquals("special ability", profile.abilities().get(1).abilityType());
+    }
+
+    @Test
     public void leavesUnobservedAbilityFieldsExplicitlyUnknown() {
         SystemProgressionProfile profile = new SystemProgressionProfile();
         profile.setAbilityState("essence:unknown", "ability:unknown",
