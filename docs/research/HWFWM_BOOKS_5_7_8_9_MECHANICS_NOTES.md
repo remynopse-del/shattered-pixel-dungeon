@@ -12,6 +12,13 @@ Status: primary EPUB source material recovered from the user's Gmail attachments
 - Jason estimates his own Iron-to-Bronze progression took about fifteen months and describes three years as a standard but flexible Bronze-to-Silver timeframe. He identifies opportunity and dedication as major factors, with monster surges able to accelerate progress and later stages of a rank being harder.
 - Implementation boundary: do not turn those time estimates into timers, XP thresholds or universal rank-up rules. They are narrative estimates, not a progression formula.
 
+### Chapter 15 — “Another Step Forward”
+- Shadow of the Reaper advances from Bronze 9 (100%) to Silver 0 (00%). Its panel identifies it as a familiar with ritual/summon classification, extreme mana cost and no cooldown.
+- Its rank effects are distinct: Iron summons the familiar; Bronze gives the familiar Bronze-rank vessels with additional abilities; Silver gives it Silver-rank vessels with additional abilities.
+- This ability also cannot advance further until all four attributes reach Silver. That is a second explicit example of an ability-specific rank cap, not evidence that every ability shares the condition.
+- Jason must resummon the familiar before it can use its new Silver-rank strength. The scene highlights resource-intensive vessels and the need for rank-appropriate summoning materials.
+- Structured panel: `hwfwm-book5-shadow-of-the-reaper-ability.json`.
+
 ## Book 7
 
 ### Chapter 5 — “I’ve Seen Your Best”
