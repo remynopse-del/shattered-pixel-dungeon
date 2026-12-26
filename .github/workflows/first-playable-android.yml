@@ -46,7 +46,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: first-playable-android-\${{ github.ref }}
+  group: first-playable-android-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
