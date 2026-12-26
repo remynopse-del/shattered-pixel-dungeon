@@ -1,14 +1,14 @@
 # HWFWM Ability Catalogue — ingestion and authority rules
 
-Status: **schema only; no canonical ability entries are approved in this file yet.**
+Status: **schema plus one verified primary-source snapshot.** The 20-ability Book Three snapshot is stored separately in `hwfwm-book3-jason-ability-snapshot.json`. It is a character observation, not a universal Essence catalogue.
 
 This catalogue is the research boundary between source observations and executable game rules. It is deliberately separate from the existing community-indexed Essence pool in `SystemCharacterCreation`.
 
 ## Source intake status
 
-The current Library inventory records HWFWM Books 1–9 as discovered by email, with source/permission review pending. The inventory explicitly prohibits further full-text extraction until lawful source and permission are verified. Existing Codex notes are retained as research leads, not a substitute for re-opening and checking an authorised primary source.
+The user has explicitly authorised use of HWFWM Books 1–9 information for this project. Use concise paraphrases and structured factual data; do not reproduce lengthy passages. Source availability is a separate issue: the current Library inventory confirms extracted primary text for Books 1, 2, 3, 4 and 6; Book 5 is marked absent, and the current inventory does not confirm Books 7–9. Check Gmail and Library for those volumes before treating them as available. Existing Codex notes are research leads; primary-source facts must retain exact book/chapter/page references.
 
-Do not add new book-derived names, ability types, effects, costs, cooldowns, rank values or ability sets from those attachments while this gate remains unresolved.
+Do not claim Books 1–9 have all been reviewed. The supplied corpus is incomplete and chapter-level processing remains in progress.
 
 ## Record schema
 
@@ -51,4 +51,6 @@ A book example is not automatically a universal rule. A community summary is not
 
 ## Current approved data
 
-**None.** This document defines the ingestion format only. The runtime catalogue must remain empty until source review is complete. Do not populate it with placeholder canon, assumed ability names, guessed type labels or fan-created combinations.
+- **Book 3, PDF page 122:** 20 individually listed abilities for Jason Asano across Dark, Blood, Sin and Doom Essences, including the displayed ability type, Iron subrank and progress percentage. Structured in `hwfwm-book3-jason-ability-snapshot.json` and marked `BOOK_CANON` / `VERIFIED` / `REFERENCE_ONLY`.
+- The snapshot is not a universal catalogue, not a player starting build, and not permission to infer the effects of other abilities.
+- No general random ability pool, effect database, progression formula or runtime unlock list is approved yet.
