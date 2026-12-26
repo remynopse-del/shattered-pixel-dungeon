@@ -6,9 +6,9 @@ This catalogue is the research boundary between source observations and executab
 
 ## Source intake status
 
-The user has explicitly authorised use of HWFWM Books 1–9 information for this project. Use concise paraphrases and structured factual data; do not reproduce lengthy passages. Source availability is a separate issue: the current Library inventory confirms extracted primary text for Books 1, 2, 3, 4 and 6; Book 5 is marked absent, and the current inventory does not confirm Books 7–9. Check Gmail and Library for those volumes before treating them as available. Existing Codex notes are research leads; primary-source facts must retain exact book/chapter/page references.
+The user has explicitly authorised use of HWFWM Books 1–9 information for this project. Use concise paraphrases and structured factual data; do not reproduce lengthy passages. Books 1, 2, 3, 4 and 6 were already in the Library; Books 5, 7, 8 and 9 were recovered from Gmail attachments and inspected in the working session. All nine volumes are now available as source material for targeted research, but chapter-by-chapter processing remains incomplete. Existing Codex notes are research leads; primary-source facts must retain exact book/chapter/page references.
 
-Do not claim Books 1–9 have all been reviewed. The supplied corpus is incomplete and chapter-level processing remains in progress.
+Do not claim Books 1–9 have all been reviewed. The source corpus is now available, but the chapter-level audit remains in progress.
 
 ## Record schema
 
@@ -51,6 +51,9 @@ A book example is not automatically a universal rule. A community summary is not
 
 ## Current approved data
 
-- **Book 3, PDF page 122:** 20 individually listed abilities for Jason Asano across Dark, Blood, Sin and Doom Essences, including the displayed ability type, Iron subrank and progress percentage. Structured in `hwfwm-book3-jason-ability-snapshot.json` and marked `BOOK_CANON` / `VERIFIED` / `REFERENCE_ONLY`.
-- The snapshot is not a universal catalogue, not a player starting build, and not permission to infer the effects of other abilities.
-- No general random ability pool, effect database, progression formula or runtime unlock list is approved yet.
+- **Book 3, PDF page 122:** 20 individually listed abilities for Jason Asano across Dark, Blood, Sin and Doom Essences, including the displayed ability type, Iron subrank and progress percentage. Structured in `hwfwm-book3-jason-ability-snapshot.json`.
+- **Book 5, Chapter 4:** a later Jason sheet records the same 20 abilities at different progression states; Midnight Eyes has reached Silver while most others remain Bronze. The chapter also gives an ability-specific attribute-rank cap and narrative progression-time estimates. Structured in `hwfwm-book5-jason-ability-snapshot.json`.
+- **Book 5, Chapter 15:** Shadow of the Reaper reaches Silver 0, with a familiar/ritual/summon panel, rank-specific vessel effects, extreme mana cost and a separate all-attributes-Silver cap. Structured in `hwfwm-book5-shadow-of-the-reaper-ability.json`.
+- **Book 8, Chapter 7:** Mantle of Retribution supplies an ability-panel example with Karmic Essence, spell type, boon/retributive classifications, mana cost, cooldown, current rank and tier-specific effects. Structured in `hwfwm-book8-mantle-of-retribution-ability.json`.
+- A Book 3-to-Book 5 progression comparison is stored in `hwfwm-jason-book3-to-book5-progression-comparison.json`.
+- These are character-specific snapshots and ability examples, not a universal catalogue or player starting build. No general random ability pool, universal Essence-to-five-abilities mapping, progression formula or runtime unlock list is approved yet.
