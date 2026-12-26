@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "record_type": "ability_observation",
+  "ability_id": "power-thief",
+  "essence_id": null,
+  "display_name": "Power Thief",
+  "source_class": "BOOK_CANON",
+  "source_ref": {
+    "work": "He Who Fights with Monsters",
+    "book": 3,
+    "pdf_page": 633
+  },
+  "review_status": "VERIFIED",
+  "verified": true,
+  "approved_for_runtime": false,
+  "ability_type": "special attack",
+  "classifications": ["boon", "affliction", "magic"],
+  "resource_cost": "Very high mana",
+  "cooldown": "5 minutes",
+  "observed_progression": {
+    "rank": "BRONZE",
+    "subrank": 3,
+    "progress_percent": 32
+  },
+  "rank_effects": {
+    "IRON": "A ranged magical attack temporarily takes one active-use ability from the target; the target cannot use it while it is held. The copied ability operates at the user's rank, may be used once, and must be used within 24 hours or it returns.",
+    "BRONZE": "The user can choose which target ability to attempt to take; if the target lacks that ability, a random ability is taken instead."
+  },
+  "limitations": [
+    "The panel describes one named ability and does not establish a universal stealing mechanic.",
+    "The panel does not establish a player Essence mapping; essence_id remains unknown.",
+    "The ability remains reference-only until separately approved for implementation."
+  ]
+}
