@@ -52,6 +52,11 @@ A book example is not automatically a universal rule. A community summary is not
 ## Current approved data
 
 - **Book 3, PDF page 122:** 20 individually listed abilities for Jason Asano across Dark, Blood, Sin and Doom Essences, including the displayed ability type, Iron subrank and progress percentage. Structured in `hwfwm-book3-jason-ability-snapshot.json`.
+- **Book 3, PDF pages 128–129:** Midnight Eyes advances from Iron 9 to Bronze 0, reveals a Bronze effect and has an ability-specific all-four-attributes-Bronze advancement gate.
+- **Book 3, PDF pages 297–299:** the text distinguishes magical saturation (manifestation quantity/frequency) from magical density (manifestation rank and other magical behaviour). These are separate world-state concepts; no numeric formula is supplied.
+- **Book 3, PDF pages 485–486:** qualitative Power, Speed and Spirit attribute effects at Bronze are described, along with the need for adaptation/training.
+- **Book 3, PDF page 633:** Power Thief is stored as a verified, source-linked ability observation in `hwfwm-book3-power-thief-ability.json`; its Essence mapping is left unknown and it remains unapproved for runtime.
+- Expanded paraphrased notes are in `HWFWM_BOOK3_SYSTEM_MECHANICS_NOTES.md`.
 - **Book 5, Chapter 4:** a later Jason sheet records the same 20 abilities at different progression states; Midnight Eyes has reached Silver while most others remain Bronze. The chapter also gives an ability-specific attribute-rank cap and narrative progression-time estimates. Structured in `hwfwm-book5-jason-ability-snapshot.json`.
 - **Book 5, Chapter 15:** Shadow of the Reaper reaches Silver 0, with a familiar/ritual/summon panel, rank-specific vessel effects, extreme mana cost and a separate all-attributes-Silver cap. Structured in `hwfwm-book5-shadow-of-the-reaper-ability.json`.
 - **Book 8, Chapter 7:** Mantle of Retribution supplies an ability-panel example with Karmic Essence, spell type, boon/retributive classifications, mana cost, cooldown, current rank and tier-specific effects. Structured in `hwfwm-book8-mantle-of-retribution-ability.json`.
