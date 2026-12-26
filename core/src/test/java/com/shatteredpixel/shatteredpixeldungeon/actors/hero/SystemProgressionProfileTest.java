@@ -36,6 +36,51 @@ public class SystemProgressionProfileTest {
     }
 
     @Test
+    public void storesAbilityProgressIndividuallyWithoutCalculatingIt() {
+        SystemProgressionProfile profile = new SystemProgressionProfile();
+        profile.setAbilityState("essence:dark", "ability:shadow-step",
+                SystemProgressionProfile.Rank.IRON, 2, 65,
+                SystemProgressionProfile.Provenance.BOOK_CANON,
+                "HWFWM Book 3, character status sheet");
+
+        assertEquals(1, profile.abilities().size());
+        SystemProgressionProfile.AbilityTrack track = profile.abilities().get(0);
+        assertEquals("essence:dark", track.essenceId());
+        assertEquals("ability:shadow-step", track.abilityId());
+        assertEquals(SystemProgressionProfile.Rank.IRON, track.rank());
+        assertEquals(2, track.subrank());
+        assertEquals(65, track.progressPercent());
+        assertEquals(SystemProgressionProfile.Rank.UNKNOWN, profile.overallRank());
+    }
+
+    @Test
+    public void leavesUnobservedAbilityFieldsExplicitlyUnknown() {
+        SystemProgressionProfile profile = new SystemProgressionProfile();
+        profile.setAbilityState("essence:unknown", "ability:unknown",
+                SystemProgressionProfile.Rank.UNKNOWN, -1, -1,
+                SystemProgressionProfile.Provenance.UNKNOWN, "unverified");
+
+        SystemProgressionProfile.AbilityTrack track = profile.abilities().get(0);
+        assertEquals(-1, track.subrank());
+        assertEquals(-1, track.progressPercent());
+    }
+
+    @Test
+    public void updatesExistingAbilityObservationInsteadOfDuplicatingIt() {
+        SystemProgressionProfile profile = new SystemProgressionProfile();
+        profile.setAbilityState("essence:dark", "ability:one",
+                SystemProgressionProfile.Rank.IRON, 0, 20,
+                SystemProgressionProfile.Provenance.BOOK_CANON, "Book 3 status sheet");
+        profile.setAbilityState("essence:dark", "ability:one",
+                SystemProgressionProfile.Rank.IRON, 1, 45,
+                SystemProgressionProfile.Provenance.BOOK_CANON, "Later status sheet");
+
+        assertEquals(1, profile.abilities().size());
+        assertEquals(1, profile.abilities().get(0).subrank());
+        assertEquals(45, profile.abilities().get(0).progressPercent());
+    }
+
+    @Test
     public void appendsSourceLinkedEventsInSequence() {
         SystemProgressionProfile profile = new SystemProgressionProfile();
         SystemProgressionProfile.ProgressionEvent first = profile.appendEvent(
