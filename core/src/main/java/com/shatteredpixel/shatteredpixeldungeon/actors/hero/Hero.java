@@ -244,6 +244,7 @@ public class Hero extends Char {
 	public String systemEssenceName = "", systemEssenceRarity = "", systemEssenceCatalogueId = "";
 	public int systemEssenceRarityWeight, systemEssenceTotalWeight;
 	public int systemEssenceCatalogueVersion, systemEssenceRuleVersion;
+	public SystemProgressionProfile systemProgression = new SystemProgressionProfile();
 	
 	public float awareness;
 	
@@ -333,6 +334,7 @@ public class Hero extends Char {
 	private static final String SYSTEM_ESSENCE_CATALOGUE_ID = "system_essence_catalogue_id";
 	private static final String SYSTEM_ESSENCE_CATALOGUE_VERSION = "system_essence_catalogue_version";
 	private static final String SYSTEM_ESSENCE_RULE_VERSION = "system_essence_rule_version";
+	private static final String SYSTEM_PROGRESSION = "system_progression";
 	
 	@Override
 	public void storeInBundle( Bundle bundle ) {
@@ -375,6 +377,7 @@ public class Hero extends Char {
 		bundle.put(SYSTEM_ESSENCE_CATALOGUE_ID, systemEssenceCatalogueId);
 		bundle.put(SYSTEM_ESSENCE_CATALOGUE_VERSION, systemEssenceCatalogueVersion);
 		bundle.put(SYSTEM_ESSENCE_RULE_VERSION, systemEssenceRuleVersion);
+		bundle.put(SYSTEM_PROGRESSION, systemProgression);
 
 		belongings.storeInBundle( bundle );
 	}
@@ -418,6 +421,9 @@ public class Hero extends Char {
 		systemEssenceCatalogueId = safeBundleString(bundle, SYSTEM_ESSENCE_CATALOGUE_ID);
 		systemEssenceCatalogueVersion = bundle.getInt(SYSTEM_ESSENCE_CATALOGUE_VERSION);
 		systemEssenceRuleVersion = bundle.getInt(SYSTEM_ESSENCE_RULE_VERSION);
+		systemProgression = bundle.contains(SYSTEM_PROGRESSION)
+				? (SystemProgressionProfile) bundle.get(SYSTEM_PROGRESSION)
+				: new SystemProgressionProfile();
 
 		belongings.restoreFromBundle( bundle );
 	}
