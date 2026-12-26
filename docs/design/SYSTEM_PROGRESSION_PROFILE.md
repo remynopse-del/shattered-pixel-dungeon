@@ -9,6 +9,7 @@ This is the first data-only implementation step in the progression migration. It
 - Overall rank: `UNKNOWN`, `NORMAL`, `IRON`, `BRONZE`, `SILVER`, `GOLD`, or `DIAMOND`.
 - Four independent attribute tracks: Power, Speed, Spirit and Recovery. Each stores its own rank and sublevel.
 - Individual ability tracks, keyed by Essence ID and ability ID, store observed rank, subrank and progress percentage separately. Each observation retains provenance and a source reference. Unknown subrank/progress use `-1`; values are never calculated or awarded by this profile.
+- `SystemAbilityProgression` connects observations to the Hero's existing four Essence identity slots. It rejects an observation for an Essence the Hero does not currently have, without inventing the Essence's five ability names or effects.
 - Unknown rank/sublevel values remain explicit. A sublevel of `-1` means unknown, not zero.
 - Existing numeric starting attributes and four Essence identity slots remain separate Hero fields; this profile does not duplicate or reinterpret them.
 - Append-only progression events record training, ability use, mastery, Essence absorption, attribute advancement, rank thresholds and challenge outcomes.
