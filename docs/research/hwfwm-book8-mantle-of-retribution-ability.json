@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "title": "HWFWM Book 8 — Mantle of Retribution ability definition",
+  "source_status": "Primary-source checked; data-only reference",
+  "display_name": "Mantle of Retribution",
+  "ability_id": "mantle-of-retribution",
+  "essence_name": "Karmic",
+  "essence_id": "karmic",
+  "ability_type": "spell",
+  "classifications": [
+    "boon",
+    "retributive"
+  ],
+  "cost": "Low mana",
+  "cooldown_seconds": 10,
+  "observed_rank": {
+    "rank": "SILVER",
+    "subrank": 1,
+    "progress_percent": 96
+  },
+  "rank_effects": {
+    "IRON": "Inflicts retributive impact damage on anyone who attacks the target ally.",
+    "BRONZE": "Can be bestowed on all nearby allies by increasing the cost to moderate mana.",
+    "SILVER": "For a brief period after being attacked, increases all damage inflicted by the recipient against the entity or object that damaged them."
+  },
+  "source_class": "BOOK_CANON",
+  "review_status": "VERIFIED",
+  "source_ref": "He Who Fights with Monsters, Book 8, Chapter 7: Special Boy",
+  "observation_scope": "A specific ability panel for Clive's Karmic Essence. Rank effects are tier-specific and must not be flattened into one universal effect.",
+  "implementation_status": "REFERENCE_ONLY",
+  "rules_not_inferred": [
+    "No damage values or scaling coefficients are supplied in this record.",
+    "No duration value for the Silver effect is supplied.",
+    "No stacking rules, target limits beyond the displayed text, or counter rules are inferred.",
+    "This book observation does not automatically authorise a game runtime implementation; Scofox/LAW rules remain a separate gate."
+  ]
+}
